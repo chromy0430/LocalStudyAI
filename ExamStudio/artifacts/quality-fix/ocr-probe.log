@@ -1,0 +1,113 @@
+Creating model: ('PP-LCNet_x1_0_doc_ori', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: `E:\LocalStudyAI\ExamStudio\data\models\paddleocr\official_models\PP-LCNet_x1_0_doc_ori`.
+INFO: Could not find files for the given pattern(s).
+E:\LocalStudyAI\ExamStudio\.venv\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+Creating model: ('PP-OCRv5_server_det', None, None)
+Checking connectivity to the model hosters, this may take a while. To bypass this check, set `PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK` to `True`.
+Using official model (PP-OCRv5_server_det), the model files will be automatically downloaded and saved in `E:\LocalStudyAI\ExamStudio\data\models\paddleocr\official_models\PP-OCRv5_server_det`.
+
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  4.28it/s]
+Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.39it/s]
+Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.44it/s]
+Creating model: ('korean_PP-OCRv5_mobile_rec', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: `E:\LocalStudyAI\ExamStudio\data\models\paddleocr\official_models\korean_PP-OCRv5_mobile_rec`.
+13-14과 복습
+다음을읽고 질문에 답하세요
+[16-18]
+[10]
+다음 글의 내용과 어울리지 않는 문장을 고르세요.
+"
+쌉니다.
+.③ 그래서
+5
+요금이
+①저는 서울의 지하철을 좋아합니다.②지하철은빨리가고
+안녕하세요?저는 히삼이에요. 말레이시아에서 왔어요.오늘
+여름에는
+시원합니다.⑤
+서울의 길이 복잡합니다.④그리고 겨울에는 따뜻하고
+여러분께 제 고향을 소개하려고 해요.
+저는
+여러분도 서울에서지하철을 한번 타 보세요.
+제 고향은
+페낭이에요.페낭은 섬이지만 긴 다리가 있어서 차를
+타고 가요.그 다리는 한국 회사가 만들었어요. 쿠알라룸푸르에서
+y
+[11-13]그림을 보고 알맞은 말을 쓰세요.
+페낭
+페낭까지 4시간 걸려요.
+말레이시아
+페낭은 아름다운 바다도 있고!
+맛있는 음식도 많아요
+11.
+-)사람들은 페낭을 좋아해요. 과일도 싸요.여러분.
+쿠알라룸푸르
+(
+7
+우
+두리안을 먹어 봤어요?정말 !
+_네요
+맛있는 과일이에요.한번 먹어 보세요
+아이가
+다음 주부터 방학이지요?여러분은 방학에 무엇을 하려고
+해요?페낭에 가서 따뜻하고 재미있는 방학을 만들어 보세요
+12.
+148
+이 글의 제목으로 알맞은 것을 고르세요.
+16.
+149
+①페낭에 가 보세요.
+② 말레이시아는 따뜻해요.
+서울대 한국어
+2시간
+대전7가지
+걸려요
+서울에서
+③ 맛있는 과일을 사 주세요.
+④쿠알라룸푸르에서 페낭까지멀어요.
+복습7
+서울
+.2
+2시간
+17.⑦에 들어갈 알맞은 말을 고르세요.
+대전
+①그래서
+② 그러면
+③ 그런데
+④그렇지만
+13.
+18.
+이 글의 내용과 같은 것을 고르세요
+②두리안은비싼 과일이에요.
+1히샴의 고향은 쿠알라룸푸르예요.
+선생님게 사과는 드렸이요
+민수는
+④페낭은 배를 타고 가야 돼요.
+③한국 회사가 다리를 만들었어요.
+[19-20]다음을 읽고 맞으면 0,틀리면 X하세요.
+[14-15]대화를 읽고 알맞은 말을 쓰세요.
+저는 먹있는 남자 친구가 있습니다.제 남자 친구는 한국 사람이지만 우리는 캐나다에서
+14. 가:방학에 뭐 할 거예요?
+처음 만났습니다.캐나다의 대학교에서 같이 영어를 공부했습니다.
+부산에 가려고 해요
+나:
+제 남자 친구는 마음이 따뜻한 사람입니다.제 한국어 숙제도 도와주고 저를 항상 격정해
+가:그래요?저도 부산에 가려고 해요.
+줍니다.지난주 목요일은 제 생일이었습니다.남자 친구가 예뿐 지갑도 사 주고 생일 축하
+노래도 해 주었습니다.저는 맛있는 음식을 만들어서 남자 친구와 같이 먹었습니다.
+15. 가:매운 음식을 못 먹어요.한국 식당에서 무슨 음식을 먹어야 돼요?
+다음 주에 저는 남자 친구 부모님을 만날 겁니다.그리고 우리는 내년에 결혼을 해서
+비빙밥을
+나:
+한번
+억여 보세요
+캐나다로 여행을 가려고 합니다.저는 제 남자 친구를 정말 사랑합니다.
+가:그래요?비빙밥은 안 매워요?
+(O)
+19.
+남자
+친구가 선물을 사주었습니다.
+20.
+DONE 71.8130000000001

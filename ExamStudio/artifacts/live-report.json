@@ -1,0 +1,114 @@
+{
+  "synthetic_fixtures": true,
+  "checks": [
+    {
+      "name": "model_capabilities",
+      "status": "passed",
+      "seconds": 0.83,
+      "result": [
+        {
+          "name": "qwen3-vl:4b-instruct",
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools"
+          ],
+          "digest": "ee4b975b58c17ce268cd19d40db35d5edc64603035d2ffc1fee1968eb0947f7b"
+        },
+        {
+          "name": "qwen3-vl:4b",
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "digest": "1343d82ebee38e26a4dd6b0180b915eb91550184e67c505dea97509571c8f683"
+        },
+        {
+          "name": "gemma4:e2b",
+          "capabilities": [
+            "completion",
+            "vision",
+            "audio",
+            "tools",
+            "thinking"
+          ],
+          "digest": "7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e"
+        },
+        {
+          "name": "embeddinggemma:latest",
+          "capabilities": [
+            "embedding"
+          ],
+          "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+        }
+      ]
+    },
+    {
+      "name": "note_embedding",
+      "status": "passed",
+      "seconds": 10.36,
+      "result": {
+        "source_id": "cba5def0b5144436b2a36a121a35ec64",
+        "segments": 1,
+        "first_text": "광합성은 빛에너지를 화학 에너지로 전환하는 과정이다. 식물은 이산화 탄소와 물을 사용하여 포도당과 산소를 만든다. 식물 세포의 엽록체에서 광합성이 일어난다. 엽록소는 빛을 흡수한다. 세포 호흡은 포도당을 분해하여 생명 활동에 필요한 에너지를 얻는 과정이다. 물의 상태 변화에서 융해는 고체가 액체로 변하는 현상이고, 응고는 액체가 고체로 변하는 현상이다."
+      }
+    },
+    {
+      "name": "image_vision_embedding",
+      "status": "passed",
+      "seconds": 15.69,
+      "result": {
+        "source_id": "1242e7cbb1a84968abe7ee63560fb26c",
+        "segments": 1,
+        "first_text": "이미지에 보이는 글자와 문장은 다음과 같습니다:\n\n---\n\n**검증용 학습 자료 · 광합성**\n\n**광합성: 빛에너지를 화학 에너지로 전환한다.**\n\n**식물은 이산화 탄소와 물을 사용한다.**\n\n**광합성의 생성물은 포도당과 산소이다.**\n\n**엽록체에서 광합성이 일어난다.**\n\n---\n\n이미지에는 시각적 요소(그림, 표, 차트 등)가 없습니다. 따라서 시각 정보는 없습니다."
+      }
+    },
+    {
+      "name": "scanned_pdf_vision_embedding",
+      "status": "passed",
+      "seconds": 7.44,
+      "result": {
+        "source_id": "8e39e91ff1254419bf5e718936a5cf53",
+        "segments": 1,
+        "first_text": "[시각 자료 인식 · 검토 필요]\n검증용 학습 자료 · 광합성\n\n광합성: 빛에너지를 화학 에너지로 전환한다.\n\n식물은 이산화 탄소와 물을 사용한다.\n\n광합성의 생성물은 포도당과 산소이다.\n\n엽록체에서 광합성이 일어난다."
+      }
+    },
+    {
+      "name": "text_pdf_embedding",
+      "status": "passed",
+      "seconds": 2.33,
+      "result": {
+        "source_id": "e045820d06b74a019de8ccbddd6914b7",
+        "segments": 1,
+        "first_text": "Photosynthesis transforms light energy into chemical energy. Plants use carbon dioxide and water."
+      }
+    },
+    {
+      "name": "video_visual_embedding_no_audio",
+      "status": "passed",
+      "seconds": 8.08,
+      "result": {
+        "source_id": "eed320ae4785480ba2705ad3798dc6be",
+        "segments": 1,
+        "first_text": "검증용 학습 자료 · 광합성\n\n광합성: 빛에너지를 화학 에너지로 전환한다.\n\n식물은 이산화 탄소와 물을 사용한다.\n\n광합성의 생성물은 포도당과 산소이다.\n\n엽록체에서 광합성이 일어난다."
+      }
+    },
+    {
+      "name": "grounded_generation_and_pdf",
+      "status": "failed",
+      "seconds": 23.62,
+      "error": "문항 형식·근거 검사를 통과하지 못했습니다. 문항 수를 줄이거나 다른 모델로 다시 시도하세요."
+    },
+    {
+      "name": "youtube_public_captions",
+      "status": "passed",
+      "seconds": 2.62,
+      "result": {
+        "segments": 13
+      }
+    }
+  ],
+  "model": "qwen3-vl:4b-instruct"
+}

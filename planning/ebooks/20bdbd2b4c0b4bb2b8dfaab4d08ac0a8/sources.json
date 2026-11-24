@@ -1,0 +1,1622 @@
+{
+  "policy": "existing_embedded_sources_only",
+  "page_numbering": "physical PDF page, 1-based",
+  "sources": [
+    {
+      "source_id": "S1",
+      "file": "pdfs/URP_cookbook_shaders_and_visual_effects_Unity_6_final.pdf",
+      "sha256": "9ad314be3bbf0a7a71ce5e12193b885ad36b136a8bc43b73ebb19af7af6ea97b",
+      "pages": [
+        5,
+        6,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        126,
+        127,
+        129,
+        130,
+        131,
+        132,
+        133,
+        136
+      ],
+      "indexed_records": [
+        {
+          "kind": "pdf_text",
+          "page": 5,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 5,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 5,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 6,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 6,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 6,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 6,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 35,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 35,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 35,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 36,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 36,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 36,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 36,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 36,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 37,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 37,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 37,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 38,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 38,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 38,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 38,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 38,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 39,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 39,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 39,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 40,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 40,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 40,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 41,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 41,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 41,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 41,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 41,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 42,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 42,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 42,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 43,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 43,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 43,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 43,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 56,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 56,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 56,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 57,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 57,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 57,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 57,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 58,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 58,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 58,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 59,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 59,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 60,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 60,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 60,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 61,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 61,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 61,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 61,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 62,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 62,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 63,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 63,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 63,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 63,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 115,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 115,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 115,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 115,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 115,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 116,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 116,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 116,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 116,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 117,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 117,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 117,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 118,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 118,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 118,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 118,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 119,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 119,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 119,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 119,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 120,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 120,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 120,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 120,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 121,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 121,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 121,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 126,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 126,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 126,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 126,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 126,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 127,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 127,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 127,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 129,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 129,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 129,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 129,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 130,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 130,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 130,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 130,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 131,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 131,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 131,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 131,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 131,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 132,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 132,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 132,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 132,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 132,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 132,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 133,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 133,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 133,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 133,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 136,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 136,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 136,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 136,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "page": 5,
+          "text": "© 2025 Unity Technologies\n5 of 151 | unity.com\nIntroduction\nA dash of post-processing effects, a cup of decals, a pinch of color grading, and some \nsparkling water: It’s time to cook up some high-quality lighting and visual effects in your games \nusing the Universal Render Pipeline (URP). \nOver 12 chapters, our URP cookbook offers up numerous recipes for creating popular effects. \nAdditionally, sample scenes based on these recipes are available to download from this \nGitHub repo maintained by the main author, Nik Lever.\nThis guide is aimed at intermediate Unity users who have developed projects in Unity, know \nhow to use URP features, and have some knowledge of writing HLSL-based shaders.\nYou’ll get all the ingredients you need to:\n\t\n—\nCreate an x-ray-like image effect with stencils.\n\t\n—\nBuild a toon and outline shader with Shader Graph.\n\t\n—\nAdd an ambient occlusion effect with post-processing.\n\t\n—\nUse Photoshop and a LUT image to add color grading to your scenes.\n\t\n—\nProduce reflections and refraction, and much more."
+        },
+        {
+          "page": 6,
+          "text": "© 2025 Unity Technologies\n6 of 151 | unity.com\nIntroduction | Getting started with this guide | Stencils | \nThe e-book and the downloadable sample scenes for each recipe are now updated for Unity 6. \nNew additions to this guide include:\n\t\n—\nTwo new recipes for procedural noise and compute shaders\n\t\n—\nA full revision of the Toon shader\n\t\n—\nA section on how to implement Adaptive Probe Volumes (APVs), a quick and flexible \nalternative to light probes\n\t\n—\nSteps on how to use the new Render Graph API for creating Renderer Features\nReference this cookbook alongside the e-book Introduction to the Universal Render Pipeline for \nadvanced Unity creators. There is also a playlist  of URP tutorials on Unity’s YouTube channel, \nproviding both general and more specialized tips for creating lighting and effects for your games.\nWe hope you have fun creating beautiful effects for your game. \nMany of the recipes in this e-book use High-Level Shader Language or HLSL. If you are \nnew to this language then see the following resources for a good introduction:\n\t\n—\nExample of custom shaders from the Unity Manual\n\t\n—\nRonja’s HLSL tutorials\n\t\n—\nUdemy: Learn Unity Shaders from Scratch\n\t\n—\nThe Book of Shaders\nThis image is from PRINCIPLES, a sample of what URP can achieve in the hands of experienced developers. PRINCIPLES  is an adventure \ngame from COLOPL Creators, the technology brand of COLOPL Inc, who developed the series of Shironeko Project and Quiz RPG: The World \nof Mystic Wiz. Experience a deep underworld that makes use of Unity’s latest features, including URP, for stunning graphics and immersive 3D \nsound. PRINCIPLES is currently available on App Store or Google Play. You can also watch an interview with the studio here."
+        },
+        {
+          "page": 35,
+          "text": "© 2025 Unity Technologies\n35 of 151 | unity.com\n| Instancing | Toon and outline shading | Ambient occlusion | \nSimple toon shading\nTo see what the shader looks like, go to Scenes > Toon Shading > Simple Toon Shading. We’ll \nsplit the challenge into two different shaders, with the first shader being the main color choice \nfor each pixel in the model. \nShading\nThe simplest possible lighting model uses Lambert lighting. This lighting model simply takes \nthe dot product of the light direction and the world space normal at this point. The image \nbelow shows the shader graph for this shader. \nThe Simple Toon Shading Shader Graph\nStarting on the left is a Normal Vector node and a Main Light Direction node. These two \nvectors are put into a Dot Product node. The output from this will be 1 when the two vectors \nare inline and -1 when the two vectors are in opposite directions. For lighting you want the \nmaximum when the two vectors are in opposite directions. \nThe Lambert Lighting model"
+        },
+        {
+          "page": 36,
+          "text": "© 2025 Unity Technologies\n36 of 151 | unity.com\n| Instancing | Toon and outline shading | Ambient occlusion | \nA Remap node is used here. This useful node can convert an input value from a range to a new \nvalue based on another range. The In Min Max is set to -1, 1 and the Out Min Max is set to 1, \n0. Now if the In value is -1, the Out will be 1 and if the In value is 1 the Out value is 0. \nThe graph has two properties: Texture and Shades. Shades is an integer value defining \nhow many ramped steps are allowed in the range 0 to 1. You need a mechanic that will step \nthe value rather than give a continuous interpolation. First, use a Divide node to divide 1 by the \nShades property. If Shades is 4 then at this point the output of the Divide node will be 0. 25. \nThen, use a second Divide node, dividing the output of the Remap node by the output from the \nShades Divide node. The effect is to change the range from [0, 1] to [0, Shades]. Use a Round \nnode to convert the value to an integer value. At this point the value can only be 0, 1, …, Shades.\nOutlining \nThe simplest technique for adding outlines is to add a second pass that only renders back-\nfacing polygons and uses a vertex shader that moves the vertex a small amount along the \nvertex normal. This shader is included in the GitHub samples via Scenes > Toon Shading  > \nVertexOutline; its graph is shown here: \nAn outline shader using a back-facing vertex shift technique\nThe Normal Vector node, with Space set to Object, is fed into a Multiply node. This is \nmultiplied by the Thickness value for the material. The output from this is added to the Object \nPosition, moving the vertex position slightly out from the object modeled location. This is \nthe input to the Vertex Position property. The shader property Universal > Render Face is \nset to Back using the panel in Graph Inspector > Graph Settings. A shader graph allows a \nsingle pass only so to add this to the render you need to add a second material using the \nGameObject Inspector."
+        },
+        {
+          "page": 37,
+          "text": "© 2025 Unity Technologies\n37 of 151 | unity.com\n| Instancing | Toon and outline shading | Ambient occlusion | \nAdding a second material\nThe scene in Scenes > Toon Shading > Simple Toon Shading shows the second material \nbeing used. View the material VertexOutline in the same folder, in the Inspector, and set \nThickness to 0. 02.  \nUsing this technique is effective for simple convex shapes. But as shapes become \nmore complex it does not create a consistent equal thickness line, as the image below \ndemonstrates. Let’s look at an alternative approach.\nOutlining using an expanded back facing model: simple sphere (left), complex model (right)\nToon shading\nTo see what the alternative shader looks like, go to Scenes > Toon Shading > Toon Shading. \nAs before, the shading task is split into two different shaders: Shading and outlining. The first \nstep is to set the main color choice for each pixel in the model. \nShading\nThe only Shader Graph node for the Main Light is the Main Light Direction node. \nNote: In URP the Main Light is the Direction Light with the greatest intensity."
+        },
+        {
+          "page": 38,
+          "text": "© 2025 Unity Technologies\n38 of 151 | unity.com\n| Instancing | Toon and outline shading | Ambient occlusion | \nThe Main Light Direction node was used in the simple toon shading recipe. To improve the \nsimple version you can incorporate light color and shadows. Let’s start by accessing the Main \nLight using a custom function, which you’ll find in the file Shaders > HLSL > Custom Lighting.\nhlsl.\nvoid MainLight_float(float3 WorldPos, out float3 Direction, out float3 Color, out \nfloat DistanceAtten, out float ShadowAtten)\n{\n#ifdef SHADERGRAPH_PREVIEW\n    Direction = float3(0.5, 0.5, 0);\n    Color = 1;\n    DistanceAtten = 1;\n    ShadowAtten = 1;\n#else\n\t\nfloat4 shadowCoord = TransformWorldToShadowCoord(WorldPos);\n    Light mainLight = GetMainLight(shadowCoord);\n    Direction = mainLight.direction;\n    Color = mainLight.color;\n    DistanceAtten = mainLight.distanceAttenuation;\n\t\n#if !defined(_MAIN_LIGHT_SHADOWS) || defined(_RECEIVE_SHADOWS_OFF)\n\t\n\t\nShadowAtten = 1.0h;\n\t\n#else\n        ShadowSamplingData shadowSamplingData = GetMainLightShadowSamplingData();\n        float shadowStrength = GetMainLightShadowStrength();\n        ShadowAtten = SampleShadowmap(shadowCoord,  \n        TEXTURE2D_ARGS(_MainLightShadowmapTexture,\n        sampler_MainLightShadowmapTexture),\n        shadowSamplingData, shadowStrength, false);\n    #endif\n#endif\n}\nIt’s good practice to add a block of code inside a #ifdef SHADERGRAPH_PREVIEW \npreprocessor directive that defines the behavior while creating the Shader Graph Asset. This \nspecifies the values to default to in the graph preview window. \nThe WorldPos is converted into a shadow coordinate using the function \nTransformWorldToShadowCoord. The functions used in this code come from the \nUniversal Render Pipeline package and are available to custom functions in Shader Graph. \nWhen the function GetMainLight is used with a float4, the ShadowAttenuation property of \nthe returned light is set. This is needed in the graph that uses this custom function."
+        },
+        {
+          "page": 39,
+          "text": "© 2025 Unity Technologies\n39 of 151 | unity.com\n| Instancing | Toon and outline shading | Ambient occlusion | \nThis code is used in the Main Light subgraph (see image below), which you’ll find in the folder \nShaders > Subgraphs. Let’s review it.\nMain Light subgraph\nThe Custom Function node takes a Position node set to Absolute World as its only input. The \nfunction returns Direction, Color, DistanceAtten (which remains unused), and ShadowAtten. To \nallow for self shadowing, you’ll need to get the dot product of the light direction and the World \nnormal, and clamp this between 0 and 1. You don’t want negative values."
+        },
+        {
+          "page": 40,
+          "text": "© 2025 Unity Technologies\n40 of 151 | unity.com\n| Instancing | Toon and outline shading | Ambient occlusion | \nNow that you have a way of accessing the Main Light, you can use it to create a simple toon \nshader. Take a look at Scenes > Toon Shading  > Toon Shading to see the graph (also in image \nbelow). \nSimple Toon graph\nThe first node is the Main Light subgraph. The ShadowAttenuation and SelfShadowing outputs \nare multiplied together. The trick is to pass this output into a Sample Gradient node that works \nwith a ramped gradient, so light levels are not smooth, but instead jump in stages based on \nthe gradient. \nTaking a smoothly changing input and processing it with a gradient is another useful technique \nfor a number of shading challenges. The rest of the graph combines light color with the \nramped level, then combines this with the sampled texture to generate the color to use for the \nbase color."
+        },
+        {
+          "page": 41,
+          "text": "© 2025 Unity Technologies\n41 of 151 | unity.com\n| Instancing | Toon and outline shading | Ambient occlusion | \nOutlining \nA more sophisticated technique for outlining uses \nSobel Filter edge detection. You can use a post-\nprocessing technique for this. Imagine the current \npixel being analyzed is the orange square in the image \nto the right. You want to check how a buffer for the \norange pixel differs from the gray squares. The buffers \nto check are the Color G-buffer and the Normal \nG-buffer. If the variation meets a property intensity \nthen you can consider the orange pixel to be on an \nedge boundary and update its color to an Outline \nColor property. \nSobel Filtering\nTo handle this you can create a Shader \nGraph using Create > Shader Graph \n> URP > Full Screen Shader Graph. \nOr you can change the behavior of \nan existing Shader Graph using the \nGraph Inspector which is accessed by \nclicking on the icon in the top right of \nthe Shader Graph window (the “i” in a \ncircle icon). \nThe Material property drop-down in the Shader Graph Inspector\nTake a look at Scenes > Toon Shading > Outline to see the Shader Graph. Let’s look first at \nthe Detect edges based on the world space normals section of the graph, starting on the left. \n1.\t\nThe first node is a Screen node, which gives the rendered image size in pixels. You can \nconvert this into a Vector2. \n2.\t\nThen you divide the Outline Thickness property by this vector using a Divide node. Now \nyou have a value you can use as an offset value. \n3.\t\nYou use a Split node to access the x and y values of the offset value; the Split node \nprovides RGBA outputs wherein r=x and g=y. \n4.\t\nCreate two Vector2s, one to give an offset in the x and the other in the y. The x offset \nhas y=0 and the y offset has x=0. Now you can use Add and Subtract nodes to add and \nsubtract the offset from the current Screen Position. \n5.\t\nAt this point you have four positions in screen space: [0,0] at the bottom left and [1,1] top \nright. Use four URP Sample Buffer nodes to get the world normal at this position."
+        },
+        {
+          "page": 42,
+          "text": "© 2025 Unity Technologies\n42 of 151 | unity.com\n| Instancing | Toon and outline shading | Ambient occlusion | \n6.\t\nSubtract the normal at the left from the normal at the right and get the Length of this new \nvector, and then subtract the lower normal from the upper normal to get the Length of \nthe vector. \n7.\t\nYou now have a scalar value of the difference between the pixel to the left of the current \nscreen pixel and the pixel to the right and between the pixel below and the one above. \n8.\t\nUse an Add node to sum these values to give a total difference as a scalar value for the \nfour pixels being analyzed. To complete the analysis use a Step node, returning 1 if the \nvalue is over the Normal Threshold property. \nDetecting edges based on world-space normals.\n9.\t\nYou do more or less the same thing for the color buffer, except you’ll access the Blit \nSource, not Normal World Space, and use Color Threshold rather than Normal Threshold. \nFor the Color edge detection, the sample Source Buffer is set to Blit Source."
+        },
+        {
+          "page": 43,
+          "text": "© 2025 Unity Technologies\n43 of 151 | unity.com\n| Instancing | Toon and outline shading | Ambient occlusion | \n10.\t\nAfter step 9 there should be two outputs that are either 0 or 1. The remainder of the \ngraph is shown below. The lines appearing from the left are from the output of the normal \nedge detection (upper) and color edge detection (lower). Use an Add node to add these \nvalues and now you should have a value that can be 0, 1, or 2. \n11.\t\nUse a Saturate node to clamp this value between 0 and 1. \n12.\t\nThen use a Lerp node to interpolate between the existing pixel, supplied by a URP \nSample Buffer node and the Outline Color property. There is an option to use an Overlay. \nIf this is set to On then the output is the composite of the existing Blit Source and the \nOutline Color property. If Overlay is set to Off then just the Outline Color or black is \npassed. The final output goes to the Fragment Base Color input.\nThe final nodes of the Outline shader\nThis recipe provides the key techniques for toon shading. \nMore resources  \n\t\n—\nUnity Open Project GitHub (most of the code from this chapter is from the Open Project)\n\t\n—\nUnity Open Project on YouTube\n\t\n—\nYouTube tutorials from Ned Makes Games (includes a short series on toon shading)\n\t\n—\nYouTube tutorial about using Unity’s SobelFilter.shader from AE Tuts (a channel that \nfocuses on Shader Graph tutorials)\n\t\n—\nEdge detection using a Sobel filter by Alexander Ameye\n\t\n—\nDaniel Ilett’s Cel Shading series and Fullscreen outline shader tutorial"
+        },
+        {
+          "page": 56,
+          "text": "© 2025 Unity Technologies\n56 of 151 | unity.com\n| Decals | Water | LUT for color grading | \nThis recipe is for making a simple water shader. It’s created in Shader Graph to make the steps \nmore accessible to artists and designers. \nThe shader is built in three stages: \n\t\n—\nCreating the water color\n\t\n—\nMoving tiled normal maps to add wavelets to the surface\n\t\n—\nAdding moving displacement to the vertex positions to create a swell effect  \nA still from a video showing a simple water shader in motion.\nTo view the final result, open the Water scene in the folder Scenes > Water. The final shader \nuses two subgraphs, DepthFade and TextureMovement; it’s a good idea to look at them before \nyou review the water shader. The Water scene uses the WaterURPSettings Asset, with the \nDepth Texture and Opaque Texture options enabled. Note that the Opaque Texture is only \nrequired if you add further effects not covered in this recipe, such as refraction.\nDepth Texture and Opaque Texture selected in the WaterURPSettings asset"
+        },
+        {
+          "page": 57,
+          "text": "© 2025 Unity Technologies\n57 of 151 | unity.com\n| Decals | Water | LUT for color grading | \nDepthFade subgraph\nThe DepthFade subgraph\nThe shallow and deep parts of the water each require their own color. The final color of the \nwater will be a blend of these two colors, based on a Depth property. Depth is the distance \nbetween the surface of the water and the geometry below it. Since the water shader is set \nas transparent, opaque geometry will already be rendered, and because Depth Texture is \nselected for the URP Settings Asset, the current depth can be read. \nA Scene Depth node with Sampling set to Eye mode gives the distance from the eye to the \nopaque geometry at the current pixel. The Screen Position node, with Raw selected as the \nmode of its output value, holds the information about rendering the current pixel of water. A \nSplit node is used since you want the W component, which stores the distance from the eye to \nthe current pixel of water. \nSubtracting the water distance from the distance of the existing opaque geometry gives a \nguide to the depth of the water, albeit a ray from the eye position, not a ray directly down. \nNext, a Divide node controls where the edge between shallow and deep appears. The output \nfrom this subgraph should be between 0 and 1, so you’ll use a Saturate node which acts as a \nspecialized Clamp node by always restricting the output between 0 and 1."
+        },
+        {
+          "page": 58,
+          "text": "© 2025 Unity Technologies\n58 of 151 | unity.com\n| Decals | Water | LUT for color grading | \nTextureMovement subgraph\nTextureMovement subgraph\nThe water shader has a number of moving textures that are handled using the \nTextureMovement subgraph. In this subgraph, a Time node is used as one input to a Multiply \nnode. The input Speed is divided by 100 and forms the second input to the Multiply node. The \noutput from the Multiply node acts as the Offset input to a Tiling and Offset node. The Scale \nproperty forms the Tiling input. Over time, this simple subgraph will update the UV used by a \nSample Texture 2D node given a Speed and Scale input.\nWater shader \nNow it’s time to create the water shader, based on a Lit Shader Graph, via URP > Lit Shader \nGraph.\nCreate > Shader Graph > URP > Lit Shader Graph"
+        },
+        {
+          "page": 59,
+          "text": "© 2025 Unity Technologies\n59 of 151 | unity.com\n| Decals | Water | LUT for color grading | \nNext, you’ll use the Graph Inspector to set the Surface Type.\nSetting the Surface Type\nEdit the graph, starting with Color. \nColor\nColor and Alpha\nColor is handled by adding a DepthFade subgraph. The subgraph uses a float Depth property \nfor control. If the output goes directly to the Base Color input of the Fragment shader, it results \nin the below image: shallow water is black and deeper water white. The higher the value of \nDepth, the more the black spreads. Black indicates 0 and white 1."
+        },
+        {
+          "page": 60,
+          "text": "© 2025 Unity Technologies\n60 of 151 | unity.com\n| Decals | Water | LUT for color grading | \nPlugging the output from DepthFade directly into Fragment > Base Color\nInstead of linking the DepthFade directly to the Base Color input, it goes to a Lerp node. \nShallowWaterColor is input A, replacing the black color, and DeepWaterColor is input B, \nreplacing the white. When setting the alpha for these colors make sure the shallow water is \nmore transparent. The Lerp output goes to Fragment > Base Color. For the Alpha, you’ll use \na Split node, linking the A output with Fragment > Alpha. This produces the result seen in the \nfollowing image.  \n Dense mesh and colored water"
+        },
+        {
+          "page": 61,
+          "text": "© 2025 Unity Technologies\n61 of 151 | unity.com\n| Decals | Water | LUT for color grading | \nThe actual water is a plane, but to allow for vertex displacement, the mesh has many more \nvertices as the image shows.\nThis simple flat surface is a start but needs more work, namely, normal maps. \nNormal maps\nControlling the Fragment > Normal\nNormal maps add moving wavelets to the surface. The first input property is Wave Speed, \nwhich is used as the Speed input to a TextureMovement subgraph. Scale is hard set to 50,50, \nand, via a second TextureMovement node, Speed is preprocessed by a Multiply node to be \nminus half the Wave Speed property. \nThe next step in calculating the normal is to sample the Normal texture twice using the UV \nprocessed by the two TextureMovement subgraph nodes. Add the two normals together to \nget the combined effect of the two moving textures. The shader has a Normal Strength float \nproperty, which could be used as the Strength input to a Normal Strength node. But you want \nthe wavelets to die back nearer to the edge. To control this, use the DepthFade subgraph \nnode with the shader property Edge Distance controlling the spread. This is used as the T \ninput to a Lerp node blending between 0 and Normal Strength. The output of this stage of the \ngraph goes to Fragment > Normal."
+        },
+        {
+          "page": 62,
+          "text": "© 2025 Unity Technologies\n62 of 151 | unity.com\n| Decals | Water | LUT for color grading | \nNow you have controllable wavelets whose reflective property can be tweaked by controlling \nthe Smoothness of the Fragment using a simple float property. The following image shows the \neffect of changing the Smoothness value.\nApplying different levels of smoothness to the wavelets, left to right: 0, 0. 5, and 1\nThe next step is to enable vertex displacement to add motion to the water.\nSwell\nControlling the swell using Gradient Noise"
+        },
+        {
+          "page": 63,
+          "text": "© 2025 Unity Technologies\n63 of 151 | unity.com\n| Decals | Water | LUT for color grading | \nFor this step, you’ll use a TextureMovement subgraph node again. Speed is set using the \nshader float property Swell Speed, and Scale is hard set to 50,50. This acts as the UV input \nto a Gradient Noise node with Scale hard set to 1. You use a Multiply node to control this value \nusing the shader float property Displacement. The purpose of these nodes is to set a Y value \nfor vertex in object space. Notice the Space parameter of the Position node is set to Object. \nThis links with a Split node and then a Combine node; Combine receives the R and B values \ndirectly from the Split node, with R being Position X and B being Position Z. The G value for Y \ncomes from the Gradient Noise path. The RGB(3) output links to the Vertex > Position.\nIf you view the scene in Play mode you can see the swell moving through the water, especially \nat the edges. \nThe final result\nWhile this recipe forms the basis of a simple water shader, you can enhance it using caustic \nreflections, refraction, and foam. See the links below for additional guidance. \nMore information\n\t\n—\nUnity YouTube tutorial\n\t\n—\nCaustic reflections tutorial by Alan Zucconi\n\t\n—\nStylized water tutorial by Binary Lunar"
+        },
+        {
+          "page": 115,
+          "text": "© 2025 Unity Technologies\n115 of 151 | unity.com\n| Volumetrics | Procedural noise | Compute shaders | \nProcedural noise is a powerful technique used for generating textures, terrains, and other \nenvironmental elements in a way that appears random but can be finely controlled. By using \nalgorithms to generate these effects, developers can create vast, varied worlds without the \nneed to handcraft every detail. \nUnity supports several types of procedural noise, including Gradient/Perlin noise, Simplex \nnoise, Voronoi/Worley, each of which has unique applications and benefits. Understanding and \nimplementing procedural noise can enhance both the aesthetic and performance aspects of a \ngame or interactive experience.\nProcedural Noise examples left to right: Gradient, Simplex, and Voronoi\nTypes of procedural noise\nThe most common types of procedural noise in Unity are Perlin noise and Simplex noise, both \ndeveloped by Ken Perlin. \nPerlin noise is the go-to algorithm for creating smooth, natural-looking variations in textures, \nterrains, and animations. It generates smooth, continuous patterns that avoid harsh edges, \nmaking it ideal for things like mountainous terrain, cloud textures, or water waves. Simplex \nnoise is a more efficient alternative, especially for three-dimensional applications. It provides \na smoother result and is computationally less intensive than Perlin noise, which is helpful for \nmobile games or VR environments where performance is critical.\nImplementing procedural noise in Unity\nIn Unity, procedural noise can be implemented through shaders or directly in C# scripts. For \n2D textures, the Mathf.PerlinNoise() function is particularly accessible and useful. \nIt generates noise values based on X and Y coordinates, which makes it easy to apply to \nterrains, textures, or particle effects. By adjusting parameters like frequency, amplitude, and \nscale, developers can control the noise output to achieve different visual effects."
+        },
+        {
+          "page": 116,
+          "text": "© 2025 Unity Technologies\n116 of 151 | unity.com\n| Volumetrics | Procedural noise | Compute shaders | \nFor example, a developer might want to use Perlin noise to create a heightmap for a terrain. \nThis can be done by generating a grid of Perlin noise values and mapping those values to \nheight levels. As each noise value corresponds to a point on the terrain, this can result in hills, \nvalleys, and other natural formations without the need to manually sculpt them. Unity’s terrain \ntools can then apply these heightmaps to create a 3D terrain, which can be further refined by \nadding textures or using other procedural generation techniques.\nProcedural heightmap example\nHere’s a basic example of how to generate a heightmap in Unity using Perlin noise in a C# \nscript. This script will create a terrain with hills and valleys by applying Perlin noise to a Terrain \nGameObject.\n1. Create a Terrain GameObject in Unity.\n2. Attach the script below to Terrain.\n3. Adjust the parameters as desired to control the look of the terrain.\nProcedural height example\nusing Unity.VisualScripting;\nusing UnityEngine;\n[ExecuteInEditMode]\npublic class ProceduralHeight : MonoBehaviour\n{\n    public int depth = 20; // The max height of the terrain\n    public float scale = 20f; // Controls how \"stretched\" the noise appears"
+        },
+        {
+          "page": 117,
+          "text": "© 2025 Unity Technologies\n117 of 151 | unity.com\n| Volumetrics | Procedural noise | Compute shaders | \n    private int width = 256; // Width of the terrain\n    private int height = 256; // Height of the terrain\n    private float offsetX = 100f; // Offset for X coordinate (randomized at start)\n    private float offsetY = 100f; // Offset for Y coordinate (randomized at start)\n    private int _depth;\n    private float _scale;\n    private Terrain terrain;\n    void Start()\n    {\n        // Randomize offsets for a unique terrain each time\n        offsetX = Random.Range(0f, 9999f);\n        offsetY = Random.Range(0f, 9999f);\n        _depth = depth;\n        _scale = scale;\n        terrain = GetComponent<Terrain>();\n        terrain.terrainData = GenerateTerrain(terrain.terrainData);\n    }\n    TerrainData GenerateTerrain(TerrainData terrainData)\n    {\n        terrainData.heightmapResolution = width + 1;\n        terrainData.size = new Vector3(width, depth, height);\n        terrainData.SetHeights(0, 0, GenerateHeights());\n        return terrainData;\n    }\n    float[,] GenerateHeights()\n    {\n        float[,] heights = new float[width, height];\n        for (int x = 0; x < width; x++)\n        {\n            for (int y = 0; y < height; y++)\n            {\n                float xCoord = (float)x / width * scale + offsetX;\n                float yCoord = (float)y / height * scale + offsetY;"
+        },
+        {
+          "page": 118,
+          "text": "© 2025 Unity Technologies\n118 of 151 | unity.com\n| Volumetrics | Procedural noise | Compute shaders | \n                heights[x, y] = Mathf.PerlinNoise(xCoord, yCoord);\n            }\n        }\n        return heights;\n    }\n    void Update(){\n        if ( depth != _depth || scale != _scale ){\n            terrain.terrainData = GenerateTerrain(terrain.terrainData);\n             _depth = depth;\n             _scale = scale;\n        }\n    }\n}\nLet’s look at some key values/properties in this script:\n\t\n—\ndepth: This is the vertical scale of the terrain; a higher value will create taller hills.\n\t\n—\nwidth and height: These are the dimensions of the terrain.\n\t\n—\nscale: This controls how “zoomed in” the noise is; a higher value creates smoother, \nbroader hills.\n\t\n—\noffsetX and offsetY: Random offsets are added to vary the terrain layout each time the \nscript runs.\nThe GenerateHeights() function creates a 2D array representing the height values of \neach point on the terrain. Each value is generated using Mathf.PerlinNoise, which gives \na smooth, natural variation based on xCoord and yCoord (scaled by width, height, and scale).\nIn the resources you will find this example at Scenes > Procedural Noise > Terrain. This \nsimple heightmap generation technique can be modified to add more complexity, like using \nmultiple layers of Perlin noise for fractal-like terrain or applying additional noise functions."
+        },
+        {
+          "page": 119,
+          "text": "© 2025 Unity Technologies\n119 of 151 | unity.com\n| Volumetrics | Procedural noise | Compute shaders | \nUsing noise to generate a wood texture\nExamples of using procedural noise for a wood texture\nAnother use for procedural noise is to create shaders that mirror natural textures, like the \nwood textures pictured above. Take a look at Scenes > Procedural Noise > Wood to find this \nexample. Here you’ll see two different wood shaders, one highly stylised and the other more \nrealistic. Let’s start by creating the stylised version: \n1.\t\nCreate a Shader Graph via Shader Graph  > URP > Lit Shader Graph\n2.\t\nAdd these properties: \na.\tColorA (Color default: 7D490B)\nb.\tColorB (Color default: BB905D)\nc.\tFrequency (Float default: 2)\nd.\tNoiseScale (Float default: 6)\ne.\tPatternIntensity (Float default: 0.6)\nf.\tContrast (Float default: 4)\n3.\t\nCreate a Geometry > UV node, Channel UV0.\n4.\t\nCreate a Procedural > Noise > GradientNoise node. Link the output from step 3 to the \nUV input and set the Scale input to 5. Leave the Hash Type as Deterministic. \n5.\t\nCreate a Multiply node and set input A as the output from step 4 and input B as the \nproperty NoiseScale. \n6.\t\nCreate an Add node and link the output from step 5 to input B.\n7.\t\nReturn to the UV node of step 3. Above the Gradient Noise node create a Split node and \nlink the output from the UV node to its input."
+        },
+        {
+          "page": 120,
+          "text": "© 2025 Unity Technologies\n120 of 151 | unity.com\n| Volumetrics | Procedural noise | Compute shaders | \n8.\t\nCreate a Multiply node and set the Split node G output as input A and the property \nFrequency as input B.\n9.\t\nLink the output from step 8 to input A of step 6.\n10.\t\nCreate a Fraction node and link the output from the Add node to its input.\n11.\t\nCreate a One Minus node and link its input to the output from step 10.\n12.\t\nCreate a Multiply node and link the output from step 11 to input A and the property \nContrast to input B.\n13.\t\nCreate another Multiply node and link input A to the output from step 10 and input B to \nthe output from step 12.\n14.\t\nCreate a Power node and link input A to the output from step 13 and input B to the \nproperty PatternIntensity.\n15.\t\nCreate an Add node and link input A to the R output of the Split node from step 7 and the \nB input link to the output from step 14.\n16.\t\nCreate a Lerp node and set input A to the property ColorA, input B to the property \nColorB and input T to the output from step 15. \n17.\t\nLink the output from step 16 to the Fragment Base Color. \nThe stylised wood Shader Graph\nThe UV u value is used to set the grain position that is passed directly to the final Add node. \nThe v value goes through a complex chain of manipulation. Starting with Gradient Noise this is \nmanipulated via Multiply nodes to adjust the frequency of the grain lines (pattern) and scale. \nThe key to the shader is using the fractional part of the calculated value via the Fraction node. \nYou can also use properties to adjust the contrast and intensity of the grain or pattern."
+        },
+        {
+          "page": 121,
+          "text": "© 2025 Unity Technologies\n121 of 151 | unity.com\n| Volumetrics | Procedural noise | Compute shaders | \nStages of the shader: Gradient Noise (left); the effect of using the fractional part giving multiple grain lines (second to left); boosting the \ncontrast (second to right), and adding color (right)\nLets look at the more realistic version that’s achieved using a Custom Function node. This is an \nadapted version of this example from ShaderToy. ShaderToy is a great source of shader code, \nhowever all code uses the GLSL syntax, not HLSL, and will need to be adapted for use in a \nShader Graph Custom Function. If you’re knowledgeable in HLSL coding then the conversion \nshould be somewhat straight-forward: vec -> float, fract -> frac, mix -> lerp.\nAn example of a shader from the ShaderToy website"
+        },
+        {
+          "page": 126,
+          "text": "© 2025 Unity Technologies\n126 of 151 | unity.com\n| Volumetrics | Procedural noise | Compute shaders | \nsum value after multiplying it by the current amplitude value, amp. Then, adjust the amp value \nby multiplying by the multiplier constant value m. Finally, change the sample position p by \nmultiplying by the lacunarity parameter. \nMusgrave noise is highly valued in computer graphics for its ability to produce realistic, natural \ntextures that require minimal manual input. By layering and varying different noise functions, it \ncreates intricate, fractal-like patterns that resemble the complexity of real-world landscapes, \nclouds, and organic materials such as the wood example described.\nRaymarch clouds using Musgrave noise\nBenefits of procedural noise\nIn shaders, procedural noise can also be used to create animated textures or dynamic \nmaterials. For instance, adding noise to a water shader can create realistic ripple effects. By \nanimating the noise over time, the water surface appears to move, giving a sense of fluidity \nand realism. You can combine procedural noise with color gradients and transparency effects \nto create varied and dynamic materials, such as clouds or swaying grass.\nUsing procedural noise offers several benefits, mainly for scalability and variety. Manually \ncreating large, diverse environments can be time-consuming and require substantial memory. \nProcedural noise allows developers to create complex environments that are unique yet \nconsistent, without using much storage space. Additionally, because procedural noise \nalgorithms are deterministic, the same “random” environment can be recreated if needed by \nusing the same seed values.\nThis technique also allows for infinite environments, which is useful in games that need \ncontinuous terrain, such as open-world or survival games. By generating the environment \nprocedurally, Unity can load and unload sections of terrain as needed, reducing memory usage \nand improving performance."
+        },
+        {
+          "page": 127,
+          "text": "© 2025 Unity Technologies\n127 of 151 | unity.com\n| Volumetrics | Procedural noise | Compute shaders | \nChallenges and optimization\nProcedural noise can be computationally intensive, especially when used in 3D  applications \nor for large environments. To optimize performance, you can limit the resolution of noise \ngeneration or employ caching strategies to store previously calculated noise values. \nAdditionally, blending different noise values at different scales can add complexity and also \nimprove realism by adding multiple layers of detail.\nOverall, procedural noise in Unity is a versatile tool that can help you create diverse, scalable, \nand engaging worlds that adapt dynamically to player interactions."
+        },
+        {
+          "page": 129,
+          "text": "© 2025 Unity Technologies\n129 of 151 | unity.com\n| Procedural noise | Compute shaders | Conclusion\nThis recipe uses compute shaders. A compute shader can be used for any computationally \nintensive task that involves the same calculations being applied to multiple entities. We’ll look \nat particle effects and flocking as examples. If you are totally new to compute shaders then \ncheck out the resources at the end of this recipe.\nEven though Unity provides two systems for creating particle systems, the Built-In Particle \nSystem and the VFX Graph, in this recipe you’ll create your own. This will help you understand \nthe techniques necessary to create shaders that work with instanced meshes, allowing you to \ncreate visual effects featuring tens of thousands of meshes. Depending on your GPU, a million \nlow-polygon meshes are feasible. These techniques can be used to create grass, hair, water, \narmies, and crowds.\nParticleFun\nThe ParticleFun recipe in action\nOpen Scenes > Compute Shaders > ParticleFun > ParticleFun and then in Visual Studio \nCode, open ParticleFun.cs, ParticleFun.compute and ParticleFun.shader from the \nsame folder. If you run the program you’ll see that particles move towards the mouse position \nand change color over time. But first let’s review the code, starting with this script:\npublic class ParticleFun : MonoBehaviour\n{\n    private Vector2 cursorPos;\n    // struct\n    struct Particle\n    {\n        public Vector3 position;\n        public Vector3 velocity;"
+        },
+        {
+          "page": 130,
+          "text": "© 2025 Unity Technologies\n130 of 151 | unity.com\n| Procedural noise | Compute shaders | Conclusion\n        public float life;\n    }\n    const int SIZE_PARTICLE = 7 * sizeof(float);\n    public int particleCount = 1000000;\n    public Material material;\n    public ComputeShader shader;\n    int kernelID;\n    ComputeBuffer particleBuffer;\n    int groupSizeX;\n   RenderParams rp;\nThe particle has a position, velocity, and life values. The data for an individual particle uses 7 \nfloats, so the size of a particle is 7 times the size of a float. Then, declare a number of public \nvariables that the user can adjust in the Inspector. The material will be the Particle material \nthat uses the ParticleFun.shader and the shader will be ParticleFun.compute.\nIn the Start method, call Init. The Init method initializes each particle. The position is set \nto Homogeneous Clip Space. That is a value between -w and w for each axis; w is the fourth \ncomponent of the coordinate. Assuming w=1, then -1, -1, -1 is bottom-left at near frustum and \n1, 1, 1 is top-right, far frustum. \nVector v = new Vector3();\nv.x = Random.value * 2 - 1.0f;\nv.y = Random.value * 2 - 1.0f;\nv.z = Random.value * 2 - 1.0f;\nv.Normalize();\nv *= Random.value * 5;\n \nparticleArray[i].position.x = v.x;\nparticleArray[i].position.y = v.y;\nparticleArray[i].position.z = v.z;\n \nparticleArray[i].velocity.x = 0\nparticleArray[i].velocity.y = 0;\nparticleArray[i].velocity.z = 0;\n \nparticleArray[i].life = Random.value * 5.0f + 1.0f;"
+        },
+        {
+          "page": 131,
+          "text": "© 2025 Unity Technologies\n131 of 151 | unity.com\n| Procedural noise | Compute shaders | Conclusion\nStart by creating a Vector3 with x, y, and z set to a random value between -1 and 1. Then, \nnormalize this vector; remember to set the vector to have the length 1. Expand the length of 5. \nUsing this vector, set the position of an individual particle in the particle array. Velocity is set \nto 0 and life to a random value between 1 and 6.\n        // create compute buffer\n        particleBuffer = new ComputeBuffer(particleCount, SIZE_PARTICLE);\n        particleBuffer.SetData(particleArray);\n        // find the id of the kernel\n        kernelID = shader.FindKernel(\"CSParticle\");\n        uint threadsX;\n        shader.GetKernelThreadGroupSizes(kernelID, out threadsX, out _, out _);\n        groupSizeX = Mathf.CeilToInt((float)particleCount / (float)threadsX);\n        // bind the compute buffer to the shader and the compute shader\n        shader.SetBuffer(kernelID, \"particleBuffer\", particleBuffer);\n        material.SetBuffer('\"particleBuffer\", particleBuffer);\n\t\n \n        rp = new RenderParams(material);\n          rp.worldBounds = new Bounds(Vector3.zero, 10000*Vector3.one);\nThe next step is to create a ComputeBuffer. Notice this has two parameters, the number \nof elements, count and the size of each element, stride. Then you need to populate the \nbuffer using the SetData method. This transfers data from RAM to the GPU memory. To \nbe accessed by a ComputeShader all data must be in GPU memory. You call code in a \nComputeShader using a special type of function in the ComputeShader code called a kernel. \nEach kernel has a unique ID. You can find its ID by calling the FindKernel method using the \nfunction name as a parameter. \nEach kernel has three thread parameters x, y, and z. The magic of compute shaders is the \nway they work in parallel. For the particle example the thread group sizes are set as 256, 1, \n1. To get the best performance from the GPU you’ll need to know about the actual device \narchitecture. \nFrom a C# script you can access the thread group sizes using the compute shader method \nGetKernelThreadGroupSizes. To make sure you have a thread covering every particle \nyou’ll need to dispatch the kernel for the number of times as shown in this code: \nMathf.CeilToInt((float)particleCount / (float)threadsX)"
+        },
+        {
+          "page": 132,
+          "text": "© 2025 Unity Technologies\n132 of 151 | unity.com\n| Procedural noise | Compute shaders | Conclusion\nFor this example, all the work is in the x thread. Notice that the particleBuffer is passed \nto the material as well as the compute shader. \nshader.SetBuffer(kernelID, \"particleBuffer\", particleBuffer);\nmaterial.SetBuffer(\"particleBuffer\", particleBuffer);\nThis is the principle trick of this example. You can use a shared ComputeBuffer, resident on \nthe GPU, across the compute shader and a vertex-fragment shader. So, you can manipulate \nthe content of the buffer in the compute shader and when it’s time to render the object using a \nvertex-fragment shader, it makes use of the same buffer in the render.\nYou’ll need to initialize a RenderParams instance; simply set a large Bounds instance. This will \nbe needed when you use Graphics. RenderPrimitives to actually render the particles. \nThis brings you to the Update method. Here you set the deltaTime and mousePosition \nfor the compute shader. Then, Dispatch the kernelID you found earlier. When you Dispatch \nyou set the number of work groups for the x, y, and z dimensions. Since you want to run the \nkernel for particleCount times and the x thread group size is 256, you’ll precalculate \ngroupSizeX to be the integer ceiling of particleCount / 256. Ceiling simply means if it was \n7/2 the floating point value is 3.5; by taking the integer ceiling you raise this to the next whole \nnumber, 4. Using groupSizeX for the x dimension ensures the kernel will run with the x value \nhaving each index value from 0 to particleCount-1 and higher, if particleCount is not \nan exact multiple of 256. Once the Dispatch has completed, the particleBuffer will \ncontain the new position values for each particle. \nFrom here, you’ll use a method of the Graphics interface, however, it first requires some \nexplanation. This method, RenderPrimitives takes four parameters:\n\t\n—\nA RenderParams instance that at a minimum defines a Bounds area\n\t\n—\nThe type of mesh topology (here you’re rendering points, but you could be rendering \nlines of triangles)\n\t\n—\nThe vertex count in a single instance; for points this will always be just one\n\t\n—\nThe instance count; for this example that is the number of particles\nvoid Update()\n    {\n        float[] mousePosition2D = { cursorPos.x, cursorPos.y };\n        // Send data to the compute shader\n        shader.SetFloat(\"deltaTime\", Time.deltaTime);\n        shader.SetFloats(\"mousePosition\", mousePosition2D);"
+        },
+        {
+          "page": 133,
+          "text": "© 2025 Unity Technologies\n133 of 151 | unity.com\n| Procedural noise | Compute shaders | Conclusion\n        // Update the Particles\n        shader.Dispatch(kernelID, groupSizeX, 1, 1);\n        Graphics.RenderPrimitives(rp, MeshTopology.Points, 1, particleCount );\n    }\nThe actual rendering will be handled by the shader attached to the material. Let’s look at that \nnow.\nIn the ParticleFun.shader file we need to add a reference to the buffer. This will need a \ndefinition of the particle struct. \nstruct Particle{\nfloat3 position;\n  \t\nfloat3 velocity;\n  \t\nfloat life;\n};\nStructuredBuffer<Particle> particleBuffer;\nSet the buffer as a StructuredBuffer, not a RWStructuredBuffer, because the \nshader will not be writing to this buffer. The compute shader will do that.\nWe have a _PointSize property. Notice that the Attributes struct, an instance of which \nis passed to the vert function, has an instanceID property. For a point shader the \ninstance id will be set to 0 through to particles count – 1. We use this value as an index \ninto the buffer. Since the compute shader is going to update this position value we have a \nway of using the compute shader for positioning and the vertex-fragment shader to do the \nrendering. When using MeshTopology points, the shader must set the input parameter with the \nsemantic PSIZE to the pixel point size of a point. Here you set it to the variable PointSize \nwhich was passed by the script.\nShader \"Custom/ParticleFun\"\n{\n    Properties\n    {\n        _PointSize(\"Point size\", Float) = 5.0\n    }\n    SubShader\n    {\n        Tags { \"RenderType\" = \"Opaque\" \"RenderPipeline\" = \"UniversalPipeline\" }"
+        },
+        {
+          "page": 136,
+          "text": "© 2025 Unity Technologies\n136 of 151 | unity.com\n| Procedural noise | Compute shaders | Conclusion\nYou need to define a buffer for your particles. It needs a struct that matches the one in the \nscript and you need to declare a RWStructuredBuffer because this shader is going to \nwrite to the buffer.\n// Particle’s data\nstruct Particle\n{\n  \t\nfloat3 position;\n  \t\nfloat3 velocity;\n  \t\nfloat life;\n};\n \n// Particle’s data, shared with the shader\nRWStructuredBuffer<Particle> particleBuffer;\nIn the CSParticle kernel you have:\nParticle particle = particleBuffer[id.x];\n     \nparticle.life -= deltaTime;\n \nfloat3 delta = float3(mousePosition.xy, 0) - particle.position;\nfloat3 dir = normalize(delta);\n \nparticle.velocity += dir;\nparticle.position += particle.velocity * deltaTime;\n \nparticleBuffer[id.x] = particle;\n     \nif (particle.life < 0) respawn(id.x);\nGrab the particle from the buffer whose index is id.x. Because of the way you Dispatch this \nkernel this will have a value of 0 through to particleCount-1, as discussed. Then, decrement \nits life. Use the deltaTime property passed with each screen update to the compute shader \nby the script. It’s the time in seconds that has elapsed since the last update. It will be a tiny \nvalue since Unity aims to display a new rendered frame at around 60 times a second. So \ndeltaTime will be around 16ms or 0. 016 seconds.\nCreate a vector from the particle to the mouse position, setting the z value to 0 – this is the \ndefault value for z for the particles. The mouse position value is set to the world position of the \nmouse. In the ParticleFun.cs file, use an OnGUI event."
+        }
+      ],
+      "extraction": "local_pdf_text"
+    },
+    {
+      "source_id": "S2",
+      "file": "pdfs/Introduction_to_the_URP_for_advanced_Unity_creators_2023_V07_240718_ko-KR.pdf",
+      "sha256": "5cb3f3b2cd2c4ebf7ed6efa7619fd48b86fa0140da0d172b6682087509c49b49",
+      "pages": [
+        6,
+        69,
+        70,
+        71,
+        102,
+        103,
+        108,
+        126,
+        127
+      ],
+      "indexed_records": [
+        {
+          "kind": "pdf_text",
+          "page": 6,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 6,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 6,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 69,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 69,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 69,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 70,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 70,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 70,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 70,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 71,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 71,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 71,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 102,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 102,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 102,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 103,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 103,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 108,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 108,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 126,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 126,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 126,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_text",
+          "page": 127,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "pdf_image",
+          "page": 127,
+          "chunk_index": null,
+          "line_start": null,
+          "line_end": null,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "page": 6,
+          "text": "이 가이드는 프로젝트에서 빌트인 렌더 파이프라인을 URP(유니버설 렌더 파이프라인)로 \n마이그레이션하려는 숙련된 Unity 개발자와 테크니컬 아티스트를 지원할 목적으로 \n작성되었습니다. 여기에서 다루는 주제는 다음과 같습니다.\n\t\n—\n새 프로젝트에 URP를 설정하거나, 기존 빌트인 렌더 파이프라인 기반 프로젝트를 \nURP로 전환하는 방법\n\t\n—\n빌트인 렌더 파이프라인 기반 광원, 셰이더, 특수 효과를 URP용으로 업데이트\n\t\n—\n두 렌더링 파이프라인 간의 콜백 차이점, URP에서의 성능 최적화를 비롯한 \n다양한 내용 이해\nUnity에서 지원하는 플랫폼의 수가 계속 늘어나면서 빌트인 렌더 파이프라인의 한계가 점점 \n뚜렷하게 드러났습니다. 추가 플랫폼과 API로 인해 빌트인 렌더 파이프라인 아키텍처의 \n수정과 유지 관리가 더 복잡해지고 있습니다.\n2018년, 유니티는 두 가지의 새로운 SRP(스크립터블 렌더 파이프라인)인 HDRP(고해상도 \n렌더 파이프라인)와 URP를 출시했습니다. 이러한 SRP를 사용하면 C++ 등의 하위 수준 \n프로그래밍 언어를 사용하지 않고도 오브젝트 컬링과 그 도면, 프레임의 포스트 프로세싱을 \n커스터마이즈할 수 있습니다. SRP를 완전히 커스터마이즈하여 자체적으로 만들 수도 있습니다.\nSRP 아키텍처의 목표는 현재 지원되는 플랫폼과 향후 추가될 플랫폼에서 탁월한 유연성과 \n커스터마이징, 향상된 성능을 제공하고 빠른 반복 작업을 지원하여 작업자가 창의력을 마음껏 \n발휘할 수 있게 하는 것입니다.\n6 / 140 | unity. com/kr\n© 2024 유니티 테크놀로지스\n들어가는 말"
+        },
+        {
+          "page": 69,
+          "text": "69 of 140 | unity.com\n© 2024 Unity Technologies\n셰이더\n이 섹션은 URP에서 작동하도록 기존의 커스텀 셰이더를 전환하거나 Shader Graph 없이 \n커스텀 셰이더를 코드로 작성하려는 사용자에게 적합합니다. 또한 URP에서 빌트인 렌더 \n파이프라인으로 기본 및 고급 셰이더를 모두 포팅하는 데 필요한 정보를 제공합니다. 이 섹션에 \n포함된 표에는 사용 가능한 HLSL 셰이더 함수, 매크로 등의 유용한 샘플이 나와 있으며 기타 \n유용한 함수가 포함된 관련 include에 대한 링크도 제공됩니다.\n셰이더 코딩 경험이 있는 경우, include를 사용하면 단순하면서도 효율적인 셰이더를 \n작성하기 위해 HLSL을 활용할 방안을 명확하게 이해할 수 있습니다. 여기에서 안내하는 \n정보를 살펴보고 나면 URP에 셰이더를 포팅하는 작업을 더 손쉽게 진행할 수 있을 것입니다.\nShader Graph로 직접 만든 버전의 셰이더를 사용하는 식으로 접근할 수도 있습니다. Shader \nGraph 소개는 추가 툴 섹션에서 확인할 수 있습니다.\nURP와 빌트인 렌더 파이프라인의 셰이더 비교\n아래 코드 스니핏에서 볼 수 있듯이 URP 셰이더는 ShaderLab 구조를 사용합니다. 셰이더 \n코딩 경험이 있다면 Property, SubShader, Tags, Pass 모두 익숙할 것입니다.\nSubShader 블록의 기본 구조\nURP 셰이더를 빌트인 렌더 파이프라인 셰이더와 비교할 때 먼저 주목해야 할 사항은 SubShader \n태그에서 키-값 페어 \"RenderPipeline\" = \"UniversalPipeline\"을 사용하는 것입니다.\nSubShader { \n   Tags {\"RenderPipeline\" = \"UniversalPipeline\" } \n   Pass {    \n      HLSLPROGRAM \n      ... \n      ENDHLSL \n   } \n}"
+        },
+        {
+          "page": 70,
+          "text": "70 of 140 | unity.com\n© 2024 Unity Technologies\n이름이 RenderPipeline인 SubShader 태그는 이 SubShader가 사용될 렌더 파이프라인을 \nUnity에 전달합니다. UniversalPipeline 값은 Unity가 URP에서 이 SubShader를 사용해야 \n함을 나타냅니다.\n렌더 Pass 코드를 살펴보면 HLSLPROGRAM / ENDHLSL  매크로 사이에 셰이더 코드가 \n포함되어 있습니다. 셰이더 구문과 기능은 거의 동일하지만, 이전의 CG(C for Graphics) \n셰이더 프로그래밍 언어가 HLSL(High Level Shading Language)로 대체되었음을 \n나타냅니다. Unity는 오래 전에 HLSL로 전환했으므로 놀라운 내용은 아니지만 이제 \nCGPROGRAM / ENDCG 매크로는 권장되지 않습니다. 이러한 매크로의 사용은 UnityCG.\ncginc 사용을 의미하며, 이 방식으로 SRP와 빌트인 렌더 파이프라인 셰이더 라이브러리를 \n혼합하면 여러 문제가 발생할 수 있습니다.\nURP에서 이러한 패스 내의 셰이더 코드는 HLSL로 작성됩니다. 빌트인 렌더 파이프라인과 \n비교했을 때 ShaderLab에는 대부분 변경 사항이 없지만, 빌트인 렌더 파이프라인용으로 \n작성된 셰이더는 URP에서 자동으로 비활성화됩니다. 이는 내부 조명 프로세스가 변경되었기 \n때문입니다. 빌트인 렌더 파이프라인은 오브젝트에 도달하는 모든 광원에 대해 별도의 셰이더 \n패스를 수행하는 반면(멀티패스) URP 포워드 렌더러는 싱글 패스의 광원 루프에서 모든 조명을 \n계산합니다. 이러한 변경으로 광원 데이터를 저장하는 다양한 데이터 구조와 새로운 규칙을 \n포함하는 신규 셰이딩 라이브러리가 생깁니다.\nUnity는 GPU에서 지원되는 첫 번째 SubShader 블록을 사용합니다. 첫 번째 SubShader \n블록에 “RenderPipeline” =  “UniversalPipeline” 태그가 없으면 URP에서 실행되지 않습니다. \nUnity에서는 대신 다음 순서의 SubShader를 실행합니다(있는 경우). 어떤 SubShader도 \n지원되지 않는 경우 Unity에서는 잘 알려진 마젠타 오류 셰이더를 렌더링합니다. \nSubShader에는 여러 Pass 블록이 포함될 수 있지만 각 블록은 특정 LightMode로 태그가 \n지정되어야 합니다. URP가 싱글 패스 포워드 렌더러를 사용하므로 포워드 렌더링에서 \n오브젝트를 렌더링하는 데에는 GPU에서 지원되는 첫 번째 “UniversalForward” Pass만 \n사용됩니다.\n앞서 다루었듯이 Window > Rendering > Render Pipeline Converter를 사용하면 모든 \n머티리얼에 대해 빌트인 렌더 파이프라인 셰이더가 URP 셰이더로 자동 전환됩니다. 그렇다면 \n커스텀 셰이더는 어떨까요?\n커스텀 셰이더\nURP로 업그레이드할 때 커스텀 셰이더에는 약간의 작업이 필요합니다. 아래 소개된 업그레이드 \n프로세스에서 레거시 셰이더에 대해 수행해야 하는 작업을 확인해 보세요. \n유니티에서 제작한 이 단계별 동영상 \n튜토리얼은 커스텀 언릿 빌트인 셰이더를 \nURP로 전환하는 방법을 안내하며, \n직접 따라 해 볼 수 있는 Unity 프로젝트도 \n포함되어 있습니다."
+        },
+        {
+          "page": 71,
+          "text": "71 of 140 | unity.com\n© 2024 Unity Technologies\ninclude.\ncginc include 파일을 다음과 같이 동등한 HLSL 항목으로 대체합니다. \n빌트인 렌더 파이프라인\nHLSL\nUnityCG. cginc\nGithub 링크\nAutoLight. cginc\nGithub 링크\nGithub 링크\n기타 유용한 HLSL include\n공간 변환 관련 기능은 이 include에서 확인할 수 있으며 이는 Core. hlsl을 사용할 때 \n기본적으로 추가됩니다.\nHLSL 공간 변환 함수\nURP 헬퍼 함수\n설명\nfloat4x4 GetObjectToWorldMatrix()\n오브젝트 공간을 월드 공간으로 전환하는 UNITY_\nMATRIX_M 매트릭스를 반환합니다. 빌트인 렌더 \n파이프라인의 unity_ObjectToWorld와 같습니다.\nfloat4x4 GetWorldToObjectMatrix()\n월드 공간을 오브젝트 공간으로 전환하는 \nUNITY_MATRIX_I_M 매트릭스를 반환합니다. \nUNITY_MATRIX_M의 역 매트릭스로, 빌트인 렌더 \n파이프라인의 unity_WorldToObject와 같습니다.\nfloat4x4 GetWorldToHClipMatrix()\n월드 공간을 클립 공간으로 전환하는 \nUNITY_MATRIX_VP 매트릭스를 반환합니다.\nfloat4x4 GetViewToHClipMatrix()\n뷰 공간을 클립 공간으로 전환하는 \nUNITY_MATRIX_P 매트릭스를 반환합니다.\nfloat3 TransformObjectToWorld(float3 \npositionOS)\n오브젝트 공간에서의 위치에 따라 월드 공간에서의 \n위치를 반환합니다.\nfloat3 TransformObjectToWorldDir(\nfloat3 dirOS, bool doNormalize = \ntrue)\n오브젝트 공간에서의 방향에 따라 월드 공간에서의 \n방향을 반환합니다.\nfloat3 TransformWorldToObject(float3 \npositionWS)\n월드 공간에서의 위치에 따라 오브젝트 공간에서의 \n위치를 반환합니다."
+        },
+        {
+          "page": 102,
+          "text": "102 of 140 | unity.com\n© 2024 Unity Technologies\nURP와 호환되는 추가 툴\nURP는 Unity의 최신 저작(authoring) 툴과 호환된다는 또 다른 장점 덕분에 테크니컬 \n아티스트가 복잡한 콘텐츠를 제작하는 데 도움이 됩니다. 이 챕터에서는 Shader Graph를 \n사용하여 셰이더를 만드는 방법과 Visual Effects(VFX) Graph를 사용하여 파티클 효과를 \n만드는 방법을 살펴봅니다.\nShader Graph\nShader Graph를 사용하여 아티스트 워크플로에 커스텀 셰이더를 활용할 수 있습니다. \nShader Graph 툴은 URP 템플릿을 사용하여 프로젝트를 시작하거나 URP 패키지를 \n임포트할 때 포함됩니다.\nShader Graph를 다루려면 별도의 가이드가 필요하지만,  조명 챕터의 광원 헤일로 셰이더를 \n만들면서 기초적이면서도 매우 중요한 단계를 알아보겠습니다.\n1.\t\n프로젝트 창에서 오른쪽 클릭하고 적합한 폴더를 찾아 Create > Shader Graph > \nURP > Unlit Shader Graph를 선택합니다. 이 예시에서는 Unlit을 선택합니다. 새 \n에셋의 이름을 FresnelAlpha로 지정합니다."
+        },
+        {
+          "page": 103,
+          "text": "103 of 140 | unity.com\n© 2024 Unity Technologies\n2.\t\n새 Shader Graph 에셋을 더블 클릭하여 Shader Graph 에디터를 실행합니다. \n \n셰이더에 익숙하다면 Vertex 및 Fragment 노드를 금방 알아볼 수 있을 것입니다. \n기본적으로 이 셰이더는 셰이더를 사용하는 머티리얼이 포함된 모든 모델이 Vertex \n노드를 통해 카메라 뷰에 올바르게 배치되고, 각 픽셀이 Fragment 노드를 사용해 \n회색으로 설정되도록 합니다.\n3.\t\n이 셰이더에서 오브젝트의 알파 투명도가 설정되며, 따라서 Transparent 대기열에 \n이를 적용해야 합니다. Graph Inspector > Graph Settings > Surface Type을 \nTransparent로 변경합니다. 그러면 Fragment 노드에 Alpha 입력과 Base Color가 \n있는 것을 확인할 수 있습니다."
+        },
+        {
+          "page": 108,
+          "text": "108 of 140 | unity.com\n© 2024 Unity Technologies\n11.\t 이제 머티리얼을 오브젝트에 적용하여 에지의 가시성을 제어할 수 있습니다.\n 구체 모양의 점 광원에 셰이더를 적용하여 주위에 헤일로 효과 구현\n풀스크린 Shader Graph\n풀스크린 Shader Graph는 Unity URP 2022 LTS의 신규 기능입니다. 풀스크린 Shader \nGraph로 커스텀 포스트 프로세싱 패스를 만들 수 있습니다. 프로젝트 창에서 오른쪽 \n클릭하고 Create > Shader Graph > URP > Fullscreen Shader Graph를 선택합니다.\n풀스크린 Shader Graph 생성\nBlitSource 옵션을 사용하는 URP Sample Buffer 노드로 프래그먼트 셰이더의 픽셀 색상에 \n액세스할 수 있습니다. 아래 그래프는 간단한 틴트 예시를 보여 줍니다. URP Sample Buffer를 \n사용하면 에지 감지와 모션 트레일에 유용한 월드 노멀과 모션 벡터에 액세스할 수도 있습니다.\n간단한 틴트 예시"
+        },
+        {
+          "page": 126,
+          "text": "126 of 140 | unity.com\n© 2024 Unity Technologies\n프레임 디버거\n프레임 디버거를 사용하면 렌더링 중에 일어나는 상황을 더 잘 이해할 수 있습니다. Frame \nDebugger 창에서 추가 정보를 보려면 URP Asset을 사용하여 Debug Level을 조정합니다. \nSRP Batcher 체크박스처럼 이는 Show Additional Properties가 활성화되어 있을 때만 \n인스펙터에 표시됩니다.\nURP 에셋 인스펙터의 추가 프로퍼티 활성화\nDebug Level 설정\nDebug Level을 조정하면 성능에 영향을 줄 수 있습니다. 프레임 디버거를 사용하지 않을 때는 \nDebug Level을 항상 꺼 두시기 바랍니다.\n프레임 디버거에는 최종 이미지를 렌더링하기 전에 만들어진 모든 드로우 콜의 목록이 \n표시되므로, 특정 프레임의 렌더링에 시간이 오래 걸리는 이유를 정확히 파악할 수 있습니다. \n또한 씬의 드로우 콜 수가 많은 이유를 확인할 수 있습니다.\nWindow > Analysis > Frame Debugger로 이동하여 프레임 디버거를 엽니다. 게임이 \n플레이되고 있다면 Enable 버튼을 선택합니다. 그러면 게임이 일시 중지되어 드로우 콜을 \n살펴볼 수 있습니다."
+        },
+        {
+          "page": 127,
+          "text": "127 of 140 | unity.com\n© 2024 Unity Technologies\n프레임 디버거 세부 사항\n렌더 파이프라인(왼쪽 창)에서 스테이지를 클릭하면 이 스테이지의 프리뷰가 게임 뷰에 \n표시됩니다.\n프레임 디버거에서 렌더링 프로세스의 모든 단계를 게임 뷰에 표시(여기서는 SSAO 생성 단계)\nUnity 프로파일러\n프레임 디버거와 마찬가지로 프로파일러는 프로젝트에서 프레임 사이클을 완료하는 데 \n걸리는 시간을 파악하기에 유용한 방법이며, 렌더링, 메모리, 스크립팅에 대한 개요를 \n제공합니다. 완료하는 데 오랜 시간이 소요되는 스크립트를 식별하여 코드에서 잠재적인 병목 \n지점을 정확히 파악할 수 있습니다.\nWindow > Analysis > Profiler로 이동하여 프로파일러를 엽니다. Play Mode인 경우 게임의 \n전반적인 성능에 대한 개요가 창에 제공됩니다. 실시간 뷰를 일시 중지하고 Hierarchy Mode를 \n사용하여 단일 프레임을 완료하는 데 걸린 시간의 요약 정보를 볼 수 있습니다. 프레임 중에 \nUnity에서 생성한 각 콜이 프로파일러에 표시됩니다."
+        }
+      ],
+      "extraction": "local_pdf_text"
+    }
+  ]
+}

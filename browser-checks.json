@@ -1,0 +1,196 @@
+{
+  "desktop": [
+    {
+      "background": "rgb(241, 241, 241)",
+      "columns": [
+        {
+          "selector": ".sidebar",
+          "width": 226,
+          "x": 18
+        },
+        {
+          "selector": ".conversation",
+          "width": 886,
+          "x": 244
+        },
+        {
+          "selector": ".source-inspector",
+          "width": 292,
+          "x": 1130
+        }
+      ],
+      "composerBottom": 898.609375,
+      "overflow": false,
+      "theme": "neutral",
+      "viewportHeight": 960
+    },
+    {
+      "background": "rgb(240, 240, 247)",
+      "columns": [
+        {
+          "selector": ".sidebar",
+          "width": 226,
+          "x": 18
+        },
+        {
+          "selector": ".conversation",
+          "width": 886,
+          "x": 244
+        },
+        {
+          "selector": ".source-inspector",
+          "width": 292,
+          "x": 1130
+        }
+      ],
+      "composerBottom": 898.609375,
+      "overflow": false,
+      "theme": "stone",
+      "viewportHeight": 960
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "columns": [
+        {
+          "selector": ".sidebar",
+          "width": 226,
+          "x": 18
+        },
+        {
+          "selector": ".conversation",
+          "width": 886,
+          "x": 244
+        },
+        {
+          "selector": ".source-inspector",
+          "width": 292,
+          "x": 1130
+        }
+      ],
+      "composerBottom": 898.609375,
+      "overflow": false,
+      "theme": "gothic",
+      "viewportHeight": 960
+    },
+    {
+      "background": "rgb(240, 240, 224)",
+      "columns": [
+        {
+          "selector": ".sidebar",
+          "width": 226,
+          "x": 18
+        },
+        {
+          "selector": ".conversation",
+          "width": 886,
+          "x": 244
+        },
+        {
+          "selector": ".source-inspector",
+          "width": 292,
+          "x": 1130
+        }
+      ],
+      "composerBottom": 898.609375,
+      "overflow": false,
+      "theme": "matcha",
+      "viewportHeight": 960
+    },
+    {
+      "background": "rgb(255, 252, 247)",
+      "columns": [
+        {
+          "selector": ".sidebar",
+          "width": 226,
+          "x": 18
+        },
+        {
+          "selector": ".conversation",
+          "width": 886,
+          "x": 244
+        },
+        {
+          "selector": ".source-inspector",
+          "width": 292,
+          "x": 1130
+        }
+      ],
+      "composerBottom": 898.609375,
+      "overflow": false,
+      "theme": "chocolate",
+      "viewportHeight": 960
+    },
+    {
+      "background": "rgb(253, 251, 228)",
+      "columns": [
+        {
+          "selector": ".sidebar",
+          "width": 226,
+          "x": 18
+        },
+        {
+          "selector": ".conversation",
+          "width": 886,
+          "x": 244
+        },
+        {
+          "selector": ".source-inspector",
+          "width": 292,
+          "x": 1130
+        }
+      ],
+      "composerBottom": 898.609375,
+      "overflow": false,
+      "theme": "butter",
+      "viewportHeight": 960
+    },
+    {
+      "background": "rgb(204, 207, 250)",
+      "columns": [
+        {
+          "selector": ".sidebar",
+          "width": 226,
+          "x": 18
+        },
+        {
+          "selector": ".conversation",
+          "width": 886,
+          "x": 244
+        },
+        {
+          "selector": ".source-inspector",
+          "width": 292,
+          "x": 1130
+        }
+      ],
+      "composerBottom": 898.609375,
+      "overflow": false,
+      "theme": "y2k",
+      "viewportHeight": 960
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "overflow": false,
+    "composerBottom": 787.109375,
+    "menuWorked": true,
+    "sourcePanelWorked": true
+  },
+  "features": {
+    "libraryTotalAtCheck": 17507,
+    "libraryFilterWorked": true,
+    "fileToQuestionWorked": true,
+    "keywordSearchWorked": true,
+    "semanticSearchWorked": true,
+    "planningInputPreservedAcrossThemeAndNavigation": true,
+    "embeddedThemeSynchronized": true,
+    "expertContextConnected": true,
+    "questionInputPreservedOnThemeChange": true,
+    "geminiModelsReturned": 49,
+    "modelRequiresExplicitSelection": true
+  },
+  "consoleErrors": []
+}

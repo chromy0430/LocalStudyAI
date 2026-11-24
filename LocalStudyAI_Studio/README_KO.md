@@ -60,10 +60,12 @@ Gemini를 사용하려면 사이드바에서 API 키를 입력한 뒤 **API 키 
 
 ```powershell
 cd E:\LocalStudyAI
-.\.venv\Scripts\python.exe -m streamlit run .\LocalStudyAI_Studio\studio_app.py
+.\.venv\Scripts\python.exe .\LocalStudyAI_Studio\studio_web.py --open-browser
 ```
 
-브라우저에서 `http://localhost:8501`로 열립니다. 기존 Streamlit이 같은 포트를 사용 중이면 먼저 종료하거나 `--server.port 8502` 옵션을 붙이세요.
+배치 파일은 서버가 준비되면 기본 브라우저에서 `http://127.0.0.1:8501/`을 엽니다. 이미 이 프로젝트가 실행 중이면 같은 서버를 다시 엽니다. 8502는 기획서·설정 등을 표시하는 내부 도구 주소입니다.
+
+Studio를 닫으려면 같은 폴더의 `STOP_STUDIO.bat`을 실행하세요. 진행 중인 메인 서버 요청이 끝나면 종료하며, 별도 프로세스인 임베딩 작업과 Ollama는 계속 실행됩니다.
 
 ### 4. 기존 자료를 먼저 테스트
 
@@ -135,7 +137,7 @@ cd E:\LocalStudyAI
 
 ## 장애 점검
 
-- 화면이 안 열림: `streamlit run --server.port 8502` 이용
+- 화면이 안 열리면 실행 창에 표시된 메인 주소를 직접 엽니다. 실행이 중단되면 창에 남은 오류 메시지와 `studio_logs/studio-tools.log`를 확인하세요.
 - 자료를 못 읽음: Studio 폴더가 반드시 **프로젝트 폴더 바로 아래**에 있는지 확인
 - Qwen 답변이 비어 있음: Instruct 모델 설치·선택, 최신 Ollama, 로그 확인
 - Gemini 사용 불가: API 키와 Google `google-genai` 설치 확인

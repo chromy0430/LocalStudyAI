@@ -1,0 +1,17 @@
+{
+  "exit_code": 1,
+  "conversation_id": "",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 0
+  },
+  "duration_seconds": 0,
+  "cli_status": "ERROR",
+  "state": "authentication_blocked",
+  "reason": "See local stdout.txt and stderr.txt for details",
+  "job": "E:\\LocalStudyAI\\work\\agy-jobs\\exam-quality-9b0d3a594e41",
+  "elapsed_seconds": 60.75
+}

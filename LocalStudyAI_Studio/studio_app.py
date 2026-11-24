@@ -22,6 +22,7 @@ from studio_core.providers import (
     PROVIDERS, installed_models, local_model_options, available_gemini_models, make_prompt, stream_answer,
 )
 from studio_core.experts import EXPERTS
+from studio_core.appearance import render_appearance
 from studio_core.credentials import get_gemini_api_key, save_gemini_api_key, delete_gemini_api_key
 from studio_core.evidence import available as xevn_available, review_evidence
 from studio_indexer import (TEXT_EXTS, CODE_EXTS, SECRET_NAMES, MAX_TEXT_FILE_BYTES,
@@ -404,26 +405,107 @@ def settings_tab(index):
     st.info('시장 검색, 전체 오케스트레이터 자동 실행, Shader Graph 실제 파일 생성 등은 이 첫 버전에서 구현하지 않았습니다. 전문가 모드는 프롬프트 수준으로 통합된 상태입니다.')
 
 
+def model_controls():
+    st.divider()
+    st.subheader('AI 모델 설정')
+    provider = st.selectbox('답변 제공자', PROVIDERS)
+    api_key = ''
+    options = []
+    if provider == 'Gemini API':
+        try:
+            api_key = get_gemini_api_key()
+        except Exception as exc:
+            st.error(str(exc))
+        key_source = ('환경 변수' if os.environ.get('GEMINI_API_KEY') else
+                      ('Windows 보안 저장소' if api_key else ''))
+        st.caption('API 키: '+(key_source+'에서 불러옴' if api_key else '등록되지 않음'))
+        with st.form('gemini_credential_form', clear_on_submit=True):
+            new_key = st.text_input('새 Gemini API 키', type='password',
+                placeholder='새 키를 입력한 뒤 저장 버튼을 누르세요')
+            save_key = st.form_submit_button('API 키 안전하게 저장',width='stretch')
+        if save_key:
+            try:
+                save_gemini_api_key(new_key)
+                cached_gemini_models.clear()
+                st.success('Gemini API 키 저장 완료')
+                st.rerun()
+            except Exception as exc:
+                st.error(f'키 저장 실패: {exc}')
+        if api_key and not os.environ.get('GEMINI_API_KEY'):
+            if st.button('저장된 API 키 삭제',width='stretch'):
+                try:
+                    delete_gemini_api_key()
+                    cached_gemini_models.clear()
+                    st.rerun()
+                except Exception as exc:st.error(f'키 삭제 실패: {exc}')
+        if api_key.strip():
+            if st.button('Gemini 모델 목록 새로고침',width='stretch'):
+                cached_gemini_models.clear()
+            try:
+                options = cached_gemini_models(api_key.strip())
+            except Exception as exc:
+                st.error(f'Gemini 모델 목록 조회 실패: {exc}')
+            if not options:
+                st.warning('접근 가능한 Gemini generateContent 모델을 찾지 못했습니다.')
+        else:
+            st.info('API 키를 저장하면 API 모델 목록을 조회합니다.')
+        st.caption('목록은 API가 보고한 generateContent 지원 모델입니다. 음성·이미지 전용 모델은 일반 대화와 호환되지 않을 수 있습니다.')
+        st.caption('Gemini 선택 시 질문과 검색 근거 일부가 Google 서버로 전송됩니다.')
+    else:
+        try:
+            downloaded = local_models_cached()
+        except RuntimeError as exc:
+            st.warning(str(exc))
+            downloaded=[]
+        options = local_model_options(provider,downloaded)
+        if not downloaded:
+            st.warning('Ollama 서버 연결 또는 설치 모델 목록을 확인하세요.')
+        elif not options:
+            st.warning(f'{provider} 계열 설치 모델이 없습니다.')
+        else:
+            st.caption(f'설치된 모델 {len(options)}개')
+        if st.button('로컬 모델 목록 새로고침',width='stretch'):
+            local_models_cached.clear()
+            st.rerun()
+    model = st.selectbox('답변 모델',options,index=0 if options and provider!='Gemini API' else None,
+                         placeholder='선택 가능한 모델 없음',disabled=not options)
+    return provider, model, api_key
+
+
 def main():
     sync_chat()
-    st.title('📚 Local Study AI Studio · v0.4.3')
+    if st.query_params.get('embedded') != '1':
+        st.title('LocalStudyAI 보조 도구')
+        st.caption('자료에 질문하거나 전자책을 만들려면 Studio 메인 화면을 여세요.')
+        web_port = int(os.environ.get('LOCALSTUDY_WEB_PORT', '8501'))
+        st.link_button('Studio 메인 화면 열기', f'http://127.0.0.1:{web_port}/', type='primary')
+    if st.query_params.get('embedded') == '1':
+        st.html('<style>[data-testid=stSidebar],[data-testid=stHeader],.stAppDeployButton{display:none!important}.block-container{padding-top:1.5rem!important;max-width:1500px}h1:first-child{font-size:1.35rem}</style>')
     st.caption('빠른 시작 · 필요한 화면만 실행 · 인덱스 메모리 캐시')
 
-    pages = ['🏠 홈', '💬 질문', '📁 자료실', '⚙️ 임베딩', '🛠 전문가 자료', '🔧 설정']
+    page_ids = {'chat':'💬 질문','library':'📁 자료실','embedding':'⚙️ 임베딩','planning':'📄 기획서','experts':'🛠 전문가 자료','settings':'🔧 설정'}
+    requested_page = page_ids.get(st.query_params.get('page'))
+    if requested_page and 'active_page' not in st.session_state:
+        st.session_state.active_page = requested_page
+    pages = ['🏠 홈', '💬 질문', '📄 기획서', '📁 자료실', '⚙️ 임베딩', '🛠 전문가 자료', '🔧 설정']
     with st.sidebar:
+        render_appearance()
+        st.divider()
         page = st.radio('화면 이동', pages, key='active_page')
 
     # Home, indexing and settings do not need the large vector index in RAM.
     if page == '🏠 홈':
         st.subheader('시작하기')
         st.write('질문 또는 자료실 화면에 들어갈 때 기존 검색 인덱스를 읽습니다. 모델 변경과 설정 화면에서는 다시 읽지 않습니다.')
-        a,b,c=st.columns(3)
+        a,b,c,d=st.columns(4)
         with a:
             st.info('💬 질문: 저장된 PDF·영상·코드를 의미 검색합니다.')
         with b:
             st.info('📁 자료실: 파일 등록 및 최대 50개씩 목록 보기')
         with c:
             st.info('⚙️ 임베딩: 종류별 신규·수정 파일만 처리')
+        with d:
+            st.info('📄 기획서: 목차·본문 편집 및 PDF 다운로드')
         st.caption('왼쪽 메뉴에서 기능을 선택하세요. 이미 임베딩한 자료를 다시 계산하지 않습니다.')
         return
     if page == '⚙️ 임베딩':
@@ -459,6 +541,11 @@ def main():
         st.info('질문 화면에서 작업 모드를 선택하고 질문하면 이 내용을 함께 전달합니다.')
         return
 
+    if page == '📄 기획서':
+        from studio_core.planning_ui import render_planning
+        render_planning(model_controls)
+        return
+
     # Only question, library, expert screens need a search index.
     try:
         token = corpus_token()
@@ -476,71 +563,9 @@ def main():
         library_tab(index, catalog)
         return
 
-    # Only chat shows provider/model/query controls. No 10,000-item selectbox.
+    # Chat and planning share the API-grounded provider and model controls.
     with st.sidebar:
-        st.divider()
-        st.subheader('AI 모델 설정')
-        provider = st.selectbox('답변 제공자', PROVIDERS)
-        api_key = ''
-        options = []
-        if provider == 'Gemini API':
-            try:
-                api_key = get_gemini_api_key()
-            except Exception as exc:
-                st.error(str(exc))
-            key_source = ('환경 변수' if os.environ.get('GEMINI_API_KEY') else
-                          ('Windows 보안 저장소' if api_key else ''))
-            st.caption('API 키: '+(key_source+'에서 불러옴' if api_key else '등록되지 않음'))
-            with st.form('gemini_credential_form', clear_on_submit=True):
-                new_key = st.text_input('새 Gemini API 키', type='password',
-                    placeholder='새 키를 입력한 뒤 저장 버튼을 누르세요')
-                save_key = st.form_submit_button('API 키 안전하게 저장',width='stretch')
-            if save_key:
-                try:
-                    save_gemini_api_key(new_key)
-                    cached_gemini_models.clear()
-                    st.success('Gemini API 키 저장 완료')
-                    st.rerun()
-                except Exception as exc:
-                    st.error(f'키 저장 실패: {exc}')
-            if api_key and not os.environ.get('GEMINI_API_KEY'):
-                if st.button('저장된 API 키 삭제',width='stretch'):
-                    try:
-                        delete_gemini_api_key()
-                        cached_gemini_models.clear()
-                        st.rerun()
-                    except Exception as exc:st.error(f'키 삭제 실패: {exc}')
-            if api_key.strip():
-                if st.button('Gemini 모델 목록 새로고침',width='stretch'):
-                    cached_gemini_models.clear()
-                try:
-                    options = cached_gemini_models(api_key.strip())
-                except Exception as exc:
-                    st.error(f'Gemini 모델 목록 조회 실패: {exc}')
-                if not options:
-                    st.warning('접근 가능한 Gemini generateContent 모델을 찾지 못했습니다.')
-            else:
-                st.info('API 키를 저장하면 API 모델 목록을 조회합니다.')
-            st.caption('목록은 API가 보고한 generateContent 지원 모델입니다. 음성·이미지 전용 모델은 일반 대화와 호환되지 않을 수 있습니다.')
-            st.caption('Gemini 선택 시 질문과 검색 근거 일부가 Google 서버로 전송됩니다.')
-        else:
-            try:
-                downloaded = local_models_cached()
-            except RuntimeError as exc:
-                st.warning(str(exc))
-                downloaded=[]
-            options = local_model_options(provider,downloaded)
-            if not downloaded:
-                st.warning('Ollama 서버 연결 또는 설치 모델 목록을 확인하세요.')
-            elif not options:
-                st.warning(f'{provider} 계열 설치 모델이 없습니다.')
-            else:
-                st.caption(f'설치된 모델 {len(options)}개')
-            if st.button('로컬 모델 목록 새로고침',width='stretch'):
-                local_models_cached.clear()
-                st.rerun()
-        model = st.selectbox('답변 모델',options,index=0 if options and provider!='Gemini API' else None,
-                             placeholder='선택 가능한 모델 없음',disabled=not options)
+        provider, model, api_key = model_controls()
         st.divider()
         expert = st.selectbox('작업 모드',list(EXPERTS))
         st.caption(EXPERTS[expert].description)

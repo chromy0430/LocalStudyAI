@@ -1,0 +1,472 @@
+{
+  "gates": {
+    "G16-SYNC": {
+      "problems": [],
+      "warns": [
+        "engine=typst — theme.typ 색은 .darken()/.transparentize() 계산식이라 팔레트↔테마 대조는 스캔 범위 밖(수동 감사 항목)"
+      ],
+      "ok": true,
+      "enforced_by": "build.py"
+    },
+    "G16-CONTRAST": {
+      "problems": [],
+      "warns": [
+        "styles/practical/tokens.json에 contrast_contract 미선언 — 축 N/A"
+      ],
+      "ok": true,
+      "enforced_by": "build.py"
+    },
+    "G16-BRAND": {
+      "problems": [],
+      "warns": [],
+      "ok": true,
+      "enforced_by": "build.py"
+    },
+    "G10": {
+      "problems": [],
+      "ok": true
+    },
+    "G0": {
+      "problems": [],
+      "ok": true
+    },
+    "G15-PARA": {
+      "problems": [],
+      "ok": true
+    },
+    "G16-LINT": {
+      "ok": true,
+      "problems": [],
+      "warns": [],
+      "skipped": "typeset/book-final.html 부재 — 이 린터는 HTML DOM에서 실 페어를 도출하므로 typst 엔진 스타일(practical)에는 원리적으로 적용 불가"
+    },
+    "G1": {
+      "exists": true,
+      "trim_mm_measured": [
+        153.0,
+        225.0
+      ],
+      "trim_mm_expected": [
+        153,
+        225
+      ],
+      "trim_ok": true,
+      "body_pt_declared": 9.8,
+      "body_pt_measured": 9.8,
+      "pages": 23,
+      "range": [
+        24,
+        60
+      ],
+      "ok": true,
+      "strict": false
+    },
+    "G2": {
+      "not_embedded": [],
+      "type3_pages": [],
+      "ok": true
+    },
+    "G3-OVERFLOW": {
+      "overflows": [],
+      "count": 0,
+      "invalid_bboxes": [],
+      "invalid_count": 0,
+      "empty_count": 0,
+      "ok": true
+    },
+    "G4": {
+      "bookmarks": 6,
+      "bookmarks_lvl2": 14,
+      "mismatches": [],
+      "ok": true
+    },
+    "G13": {
+      "problems": [],
+      "ok": true
+    },
+    "G17-FIGFIT": {
+      "problems": [],
+      "ok": true
+    },
+    "G14-A": {
+      "problems": [],
+      "pairs": [
+        {
+          "title": "이 책을 읽는 방법",
+          "printed": 1,
+          "expected": 1
+        },
+        {
+          "title": "충격과 전투 표적",
+          "printed": 4,
+          "expected": 4
+        },
+        {
+          "title": "패널과 우선순위",
+          "printed": 7,
+          "expected": 7
+        },
+        {
+          "title": "입력과 작물 목록",
+          "printed": 10,
+          "expected": 10
+        },
+        {
+          "title": "데이터와 낚싯대",
+          "printed": 13,
+          "expected": 13
+        },
+        {
+          "title": "메타데이터와 복귀",
+          "printed": 16,
+          "expected": 16
+        }
+      ],
+      "ok": true,
+      "toc_pages": [
+        3
+      ]
+    },
+    "G14-B": {
+      "problems": [],
+      "ok": true
+    },
+    "G14-C": {
+      "problems": [],
+      "skipped": 0,
+      "dedup_skipped": 49,
+      "ok": true
+    },
+    "G14-D": {
+      "problems": [],
+      "pairs": [],
+      "warns": [],
+      "checked": 0,
+      "ok": true
+    },
+    "G14-E": {
+      "problems": [],
+      "pairs": [],
+      "warns": [],
+      "checked": 0,
+      "ok": true
+    },
+    "G15-RHYTHM": {
+      "problems": [],
+      "ok": true
+    },
+    "G11": {
+      "declared": 0,
+      "problems": [],
+      "ok": true
+    },
+    "G3-COLLIDE": {
+      "collisions": [],
+      "count": 0,
+      "exempt_pages": [],
+      "ok": true
+    },
+    "G3-FIT": {
+      "problems": [],
+      "front_pages": [
+        1,
+        2,
+        3
+      ],
+      "declared": false,
+      "ok": true
+    },
+    "G7-FRAME": {
+      "token_top_pt": 56.7,
+      "derived_top_pt": 53.9,
+      "book_pitch": 18.29,
+      "n_grid": 29,
+      "ok": true
+    },
+    "G7-BLANK": {
+      "blank_pages": [],
+      "ok": true
+    },
+    "G12": {
+      "parity_filler": [],
+      "ok": true
+    },
+    "G7-TAIL": {
+      "tails": [
+        {
+          "page": 6,
+          "reach": 0.834,
+          "lines": 26,
+          "role": null
+        },
+        {
+          "page": 9,
+          "reach": 0.917,
+          "lines": 25,
+          "role": null
+        },
+        {
+          "page": 12,
+          "reach": 0.911,
+          "lines": 23,
+          "role": null
+        },
+        {
+          "page": 15,
+          "reach": 0.975,
+          "lines": 25,
+          "role": null
+        },
+        {
+          "page": 18,
+          "reach": 0.933,
+          "lines": 24,
+          "role": null
+        }
+      ],
+      "ok": true
+    },
+    "G7-MID": {
+      "underfull": [],
+      "ok": true
+    },
+    "G7-DOC": {
+      "median": 0.917,
+      "p10": 0.834,
+      "ok": true
+    },
+    "G8": {
+      "stretched": [],
+      "ok": true
+    },
+    "G9": {
+      "violations": [],
+      "ok": true
+    }
+  },
+  "warns": [
+    "G16-LINT: skip — typeset/book-final.html 부재 — 이 린터는 HTML DOM에서 실 페어를 도출하므로 typst 엔진 스타일(practical)에는 원리적으로 적용 불가",
+    "G1: page count 23 outside [24,60] (WARN — 쪽수는 조판을 압박하지 않는다, INV-1)",
+    "G3-FIT: styles/practical/tokens.json에 front_frame_mm 미선언 — 앞부속 프레임 축 생략(표지·목차의 자체 padding 계약이 확보되지 않은 스타일). 양성 조건만 검사함"
+  ],
+  "pass": true,
+  "metrics": {
+    "book_pitch": 18.29,
+    "n_grid": 29,
+    "pages": [
+      {
+        "page": 1,
+        "lines": 4,
+        "reach": 0.884,
+        "ink": 0.807,
+        "gap": 0.077,
+        "imgarea": 0.0
+      },
+      {
+        "page": 2,
+        "lines": 4,
+        "reach": 0.944,
+        "ink": 0.159,
+        "gap": 0.785,
+        "imgarea": 0.0
+      },
+      {
+        "page": 3,
+        "lines": 47,
+        "reach": 0.686,
+        "ink": 0.63,
+        "gap": 0.056,
+        "imgarea": 0.0
+      },
+      {
+        "page": 4,
+        "lines": 4,
+        "reach": 0.807,
+        "ink": 0.276,
+        "gap": 0.531,
+        "imgarea": 0.0
+      },
+      {
+        "page": 5,
+        "lines": 23,
+        "reach": 0.936,
+        "ink": 0.782,
+        "gap": 0.154,
+        "imgarea": 0.0
+      },
+      {
+        "page": 6,
+        "lines": 26,
+        "reach": 0.834,
+        "ink": 0.656,
+        "gap": 0.178,
+        "imgarea": 0.0
+      },
+      {
+        "page": 7,
+        "lines": 4,
+        "reach": 0.807,
+        "ink": 0.276,
+        "gap": 0.531,
+        "imgarea": 0.0
+      },
+      {
+        "page": 8,
+        "lines": 25,
+        "reach": 0.977,
+        "ink": 0.82,
+        "gap": 0.157,
+        "imgarea": 0.0
+      },
+      {
+        "page": 9,
+        "lines": 25,
+        "reach": 0.917,
+        "ink": 0.797,
+        "gap": 0.12,
+        "imgarea": 0.0
+      },
+      {
+        "page": 10,
+        "lines": 4,
+        "reach": 0.807,
+        "ink": 0.276,
+        "gap": 0.531,
+        "imgarea": 0.0
+      },
+      {
+        "page": 11,
+        "lines": 24,
+        "reach": 0.946,
+        "ink": 0.791,
+        "gap": 0.155,
+        "imgarea": 0.0
+      },
+      {
+        "page": 12,
+        "lines": 23,
+        "reach": 0.911,
+        "ink": 0.756,
+        "gap": 0.155,
+        "imgarea": 0.0
+      },
+      {
+        "page": 13,
+        "lines": 4,
+        "reach": 0.807,
+        "ink": 0.276,
+        "gap": 0.531,
+        "imgarea": 0.0
+      },
+      {
+        "page": 14,
+        "lines": 44,
+        "reach": 0.98,
+        "ink": 0.826,
+        "gap": 0.154,
+        "imgarea": 0.0
+      },
+      {
+        "page": 15,
+        "lines": 25,
+        "reach": 0.975,
+        "ink": 0.82,
+        "gap": 0.155,
+        "imgarea": 0.0
+      },
+      {
+        "page": 16,
+        "lines": 4,
+        "reach": 0.807,
+        "ink": 0.276,
+        "gap": 0.531,
+        "imgarea": 0.0
+      },
+      {
+        "page": 17,
+        "lines": 32,
+        "reach": 0.946,
+        "ink": 0.791,
+        "gap": 0.155,
+        "imgarea": 0.0
+      },
+      {
+        "page": 18,
+        "lines": 24,
+        "reach": 0.933,
+        "ink": 0.777,
+        "gap": 0.156,
+        "imgarea": 0.0
+      },
+      {
+        "page": 19,
+        "lines": 4,
+        "reach": 0.807,
+        "ink": 0.276,
+        "gap": 0.531,
+        "imgarea": 0.0
+      },
+      {
+        "page": 20,
+        "lines": 24,
+        "reach": 0.946,
+        "ink": 0.791,
+        "gap": 0.155,
+        "imgarea": 0.0
+      },
+      {
+        "page": 21,
+        "lines": 25,
+        "reach": 0.915,
+        "ink": 0.795,
+        "gap": 0.12,
+        "imgarea": 0.0
+      },
+      {
+        "page": 22,
+        "lines": 15,
+        "reach": 0.587,
+        "ink": 0.506,
+        "gap": 0.081,
+        "imgarea": 0.0
+      },
+      {
+        "page": 23,
+        "lines": 6,
+        "reach": 1.0,
+        "ink": 0.164,
+        "gap": 0.836,
+        "imgarea": 0.0
+      }
+    ],
+    "chapter_starts": [
+      4,
+      7,
+      10,
+      13,
+      16,
+      19
+    ],
+    "tails": [
+      6,
+      9,
+      12,
+      15,
+      18
+    ],
+    "structural_exempt": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      10,
+      13,
+      16,
+      19,
+      22,
+      23
+    ]
+  },
+  "final": "E:\\LocalStudyAI\\planning\\ebooks\\8a79cb6e4231424ea56671ea9ba7cd49\\final\\8a79cb6e4231424ea56671ea9ba7cd49.pdf"
+}

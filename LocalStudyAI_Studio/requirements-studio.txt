@@ -1,9 +1,10 @@
 # New Studio UI and local embedding/query services.
-streamlit>=1.49
+streamlit>=1.66
 numpy>=1.26
 ollama>=0.6
 google-genai>=1.0
 psutil>=6.0
+pywin32; sys_platform == "win32"
 pillow>=10.0
 opencv-python>=4.8
 pymupdf>=1.24
@@ -15,3 +16,11 @@ soundfile>=0.12
 
 # Store Gemini API key securely in Windows Credential Manager.
 keyring>=25.0
+
+# Korean planning-document PDF export.
+reportlab>=4.0,<6
+
+
+# Astryx application HTTP adapter (versions verified locally).
+starlette>=1.8.0
+uvicorn>=0.54.0

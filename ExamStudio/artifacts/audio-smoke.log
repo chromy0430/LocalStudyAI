@@ -1,0 +1,4 @@
+영상 음성을 받아쓰는 중입니다. 첫 실행에는 음성 모델을 내려받습니다.
+영상 화면 1/1개를 분석하는 중입니다. (5초)
+4개 학습 문단을 임베딩하는 중입니다.
+{"status": "passed", "seconds": 13.625, "segments": [{"text": "Photosynthesis changes light energy into chemical energy.", "locator": {"start": 0.0, "end": 4.08, "mode": "speech"}, "embedded": true}, {"text": "Plants use carbon dioxide and water.", "locator": {"start": 4.08, "end": 7.12, "mode": "speech"}, "embedded": true}, {"text": "Photosynthesis produces glucose and oxygen.", "locator": {"start": 7.12, "end": 9.76, "mode": "speech"}, "embedded": true}, {"text": "검증용 학습 자료 · 광합성\n\n광합성: 빛에너지를 화학 에너지로 전환한다.\n\n식물은 이산화 탄소와 물을 사용한다.\n\n광합성의 생성물은 포도당과 산소이다.\n\n엽록체에서 광합성이 일어난다.", "locator": {"start": 5.3, "end": 5.3, "mode": "sampled_frame"}, "embedded": true}]}

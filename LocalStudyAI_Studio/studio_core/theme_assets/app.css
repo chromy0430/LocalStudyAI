@@ -1,0 +1,28 @@
+html[data-lsa-theme] {--lsa-bg:var(--color-background-body);--lsa-surface:var(--color-background-surface);--lsa-text:var(--color-text-primary);--lsa-muted:var(--color-text-secondary);scrollbar-color:var(--lsa-muted) var(--lsa-bg)}
+html[data-lsa-theme] * {color-scheme:var(--lsa-scheme)!important}
+html[data-lsa-theme] :is(.stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stBottom"],[data-testid="stBottomBlockContainer"]) {background:var(--lsa-bg)!important;color:var(--lsa-text)!important;font-family:var(--lsa-font),"Malgun Gothic",sans-serif!important}
+html[data-lsa-theme] :is([data-testid="stSidebar"],[data-testid="stHeader"]) {background:var(--lsa-surface)!important;color:var(--lsa-text)!important}
+html[data-lsa-theme] :is(h1,h2,h3,h4,h5,h6,p,label,[data-testid="stMarkdownContainer"],[data-testid="stWidgetLabel"],[data-testid="stMetricValue"],[data-testid="stMetricLabel"]) {color:var(--lsa-text);font-family:var(--lsa-font),"Malgun Gothic",sans-serif}
+html[data-lsa-theme] :is([data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p) {color:var(--lsa-muted)!important}
+html[data-lsa-theme] :is(input,textarea,[data-baseweb="select"]>div,[data-baseweb="input"],[data-baseweb="base-input"],[data-testid="stChatInput"],[data-testid="stFileUploaderDropzone"]) {background:var(--lsa-surface)!important;color:var(--lsa-text)!important;border-color:var(--color-border)!important;caret-color:var(--color-accent);border-radius:var(--radius-element)!important}
+html[data-lsa-theme] :is(input,textarea)::placeholder {color:var(--lsa-muted)!important;opacity:1}
+html[data-lsa-theme] :is([data-baseweb="popover"],[data-baseweb="menu"],[role="listbox"],[role="option"],[data-testid="stDialog"]>div) {background:var(--lsa-surface)!important;color:var(--lsa-text)!important}
+html[data-lsa-theme] [role="option"]:hover {background:var(--color-background-muted)!important}
+html[data-lsa-theme] :is([data-testid="stBaseButton-secondary"],[data-testid="stBaseButton-tertiary"],[data-testid="stBaseButton-headerNoPadding"],[data-testid="stExpanderToggleIcon"]) {background:var(--lsa-surface)!important;color:var(--lsa-text)!important;border-color:var(--color-border)!important;border-radius:var(--radius-element)!important}
+html[data-lsa-theme] [data-testid="stBaseButton-primary"] {background:var(--color-accent)!important;color:var(--color-on-accent)!important;border-color:var(--color-accent)!important;border-radius:var(--radius-element)!important}
+html[data-lsa-theme] [data-testid="stBaseButton-primary"] p {color:var(--color-on-accent)!important}
+html[data-lsa-theme] button:hover {filter:brightness(.95)}
+html[data-lsa-theme] :is(button,select,input,textarea):focus-visible {outline:2px solid var(--color-accent)!important;outline-offset:2px}
+html[data-lsa-theme] :is([data-testid="stMetric"],[data-testid="stChatMessage"],[data-testid="stExpander"]) {background:var(--lsa-surface)!important;border-color:var(--color-border)!important;border-radius:var(--radius-container)!important}
+html[data-lsa-theme] [data-testid="stExpander"] summary {background:var(--lsa-surface)!important;color:var(--lsa-text)!important}
+html[data-lsa-theme] [data-testid="stAlertContainer"] {background:var(--color-background-muted)!important;color:var(--lsa-text)!important;border-color:var(--color-border)!important}
+html[data-lsa-theme] :is(pre,[data-testid="stCode"]) {background:var(--color-syntax-background)!important;color:var(--lsa-text)!important;border-radius:var(--radius-element)!important}
+html[data-lsa-theme] :is(pre code,pre code span) {font-family:"JetBrains Mono",Consolas,monospace!important;color:var(--lsa-text)!important}
+html[data-lsa-theme] :is(.token.keyword,.token.operator) {color:var(--color-syntax-keyword)!important}
+html[data-lsa-theme] .token.string {color:var(--color-syntax-string)!important}
+html[data-lsa-theme] .token.comment {color:var(--color-syntax-comment)!important}
+html[data-lsa-theme] a {color:var(--color-text-accent)!important;text-underline-offset:.2em}
+html[data-lsa-theme] ::selection {background:var(--color-accent);color:var(--color-on-accent)}
+html[data-lsa-theme] [data-testid="stRadioOption"]>div>div:first-child {background:var(--lsa-surface)!important;border-color:var(--color-border)!important}
+html[data-lsa-theme] [data-testid="stRadioOption"][data-selected="true"]>div>div:first-child {background:var(--color-accent)!important}
+html[data-lsa-theme] [data-testid="stRadioOption"][data-selected="true"]>div>div:first-child>div {background:var(--color-on-accent)!important}

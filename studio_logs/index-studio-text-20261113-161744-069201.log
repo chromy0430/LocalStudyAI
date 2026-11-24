@@ -1,0 +1,169 @@
+선택 유형: 일반 문서
+대상 파일 27개 / 기존 재사용 0개 / 신규·수정 27개 / 원본 미발견 0개 (데이터 보존)
+EmbeddingGemma 2 740M: cuda
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1376 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 216/1376 [00:00<00:00, 2155.33it/s]Loading weights:  32%|███▏      | 436/1376 [00:00<00:00, 2147.35it/s]Loading weights:  47%|████▋     | 651/1376 [00:00<00:00, 1953.92it/s]Loading weights:  62%|██████▏   | 849/1376 [00:00<00:00, 1171.04it/s]Loading weights:  72%|███████▏  | 996/1376 [00:00<00:00, 1179.90it/s]Loading weights:  82%|████████▏ | 1134/1376 [00:00<00:00, 983.05it/s]Loading weights: 100%|██████████| 1376/1376 [00:00<00:00, 1470.23it/s]
+FILE: ModInfo.xml | 1 청크
+  1/1 청크 저장 완료
+완료: ModInfo.xml
+FILE: README.md | 2 청크
+  2/2 청크 저장 완료
+완료: README.md
+FILE: PackageImportList.txt | 1 청크
+  1/1 청크 저장 완료
+완료: PackageImportList.txt
+FILE: README.md | 2 청크
+  2/2 청크 저장 완료
+완료: README.md
+FILE: smap.xml | 4 청크
+  4/4 청크 저장 완료
+완료: smap.xml
+FILE: 00002000.xml | 855 청크
+  12/855 청크 저장 완료
+  24/855 청크 저장 완료
+  36/855 청크 저장 완료
+  48/855 청크 저장 완료
+  60/855 청크 저장 완료
+  72/855 청크 저장 완료
+  84/855 청크 저장 완료
+  96/855 청크 저장 완료
+  108/855 청크 저장 완료
+  120/855 청크 저장 완료
+  132/855 청크 저장 완료
+  144/855 청크 저장 완료
+  156/855 청크 저장 완료
+  168/855 청크 저장 완료
+  180/855 청크 저장 완료
+  192/855 청크 저장 완료
+  204/855 청크 저장 완료
+  216/855 청크 저장 완료
+  228/855 청크 저장 완료
+  240/855 청크 저장 완료
+  252/855 청크 저장 완료
+  264/855 청크 저장 완료
+  276/855 청크 저장 완료
+  288/855 청크 저장 완료
+  300/855 청크 저장 완료
+  312/855 청크 저장 완료
+  324/855 청크 저장 완료
+  336/855 청크 저장 완료
+  348/855 청크 저장 완료
+  360/855 청크 저장 완료
+  372/855 청크 저장 완료
+  384/855 청크 저장 완료
+  396/855 청크 저장 완료
+  408/855 청크 저장 완료
+  420/855 청크 저장 완료
+  432/855 청크 저장 완료
+  444/855 청크 저장 완료
+  456/855 청크 저장 완료
+  468/855 청크 저장 완료
+  480/855 청크 저장 완료
+  492/855 청크 저장 완료
+  504/855 청크 저장 완료
+  516/855 청크 저장 완료
+  528/855 청크 저장 완료
+  540/855 청크 저장 완료
+  552/855 청크 저장 완료
+  564/855 청크 저장 완료
+  576/855 청크 저장 완료
+  588/855 청크 저장 완료
+  600/855 청크 저장 완료
+  612/855 청크 저장 완료
+  624/855 청크 저장 완료
+  636/855 청크 저장 완료
+  648/855 청크 저장 완료
+  660/855 청크 저장 완료
+  672/855 청크 저장 완료
+  684/855 청크 저장 완료
+  696/855 청크 저장 완료
+  708/855 청크 저장 완료
+  720/855 청크 저장 완료
+  732/855 청크 저장 완료
+  744/855 청크 저장 완료
+  756/855 청크 저장 완료
+  768/855 청크 저장 완료
+  780/855 청크 저장 완료
+  792/855 청크 저장 완료
+  804/855 청크 저장 완료
+  816/855 청크 저장 완료
+  828/855 청크 저장 완료
+  840/855 청크 저장 완료
+  852/855 청크 저장 완료
+  855/855 청크 저장 완료
+완료: 00002000.xml
+FILE: smap.xml | 4 청크
+  4/4 청크 저장 완료
+완료: smap.xml
+FILE: smap.xml | 4 청크
+  4/4 청크 저장 완료
+완료: smap.xml
+FILE: smap.xml | 4 청크
+  4/4 청크 저장 완료
+완료: smap.xml
+FILE: package.json | 1 청크
+  1/1 청크 저장 완료
+완료: package.json
+FILE: README.md | 1 청크
+  1/1 청크 저장 완료
+완료: README.md
+FILE: DOTween.XML | 122 청크
+  12/122 청크 저장 완료
+  24/122 청크 저장 완료
+  36/122 청크 저장 완료
+  48/122 청크 저장 완료
+  60/122 청크 저장 완료
+  72/122 청크 저장 완료
+  84/122 청크 저장 완료
+  96/122 청크 저장 완료
+  108/122 청크 저장 완료
+  120/122 청크 저장 완료
+  122/122 청크 저장 완료
+완료: DOTween.XML
+FILE: DOTweenEditor.XML | 3 청크
+  3/3 청크 저장 완료
+완료: DOTweenEditor.XML
+FILE: readme.txt | 1 청크
+  1/1 청크 저장 완료
+완료: readme.txt
+FILE: LiberationSans - OFL.txt | 3 청크
+  3/3 청크 저장 완료
+완료: LiberationSans - OFL.txt
+FILE: LineBreaking Following Characters.txt | 1 청크
+  1/1 청크 저장 완료
+완료: LineBreaking Following Characters.txt
+FILE: LineBreaking Leading Characters.txt | 1 청크
+  1/1 청크 저장 완료
+완료: LineBreaking Leading Characters.txt
+FILE: EmojiOne Attribution.txt | 1 청크
+  1/1 청크 저장 완료
+완료: EmojiOne Attribution.txt
+FILE: EmojiOne.json | 4 청크
+  4/4 청크 저장 완료
+완료: EmojiOne.json
+FILE: LICENSE.txt | 1 청크
+  1/1 청크 저장 완료
+완료: LICENSE.txt
+FILE: package.json | 1 청크
+  1/1 청크 저장 완료
+완료: package.json
+FILE: link.xml | 1 청크
+  1/1 청크 저장 완료
+완료: link.xml
+FILE: Version.txt | 1 청크
+  1/1 청크 저장 완료
+완료: Version.txt
+FILE: DOTween-LICENSE.txt | 2 청크
+  2/2 청크 저장 완료
+완료: DOTween-LICENSE.txt
+FILE: Third-Party Notices.txt | 1 청크
+  1/1 청크 저장 완료
+완료: Third-Party Notices.txt
+FILE: Zenject-LICENSE.txt | 1 청크
+  1/1 청크 저장 완료
+완료: Zenject-LICENSE.txt
+FILE: README.txt | 1 청크
+  1/1 청크 저장 완료
+완료: README.txt
+Studio 증분 인덱스 저장 완료: 1024개 (기존 인덱스 보존)
+일반 문서 증분 임베딩 완료!

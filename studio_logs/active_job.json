@@ -1,9 +1,9 @@
 {
-  "pid": 25092,
-  "created": 1793205031.37748,
-  "job_id": "281565597ae14885baf6d9a6ee45c075",
+  "pid": 36448,
+  "created": 1794554264.0704248,
+  "job_id": "6e3212ca2f4944589ef592340444ab68",
   "mode": "studio",
-  "category": "all",
-  "log": "E:\\LocalStudyAI\\studio_logs\\index-studio-all-20261029-013031-375683.log",
-  "started_at": "2026-10-29T01:30:31"
+  "category": "text",
+  "log": "E:\\LocalStudyAI\\studio_logs\\index-studio-text-20261113-161744-069201.log",
+  "started_at": "2026-11-13T16:17:44"
 }

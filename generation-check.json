@@ -1,0 +1,9 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash-lite",
+  "source_documents_sent": 0,
+  "answer": "검색 결과가 없어 UI 연결 점검에 대한 답변을 드릴 수 없습니다.",
+  "errors": [],
+  "completed": true,
+  "event_count": 5
+}

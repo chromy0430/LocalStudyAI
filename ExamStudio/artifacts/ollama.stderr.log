@@ -1,0 +1,1357 @@
+time=2026-11-14T11:14:45.506+09:00 level=INFO source=routes.go:2439 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:C:\\Users\\hjc\\.ollama\\models OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:true ROCR_VISIBLE_DEVICES:]"
+time=2026-11-14T11:14:45.536+09:00 level=INFO source=routes.go:2441 msg="Ollama cloud disabled: false"
+time=2026-11-14T11:14:45.559+09:00 level=INFO source=images.go:1000 msg="total blobs: 13"
+time=2026-11-14T11:14:45.569+09:00 level=INFO source=images.go:1009 msg="total unused blobs removed: 0"
+time=2026-11-14T11:14:45.575+09:00 level=INFO source=routes.go:2501 msg="Listening on 127.0.0.1:11434 (version 0.40.5)"
+time=2026-11-14T11:14:45.585+09:00 level=INFO source=runner.go:60 msg="discovering available GPUs..."
+time=2026-11-14T11:14:45.889+09:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h21m2.867259907s consecutive_failures=0
+time=2026-11-14T11:14:49.075+09:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=8.6 name=CUDA0 description="NVIDIA GeForce RTX 3060 Ti" libdirs=ollama,cuda_v13 driver=13.3 pci_id=0000:01:00.0 type=discrete total="8.0 GiB" available="7.0 GiB"
+time=2026-11-14T11:14:49.075+09:00 level=INFO source=routes.go:2551 msg="vram-based default context" total_vram="8.0 GiB" default_num_ctx=4096
+time=2026-11-14T11:15:12.672+09:00 level=INFO source=sched.go:1189 msg="disabling mmap for llama-server load by default" model=C:\Users\hjc\.ollama\models\blobs\sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515 reason=windows_cuda
+time=2026-11-14T11:15:12.672+09:00 level=INFO source=server.go:107 msg="using llama-server for model" model=C:\Users\hjc\.ollama\models\blobs\sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515
+time=2026-11-14T11:15:12.678+09:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="C:\\Users\\hjc\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\hjc\\.ollama\\models\\blobs\\sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515 --port 62504 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --load-mode none --flash-attn auto --embedding -b 2048 -ub 2048 --context-shift --keep 4"
+time=2026-11-14T11:15:12.680+09:00 level=INFO source=sched.go:664 msg="system memory" total="63.8 GiB" free="51.1 GiB" free_swap="51.1 GiB"
+time=2026-11-14T11:15:12.680+09:00 level=INFO source=sched.go:671 msg="gpu memory" id=0 library=CUDA available="6.5 GiB" free="7.0 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-11-14T11:15:12.681+09:00 level=INFO source=llama_server.go:1077 msg="loading model via llama-server" model=C:\Users\hjc\.ollama\models\blobs\sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515
+time=2026-11-14T11:15:12.681+09:00 level=INFO source=llama_server.go:1330 msg="waiting for llama-server to start responding"
+time=2026-11-14T11:15:12.681+09:00 level=INFO source=llama_server.go:1385 msg="waiting for llama-server to become available" status="llm server error"
+srv  llama_server: initializing ...
+load_backend: loaded CPU backend from C:\Users\hjc\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-alderlake.dll
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8191 MiB):
+  Device 0: NVIDIA GeForce RTX 3060 Ti, compute capability 8.6, VMM: yes, VRAM: 8191 MiB
+load_backend: loaded CUDA backend from C:\Users\hjc\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+cmn  common_param: common_params_print_info: build 1 (620d2225c) with Clang 18.1.8 for Windows AMD64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - CPU     : 13th Gen Intel(R) Core(TM) i7-13700K (65289 MiB, 52081 MiB free)
+cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 3060 Ti (8191 MiB, 7140 MiB free)
+cmn  common_param: system_info: n_threads = 12 (n_threads_batch = 12) / 24 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,890,1000,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | 
+srv  init_listene: The UI is disabled
+srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv          init: using 23 threads for HTTP server
+srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+srv    load_model: loading model 'C:\Users\hjc\.ollama\models\blobs\sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515'
+srv    load_model: local path 'C:\Users\hjc\.ollama\models\blobs\sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515'
+cmn  common_init_: fitting params to device memory ...
+cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-11-14T11:15:12.933+09:00 level=INFO source=llama_server.go:1385 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB]  | total   free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 3060 Ti) |  8191 = 7140 + ( 653 =   586 +       0 +      67) +         397 |
+common_memory_breakdown_print: |   - Host                |                  424 =   384 +       0 +      40                |
+common_params_fit_impl: projected to use 653 MiB of device memory vs. 7140 MiB of free device memory
+common_params_fit_impl: will leave 6486 >= 1024 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.24 seconds
+handle_embeddinggemma: detected Ollama-format embeddinggemma; translating to gemma-embedding
+llama_model_loader: loaded meta data with 53 key-value pairs and 316 tensors from C:\Users\hjc\.ollama\models\blobs\sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                               general.type str              = model
+llama_model_loader: - kv   1:                               general.name str              = Embeddinggemma 300M
+llama_model_loader: - kv   2:                           general.basename str              = embeddinggemma
+llama_model_loader: - kv   3:                         general.size_label str              = 300M
+llama_model_loader: - kv   4:                            general.license str              = gemma
+llama_model_loader: - kv   5:                               general.tags arr[str,5]       = ["sentence-transformers", "sentence-s...
+llama_model_loader: - kv   6:                      gemma3.context_length u32              = 2048
+llama_model_loader: - kv   7:                    gemma3.embedding_length u32              = 768
+llama_model_loader: - kv   8:                         gemma3.block_count u32              = 24
+llama_model_loader: - kv   9:                 gemma3.feed_forward_length u32              = 1152
+llama_model_loader: - kv  10:                gemma3.attention.head_count u32              = 3
+llama_model_loader: - kv  11:    gemma3.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  12:                gemma3.attention.key_length u32              = 256
+llama_model_loader: - kv  13:              gemma3.attention.value_length u32              = 256
+llama_model_loader: - kv  14:                          general.file_type u32              = 32
+llama_model_loader: - kv  15:                      gemma3.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  16:            gemma3.attention.sliding_window u32              = 512
+llama_model_loader: - kv  17:             gemma3.attention.head_count_kv u32              = 1
+llama_model_loader: - kv  18:                    gemma3.attention.causal bool             = false
+llama_model_loader: - kv  19:                        gemma3.pooling_type u32              = 1
+llama_model_loader: - kv  20:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  21:               tokenizer.ggml.add_eos_token bool             = true
+llama_model_loader: - kv  22:    gemma3.attention.sliding_window_pattern arr[bool,24]     = [true, true, true, true, true, false,...
+llama_model_loader: - kv  23:               general.quantization_version u32              = 2
+llama_model_loader: - kv  24:                       tokenizer.ggml.model str              = llama
+llama_model_loader: - kv  25:                         tokenizer.ggml.pre str              = default
+llama_model_loader: - kv  26:                      tokenizer.ggml.tokens arr[str,262144]  = ["<pad>", "<eos>", "<bos>", "<unk>", ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.scores arr[f32,262144]  = [-1000.000000, -1000.000000, -1000.00...
+llama_model_loader: - kv  28:                  tokenizer.ggml.token_type arr[i32,262144]  = [3, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, ...
+llama_model_loader: - kv  29:                tokenizer.ggml.bos_token_id u32              = 2
+llama_model_loader: - kv  30:                tokenizer.ggml.eos_token_id u32              = 1
+llama_model_loader: - kv  31:            tokenizer.ggml.unknown_token_id u32              = 3
+llama_model_loader: - kv  32:            tokenizer.ggml.padding_token_id u32              = 0
+llama_model_loader: - kv  33:               tokenizer.ggml.add_sep_token bool             = false
+llama_model_loader: - kv  34:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  35:                       general.architecture str              = gemma-embedding
+llama_model_loader: - kv  36:             gemma-embedding.context_length u32              = 2048
+llama_model_loader: - kv  37:           gemma-embedding.embedding_length u32              = 768
+llama_model_loader: - kv  38:                gemma-embedding.block_count u32              = 24
+llama_model_loader: - kv  39:        gemma-embedding.feed_forward_length u32              = 1152
+llama_model_loader: - kv  40:       gemma-embedding.attention.head_count u32              = 3
+llama_model_loader: - kv  41: gemma-embedding.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  42:       gemma-embedding.attention.key_length u32              = 256
+llama_model_loader: - kv  43:     gemma-embedding.attention.value_length u32              = 256
+llama_model_loader: - kv  44:             gemma-embedding.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  45:   gemma-embedding.attention.sliding_window u32              = 512
+llama_model_loader: - kv  46:    gemma-embedding.attention.head_count_kv u32              = 1
+llama_model_loader: - kv  47:               gemma-embedding.pooling_type u32              = 1
+llama_model_loader: - kv  48:         gemma-embedding.rope.freq_base_swa f32              = 10000.000000
+llama_model_loader: - kv  49:            gemma-embedding.dense_2_feat_in u32              = 768
+llama_model_loader: - kv  50:           gemma-embedding.dense_2_feat_out u32              = 3072
+llama_model_loader: - kv  51:            gemma-embedding.dense_3_feat_in u32              = 3072
+llama_model_loader: - kv  52:           gemma-embedding.dense_3_feat_out u32              = 768
+llama_model_loader: - type  f32:  145 tensors
+llama_model_loader: - type bf16:  171 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = BF16
+print_info: file size   = 586.83 MiB (16.00 BPW) 
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 3060 Ti) (0000:01:00.0) - 7140 MiB free
+load: 6242 unused tokens
+load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 1 ('<eos>')
+load:   - 106 ('<end_of_turn>')
+load:   - 212 ('</s>')
+load: special tokens cache size = 6414
+load: token to piece cache size = 1.9446 MB
+print_info: arch                  = gemma-embedding
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 2048
+print_info: n_embd_inp            = 768
+print_info: n_embd                = 768
+print_info: n_embd_out            = 768
+print_info: n_layer               = 24
+print_info: n_layer_all           = 24
+print_info: n_head                = 3
+print_info: n_head_kv             = 1
+print_info: n_rot                 = 256
+print_info: n_swa                 = 512
+print_info: is_swa_any            = 1
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 256
+print_info: n_embd_head_v         = 256
+print_info: n_gqa                 = 3
+print_info: n_embd_k_gqa          = 256
+print_info: n_embd_v_gqa          = 256
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 6.3e-02
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 1152
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 0
+print_info: pooling type          = 1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 1000000.0
+print_info: freq_scale_train      = 1
+print_info: freq_base_swa         = 10000.0
+print_info: freq_scale_swa        = 1
+print_info: n_embd_head_k_swa     = 256
+print_info: n_embd_head_v_swa     = 256
+print_info: n_rot_swa             = 256
+print_info: n_ctx_orig_yarn       = 2048
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 0.3B
+print_info: model params          = 307.58 M
+print_info: general.name          = Embeddinggemma 300M
+print_info: vocab type            = SPM
+print_info: n_vocab               = 262144
+print_info: n_merges              = 0
+print_info: BOS token             = 2 '<bos>'
+print_info: EOS token             = 1 '<eos>'
+print_info: EOT token             = 106 '<end_of_turn>'
+print_info: UNK token             = 3 '<unk>'
+print_info: PAD token             = 0 '<pad>'
+print_info: LF token              = 248 '<0x0A>'
+print_info: EOG token             = 1 '<eos>'
+print_info: EOG token             = 106 '<end_of_turn>'
+print_info: EOG token             = 212 '</s>'
+print_info: max token length      = 48
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 23 repeating layers to GPU
+load_tensors: offloaded 25/25 layers to GPU
+load_tensors:        CUDA0 model buffer size =   586.83 MiB
+load_tensors:    CUDA_Host model buffer size =   384.00 MiB
+cmn  common_init_: added <eos> logit bias = -inf
+cmn  common_init_: added <end_of_turn> logit bias = -inf
+cmn  common_init_: added </s> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 2048
+llama_context: n_ctx_seq             = 2048
+llama_context: n_batch               = 2048
+llama_context: n_ubatch              = 2048
+llama_context: causal_attn           = 0
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 1000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 2048
+llama_context: n_outputs_max_per_seq = 1
+llama_context:  CUDA_Host  output buffer size =     1.00 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:      CUDA0 compute buffer size =    67.05 MiB
+sched_reserve:  CUDA_Host compute buffer size =    40.06 MiB
+sched_reserve: graph: nodes = 926, splits = 2, input objects = 5, input tensors = 10
+sched_reserve: reserve took 7.25 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 12
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+srv    load_model: speculative decoding not supported by this context
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 2048
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  llama_server: model loaded
+srv  llama_server: listening on http://127.0.0.1:62504
+srv  update_slots: all slots are idle
+time=2026-11-14T11:15:14.189+09:00 level=INFO source=llama_server.go:1397 msg="llama-server started in 1.51 seconds"
+time=2026-11-14T11:15:14.189+09:00 level=INFO source=images.go:422 msg="template selection" model=registry.ollama.ai/library/embeddinggemma:latest selected=none renderer="" parser="" go_template=null chat_template=null harmony=null renderer_parser=null
+time=2026-11-14T11:15:14.189+09:00 level=INFO source=sched.go:788 msg="loaded runners" count=1
+time=2026-11-14T11:15:14.189+09:00 level=INFO source=llama_server.go:1330 msg="waiting for llama-server to start responding"
+time=2026-11-14T11:15:14.190+09:00 level=INFO source=llama_server.go:1397 msg="llama-server started in 1.51 seconds"
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 5
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 5, truncated = 0
+slot prompt_clear: id  0 | task 0 | clearing prompt with 5 tokens
+srv  update_slots: all slots are idle
+time=2026-11-14T11:15:15.573+09:00 level=INFO source=sched.go:1189 msg="disabling mmap for llama-server load by default" model=C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 reason=windows_cuda
+time=2026-11-14T11:15:15.574+09:00 level=INFO source=server.go:107 msg="using llama-server for model" model=C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5
+time=2026-11-14T11:15:15.576+09:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="C:\\Users\\hjc\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\hjc\\.ollama\\models\\blobs\\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 --port 62519 --host 127.0.0.1 --no-webui --offline -c 12288 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj C:\\Users\\hjc\\.ollama\\models\\blobs\\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 --image-min-tokens 1024 --load-mode none --flash-attn auto -b 1024 -ub 1024 --context-shift --keep 4"
+time=2026-11-14T11:15:15.578+09:00 level=INFO source=sched.go:664 msg="system memory" total="63.8 GiB" free="51.4 GiB" free_swap="51.1 GiB"
+time=2026-11-14T11:15:15.578+09:00 level=INFO source=sched.go:671 msg="gpu memory" id=0 library=CUDA available="6.5 GiB" free="7.0 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-11-14T11:15:15.578+09:00 level=INFO source=llama_server.go:1077 msg="loading model via llama-server" model=C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5
+time=2026-11-14T11:15:15.578+09:00 level=INFO source=llama_server.go:1330 msg="waiting for llama-server to start responding"
+time=2026-11-14T11:15:15.579+09:00 level=INFO source=llama_server.go:1385 msg="waiting for llama-server to become available" status="llm server error"
+srv  llama_server: initializing ...
+load_backend: loaded CPU backend from C:\Users\hjc\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-alderlake.dll
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8191 MiB):
+  Device 0: NVIDIA GeForce RTX 3060 Ti, compute capability 8.6, VMM: yes, VRAM: 8191 MiB
+load_backend: loaded CUDA backend from C:\Users\hjc\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+cmn  common_param: common_params_print_info: build 1 (620d2225c) with Clang 18.1.8 for Windows AMD64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - CPU     : 13th Gen Intel(R) Core(TM) i7-13700K (65289 MiB, 52478 MiB free)
+cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 3060 Ti (8191 MiB, 7140 MiB free)
+cmn  common_param: system_info: n_threads = 12 (n_threads_batch = 12) / 24 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,890,1000,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | 
+srv  init_listene: The UI is disabled
+srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv          init: using 23 threads for HTTP server
+srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+srv    load_model: loading model 'C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5'
+srv    load_model: local path 'C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5'
+handle_qwen3vl_clip: detected Ollama-format qwen3vl GGUF used as mmproj; translating
+srv    load_model: [mtmd] estimated worst-case memory usage of mmproj is 1355.14 MiB (took 72.52 ms)
+cmn  common_init_: fitting params to device memory ...
+cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-11-14T11:15:15.830+09:00 level=INFO source=llama_server.go:1385 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB]  | total   free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 3060 Ti) |  8191 = 7140 + (4382 =  2374 +    1728 +     280) +       -3331 |
+common_memory_breakdown_print: |   - Host                |                  428 =   304 +       0 +     124                |
+common_params_fit_impl: projected to use 4382 MiB of device memory vs. 7140 MiB of free device memory
+common_params_fit_impl: will leave 2757 >= 1811 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.19 seconds
+handle_qwen3vl: detected Ollama-format qwen3vl GGUF; applying compatibility fixes
+llama_model_loader: loaded meta data with 42 key-value pairs and 398 tensors from C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen3vl
+llama_model_loader: - kv   1:                          general.file_type u32              = 15
+llama_model_loader: - kv   2:                    general.parameter_count u64              = 4437815808
+llama_model_loader: - kv   3:               general.quantization_version u32              = 2
+llama_model_loader: - kv   4:               qwen3vl.attention.head_count u32              = 32
+llama_model_loader: - kv   5:            qwen3vl.attention.head_count_kv u32              = 8
+llama_model_loader: - kv   6:               qwen3vl.attention.key_length u32              = 128
+llama_model_loader: - kv   7:   qwen3vl.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv   8:             qwen3vl.attention.value_length u32              = 128
+llama_model_loader: - kv   9:                        qwen3vl.block_count u32              = 36
+llama_model_loader: - kv  10:                     qwen3vl.context_length u32              = 262144
+llama_model_loader: - kv  11:                   qwen3vl.embedding_length u32              = 2560
+llama_model_loader: - kv  12:                qwen3vl.feed_forward_length u32              = 9728
+llama_model_loader: - kv  13:                     qwen3vl.rope.freq_base f32              = 5000000.000000
+llama_model_loader: - kv  14:        qwen3vl.vision.attention.head_count u32              = 16
+llama_model_loader: - kv  15: qwen3vl.vision.attention.layer_norm_epsilon f32              = 0.000001
+llama_model_loader: - kv  16:                 qwen3vl.vision.block_count u32              = 24
+llama_model_loader: - kv  17:    qwen3vl.vision.deepstack_visual_indexes arr[i32,3]       = [5, 11, 17]
+llama_model_loader: - kv  18:            qwen3vl.vision.embedding_length u32              = 1024
+llama_model_loader: - kv  19:                  qwen3vl.vision.image_mean arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+llama_model_loader: - kv  20:                   qwen3vl.vision.image_std arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+llama_model_loader: - kv  21:                qwen3vl.vision.longest_edge u32              = 16777216
+llama_model_loader: - kv  22:                qwen3vl.vision.num_channels u32              = 3
+llama_model_loader: - kv  23:                  qwen3vl.vision.patch_size u32              = 16
+llama_model_loader: - kv  24:              qwen3vl.vision.rope.freq_base f32              = 10000.000000
+llama_model_loader: - kv  25:               qwen3vl.vision.shortest_edge u32              = 65536
+llama_model_loader: - kv  26:          qwen3vl.vision.spatial_merge_size u32              = 2
+llama_model_loader: - kv  27:         qwen3vl.vision.temporal_patch_size u32              = 2
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  29:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  30:           tokenizer.ggml.add_padding_token bool             = false
+llama_model_loader: - kv  31:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  32:               tokenizer.ggml.eos_token_ids arr[i32,2]       = [151645, 151643]
+llama_model_loader: - kv  33:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  34:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  35:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  36:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  37:                      tokenizer.ggml.scores arr[f32,151936]  = [0.000000, 1.000000, 2.000000, 3.0000...
+llama_model_loader: - kv  38:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  39:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  40:            qwen3vl.rope.dimension_sections arr[i32,4]       = [24, 20, 20, 0]
+llama_model_loader: - kv  41:                 qwen3vl.n_deepstack_layers u32              = 3
+llama_model_loader: - type  f32:  145 tensors
+llama_model_loader: - type q4_K:  218 tensors
+llama_model_loader: - type q6_K:   35 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 2.32 GiB (4.95 BPW) 
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 3060 Ti) (0000:01:00.0) - 7140 MiB free
+load: control-looking token: 151664 '<|file_sep|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151662 '<|fim_pad|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151659 '<|fim_prefix|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151661 '<|fim_suffix|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151660 '<|fim_middle|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151663 '<|repo_name|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: 0 unused tokens
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 128247 ('</s>')
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 294
+load: token to piece cache size = 0.9330 MB
+print_info: arch                  = qwen3vl
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 262144
+print_info: n_embd_inp            = 10240
+print_info: n_embd                = 2560
+print_info: n_embd_out            = 2560
+print_info: n_layer               = 36
+print_info: n_layer_all           = 36
+print_info: n_head                = 32
+print_info: n_head_kv             = 8
+print_info: n_rot                 = 128
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 128
+print_info: n_embd_head_v         = 128
+print_info: n_gqa                 = 4
+print_info: n_embd_k_gqa          = 1024
+print_info: n_embd_v_gqa          = 1024
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 9728
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 40
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 5000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 262144
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: mrope sections        = [24, 20, 20, 0]
+print_info: model type            = 4B
+print_info: model params          = 4.02 B
+print_info: general.name          = n/a
+print_info: vocab type            = BPE
+print_info: n_vocab               = 151936
+print_info: n_merges              = 151387
+print_info: BOS token             = 11 ','
+print_info: EOS token             = 151645 '<|im_end|>'
+print_info: EOT token             = 151645 '<|im_end|>'
+print_info: PAD token             = 151643 '<|endoftext|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+print_info: FIM MID token         = 151660 '<|fim_middle|>'
+print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+print_info: FIM REP token         = 151663 '<|repo_name|>'
+print_info: FIM SEP token         = 151664 '<|file_sep|>'
+print_info: EOG token             = 128247 '</s>'
+print_info: EOG token             = 151643 '<|endoftext|>'
+print_info: EOG token             = 151645 '<|im_end|>'
+print_info: EOG token             = 151662 '<|fim_pad|>'
+print_info: EOG token             = 151663 '<|repo_name|>'
+print_info: EOG token             = 151664 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 35 repeating layers to GPU
+load_tensors: offloaded 37/37 layers to GPU
+load_tensors:        CUDA0 model buffer size =  2374.62 MiB
+load_tensors:    CUDA_Host model buffer size =   304.28 MiB
+cmn  common_init_: added </s> logit bias = -inf
+cmn  common_init_: added <|endoftext|> logit bias = -inf
+cmn  common_init_: added <|im_end|> logit bias = -inf
+cmn  common_init_: added <|fim_pad|> logit bias = -inf
+cmn  common_init_: added <|repo_name|> logit bias = -inf
+cmn  common_init_: added <|file_sep|> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 12288
+llama_context: n_ctx_seq             = 12288
+llama_context: n_batch               = 1024
+llama_context: n_ubatch              = 1024
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 5000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 1
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (12288) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+llama_kv_cache:      CUDA0 KV buffer size =  1728.00 MiB
+llama_kv_cache: size = 1728.00 MiB ( 12288 cells,  36 layers,  1/1 seqs), K (f16):  864.00 MiB, V (f16):  864.00 MiB
+llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:      CUDA0 compute buffer size =   280.04 MiB
+sched_reserve:  CUDA_Host compute buffer size =   124.05 MiB
+sched_reserve: graph: nodes = 1278, splits = 2, input objects = 4, input tensors = 9
+sched_reserve: reserve took 17.53 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 12
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+handle_qwen3vl_clip: detected Ollama-format qwen3vl GGUF used as mmproj; translating
+clip_model_loader: model name:   
+clip_model_loader: description:  
+clip_model_loader: GGUF version: 3
+clip_model_loader: alignment:    32
+clip_model_loader: n_tensors:    809
+clip_model_loader: n_kv:         60
+
+clip_model_loader: has vision encoder
+clip_ctx: CLIP using CUDA0 backend
+load_hparams: projector:          qwen3vl_merger
+load_hparams: n_embd:             1024
+load_hparams: n_head:             16
+load_hparams: n_ff:               4096
+load_hparams: n_layer:            24
+load_hparams: ffn_op:             gelu
+load_hparams: projection_dim:     2560
+
+--- vision hparams ---
+load_hparams: image_size:         768
+load_hparams: patch_size:         16
+load_hparams: has_llava_proj:     0
+load_hparams: minicpmv_version:   0
+load_hparams: n_merge:            2
+load_hparams: n_wa_pattern: 0
+load_hparams: image_min_pixels:   1048576 (custom value)
+load_hparams: image_max_pixels:   16777216
+
+load_hparams: model size:         3382.35 MiB
+load_hparams: metadata size:      0.28 MiB
+compat tensor transform: op=qwen3vl patch_embed slice 0 (permute+F16->F32) tensor=v.patch_embd.weight bytes=3145728 duration_ms=4.615 total_ops=1 total_bytes=3145728 total_ms=4.615
+compat tensor transform: op=qwen3vl patch_embed slice 1 (permute+F16->F32) tensor=v.patch_embd.weight.1 bytes=3145728 duration_ms=3.034 total_ops=2 total_bytes=6291456 total_ms=7.650
+compat tensor transform: op=F16->F32 promote tensor=v.position_embd.weight bytes=9437184 duration_ms=8.776 total_ops=3 total_bytes=15728640 total_ms=16.425
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.0.attn_qkv.weight bytes=12582912 duration_ms=8.668 total_ops=4 total_bytes=28311552 total_ms=25.093
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.0.attn_qkv.bias bytes=12288 duration_ms=0.467 total_ops=5 total_bytes=28323840 total_ms=25.559
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.1.attn_qkv.weight bytes=12582912 duration_ms=8.761 total_ops=6 total_bytes=40906752 total_ms=34.320
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.1.attn_qkv.bias bytes=12288 duration_ms=0.302 total_ops=7 total_bytes=40919040 total_ms=34.622
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.2.attn_qkv.weight bytes=12582912 duration_ms=8.067 total_ops=8 total_bytes=53501952 total_ms=42.689
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.2.attn_qkv.bias bytes=12288 duration_ms=0.371 total_ops=9 total_bytes=53514240 total_ms=43.060
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.3.attn_qkv.weight bytes=12582912 duration_ms=8.439 total_ops=10 total_bytes=66097152 total_ms=51.499
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.3.attn_qkv.bias bytes=12288 duration_ms=0.396 total_ops=11 total_bytes=66109440 total_ms=51.895
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.4.attn_qkv.weight bytes=12582912 duration_ms=8.568 total_ops=12 total_bytes=78692352 total_ms=60.463
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.4.attn_qkv.bias bytes=12288 duration_ms=0.313 total_ops=13 total_bytes=78704640 total_ms=60.776
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.5.attn_qkv.weight bytes=12582912 duration_ms=8.306 total_ops=14 total_bytes=91287552 total_ms=69.082
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.5.attn_qkv.bias bytes=12288 duration_ms=0.398 total_ops=15 total_bytes=91299840 total_ms=69.479
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.6.attn_qkv.weight bytes=12582912 duration_ms=8.655 total_ops=16 total_bytes=103882752 total_ms=78.135
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.6.attn_qkv.bias bytes=12288 duration_ms=0.419 total_ops=17 total_bytes=103895040 total_ms=78.554
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.7.attn_qkv.weight bytes=12582912 duration_ms=8.649 total_ops=18 total_bytes=116477952 total_ms=87.203
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.7.attn_qkv.bias bytes=12288 duration_ms=0.395 total_ops=19 total_bytes=116490240 total_ms=87.597
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.8.attn_qkv.weight bytes=12582912 duration_ms=8.716 total_ops=20 total_bytes=129073152 total_ms=96.314
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.8.attn_qkv.bias bytes=12288 duration_ms=0.547 total_ops=21 total_bytes=129085440 total_ms=96.860
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.9.attn_qkv.weight bytes=12582912 duration_ms=8.740 total_ops=22 total_bytes=141668352 total_ms=105.600
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.9.attn_qkv.bias bytes=12288 duration_ms=0.304 total_ops=23 total_bytes=141680640 total_ms=105.904
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.10.attn_qkv.weight bytes=12582912 duration_ms=8.294 total_ops=24 total_bytes=154263552 total_ms=114.198
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.10.attn_qkv.bias bytes=12288 duration_ms=0.453 total_ops=25 total_bytes=154275840 total_ms=114.652
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.11.attn_qkv.weight bytes=12582912 duration_ms=8.652 total_ops=26 total_bytes=166858752 total_ms=123.303
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.11.attn_qkv.bias bytes=12288 duration_ms=0.303 total_ops=27 total_bytes=166871040 total_ms=123.606
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.12.attn_qkv.weight bytes=12582912 duration_ms=8.400 total_ops=28 total_bytes=179453952 total_ms=132.006
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.12.attn_qkv.bias bytes=12288 duration_ms=0.317 total_ops=29 total_bytes=179466240 total_ms=132.323
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.13.attn_qkv.weight bytes=12582912 duration_ms=8.213 total_ops=30 total_bytes=192049152 total_ms=140.536
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.13.attn_qkv.bias bytes=12288 duration_ms=0.281 total_ops=31 total_bytes=192061440 total_ms=140.817
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.14.attn_qkv.weight bytes=12582912 duration_ms=8.346 total_ops=32 total_bytes=204644352 total_ms=149.163
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.14.attn_qkv.bias bytes=12288 duration_ms=0.397 total_ops=33 total_bytes=204656640 total_ms=149.560
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.15.attn_qkv.weight bytes=12582912 duration_ms=8.261 total_ops=34 total_bytes=217239552 total_ms=157.821
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.15.attn_qkv.bias bytes=12288 duration_ms=0.297 total_ops=35 total_bytes=217251840 total_ms=158.118
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.16.attn_qkv.weight bytes=12582912 duration_ms=8.254 total_ops=36 total_bytes=229834752 total_ms=166.372
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.16.attn_qkv.bias bytes=12288 duration_ms=0.331 total_ops=37 total_bytes=229847040 total_ms=166.703
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.17.attn_qkv.weight bytes=12582912 duration_ms=8.668 total_ops=38 total_bytes=242429952 total_ms=175.371
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.17.attn_qkv.bias bytes=12288 duration_ms=0.387 total_ops=39 total_bytes=242442240 total_ms=175.758
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.18.attn_qkv.weight bytes=12582912 duration_ms=8.424 total_ops=40 total_bytes=255025152 total_ms=184.183
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.18.attn_qkv.bias bytes=12288 duration_ms=0.370 total_ops=41 total_bytes=255037440 total_ms=184.553
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.19.attn_qkv.weight bytes=12582912 duration_ms=8.490 total_ops=42 total_bytes=267620352 total_ms=193.043
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.19.attn_qkv.bias bytes=12288 duration_ms=0.383 total_ops=43 total_bytes=267632640 total_ms=193.426
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.20.attn_qkv.weight bytes=12582912 duration_ms=8.448 total_ops=44 total_bytes=280215552 total_ms=201.874
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.20.attn_qkv.bias bytes=12288 duration_ms=0.310 total_ops=45 total_bytes=280227840 total_ms=202.184
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.21.attn_qkv.weight bytes=12582912 duration_ms=8.289 total_ops=46 total_bytes=292810752 total_ms=210.473
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.21.attn_qkv.bias bytes=12288 duration_ms=0.328 total_ops=47 total_bytes=292823040 total_ms=210.801
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.22.attn_qkv.weight bytes=12582912 duration_ms=8.387 total_ops=48 total_bytes=305405952 total_ms=219.188
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.22.attn_qkv.bias bytes=12288 duration_ms=0.380 total_ops=49 total_bytes=305418240 total_ms=219.568
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.23.attn_qkv.weight bytes=12582912 duration_ms=8.517 total_ops=50 total_bytes=318001152 total_ms=228.085
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.23.attn_qkv.bias bytes=12288 duration_ms=0.373 total_ops=51 total_bytes=318013440 total_ms=228.458
+get_dummy_batch: warmup with image size = 1472 x 1472
+get_dummy_batch: warmup with image size = 1472 x 1472
+reserve_compute_meta:      CUDA0 compute buffer size =   322.49 MiB
+reserve_compute_meta:        CPU compute buffer size =    24.93 MiB
+reserve_compute_meta: graph splits = 1, nodes = 766
+warmup: flash attention is enabled
+srv    load_model: loaded multimodal model, 'C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5'
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 12288, kv_unified = 'false'
+spec common_specu: no implementations specified for speculative decoding
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 12288
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  llama_server: model loaded
+srv  llama_server: listening on http://127.0.0.1:62519
+srv  update_slots: all slots are idle
+time=2026-11-14T11:15:19.343+09:00 level=INFO source=llama_server.go:1397 msg="llama-server started in 3.77 seconds"
+time=2026-11-14T11:15:19.344+09:00 level=INFO source=images.go:422 msg="template selection" model=registry.ollama.ai/library/qwen3-vl:4b-instruct selected=renderer_parser renderer=qwen3-vl-instruct parser=qwen3-vl-instruct go_template=null chat_template="[tools completion vision]" harmony=null renderer_parser="[completion vision tools]"
+time=2026-11-14T11:15:19.344+09:00 level=INFO source=sched.go:788 msg="loaded runners" count=1
+time=2026-11-14T11:15:19.344+09:00 level=INFO source=llama_server.go:1330 msg="waiting for llama-server to start responding"
+time=2026-11-14T11:15:19.345+09:00 level=INFO source=llama_server.go:1397 msg="llama-server started in 3.77 seconds"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+srv  get_availabl: updating prompt cache
+srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 12288 tokens, 8589934592 est)
+srv  get_availabl: prompt cache update took 0.01 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.150
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 12288, n_keep = 4, task.n_tokens = 565
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot init_sampler: id  0 | task 0 | init sampler, took 0.04 ms, tokens: text = 565, total = 565
+slot print_timing: id  0 | task 0 | n_gen =    245, tg =  81.14 t/s, tg_3s =  81.47 t/s
+slot print_timing: id  0 | task 0 | n_gen =    474, tg =  78.62 t/s, tg_3s =  76.10 t/s
+slot print_timing: id  0 | task 0 | n_gen =    709, tg =  78.42 t/s, tg_3s =  78.03 t/s
+slot print_timing: id  0 | task 0 | n_gen =    949, tg =  78.78 t/s, tg_3s =  79.85 t/s
+slot print_timing: id  0 | task 0 | n_gen =   1183, tg =  78.60 t/s, tg_3s =  77.88 t/s
+slot print_timing: id  0 | task 0 | prompt eval time =     277.86 ms /   565 tokens (    0.49 ms per token,  2033.40 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =   16750.80 ms /  1315 tokens (   12.75 ms per token,    78.44 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =   17028.66 ms /  1880 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =       1309
+slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 1879, truncated = 0
+srv  update_slots: all slots are idle
+time=2026-11-14T11:15:37.664+09:00 level=INFO source=sched.go:1189 msg="disabling mmap for llama-server load by default" model=C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 reason=windows_cuda
+time=2026-11-14T11:15:37.664+09:00 level=INFO source=server.go:107 msg="using llama-server for model" model=C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5
+time=2026-11-14T11:15:37.675+09:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="C:\\Users\\hjc\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\hjc\\.ollama\\models\\blobs\\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 --port 52423 --host 127.0.0.1 --no-webui --offline -c 12288 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj C:\\Users\\hjc\\.ollama\\models\\blobs\\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 --image-min-tokens 1024 --load-mode none --flash-attn auto -b 1024 -ub 1024 --context-shift --keep 4"
+time=2026-11-14T11:15:37.675+09:00 level=INFO source=sched.go:664 msg="system memory" total="63.8 GiB" free="51.5 GiB" free_swap="51.2 GiB"
+time=2026-11-14T11:15:37.681+09:00 level=INFO source=sched.go:671 msg="gpu memory" id=0 library=CUDA available="6.5 GiB" free="7.0 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-11-14T11:15:37.681+09:00 level=INFO source=llama_server.go:1077 msg="loading model via llama-server" model=C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5
+time=2026-11-14T11:15:37.681+09:00 level=INFO source=llama_server.go:1330 msg="waiting for llama-server to start responding"
+time=2026-11-14T11:15:37.681+09:00 level=INFO source=llama_server.go:1385 msg="waiting for llama-server to become available" status="llm server error"
+srv  llama_server: initializing ...
+load_backend: loaded CPU backend from C:\Users\hjc\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-alderlake.dll
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8191 MiB):
+  Device 0: NVIDIA GeForce RTX 3060 Ti, compute capability 8.6, VMM: yes, VRAM: 8191 MiB
+load_backend: loaded CUDA backend from C:\Users\hjc\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+cmn  common_param: common_params_print_info: build 1 (620d2225c) with Clang 18.1.8 for Windows AMD64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - CPU     : 13th Gen Intel(R) Core(TM) i7-13700K (65289 MiB, 52580 MiB free)
+cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 3060 Ti (8191 MiB, 7140 MiB free)
+cmn  common_param: system_info: n_threads = 12 (n_threads_batch = 12) / 24 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,890,1000,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | 
+srv  init_listene: The UI is disabled
+srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv          init: using 23 threads for HTTP server
+srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+srv    load_model: loading model 'C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5'
+srv    load_model: local path 'C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5'
+handle_qwen3vl_clip: detected Ollama-format qwen3vl GGUF used as mmproj; translating
+time=2026-11-14T11:15:37.932+09:00 level=INFO source=llama_server.go:1385 msg="waiting for llama-server to become available" status="llm server loading model"
+srv    load_model: [mtmd] estimated worst-case memory usage of mmproj is 1355.14 MiB (took 69.76 ms)
+cmn  common_init_: fitting params to device memory ...
+cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+common_memory_breakdown_print: | memory breakdown [MiB]  | total   free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 3060 Ti) |  8191 = 7140 + (4382 =  2374 +    1728 +     280) +       -3331 |
+common_memory_breakdown_print: |   - Host                |                  428 =   304 +       0 +     124                |
+common_params_fit_impl: projected to use 4382 MiB of device memory vs. 7140 MiB of free device memory
+common_params_fit_impl: will leave 2757 >= 1811 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.20 seconds
+handle_qwen3vl: detected Ollama-format qwen3vl GGUF; applying compatibility fixes
+llama_model_loader: loaded meta data with 42 key-value pairs and 398 tensors from C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen3vl
+llama_model_loader: - kv   1:                          general.file_type u32              = 15
+llama_model_loader: - kv   2:                    general.parameter_count u64              = 4437815808
+llama_model_loader: - kv   3:               general.quantization_version u32              = 2
+llama_model_loader: - kv   4:               qwen3vl.attention.head_count u32              = 32
+llama_model_loader: - kv   5:            qwen3vl.attention.head_count_kv u32              = 8
+llama_model_loader: - kv   6:               qwen3vl.attention.key_length u32              = 128
+llama_model_loader: - kv   7:   qwen3vl.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv   8:             qwen3vl.attention.value_length u32              = 128
+llama_model_loader: - kv   9:                        qwen3vl.block_count u32              = 36
+llama_model_loader: - kv  10:                     qwen3vl.context_length u32              = 262144
+llama_model_loader: - kv  11:                   qwen3vl.embedding_length u32              = 2560
+llama_model_loader: - kv  12:                qwen3vl.feed_forward_length u32              = 9728
+llama_model_loader: - kv  13:                     qwen3vl.rope.freq_base f32              = 5000000.000000
+llama_model_loader: - kv  14:        qwen3vl.vision.attention.head_count u32              = 16
+llama_model_loader: - kv  15: qwen3vl.vision.attention.layer_norm_epsilon f32              = 0.000001
+llama_model_loader: - kv  16:                 qwen3vl.vision.block_count u32              = 24
+llama_model_loader: - kv  17:    qwen3vl.vision.deepstack_visual_indexes arr[i32,3]       = [5, 11, 17]
+llama_model_loader: - kv  18:            qwen3vl.vision.embedding_length u32              = 1024
+llama_model_loader: - kv  19:                  qwen3vl.vision.image_mean arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+llama_model_loader: - kv  20:                   qwen3vl.vision.image_std arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+llama_model_loader: - kv  21:                qwen3vl.vision.longest_edge u32              = 16777216
+llama_model_loader: - kv  22:                qwen3vl.vision.num_channels u32              = 3
+llama_model_loader: - kv  23:                  qwen3vl.vision.patch_size u32              = 16
+llama_model_loader: - kv  24:              qwen3vl.vision.rope.freq_base f32              = 10000.000000
+llama_model_loader: - kv  25:               qwen3vl.vision.shortest_edge u32              = 65536
+llama_model_loader: - kv  26:          qwen3vl.vision.spatial_merge_size u32              = 2
+llama_model_loader: - kv  27:         qwen3vl.vision.temporal_patch_size u32              = 2
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  29:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  30:           tokenizer.ggml.add_padding_token bool             = false
+llama_model_loader: - kv  31:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  32:               tokenizer.ggml.eos_token_ids arr[i32,2]       = [151645, 151643]
+llama_model_loader: - kv  33:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  34:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  35:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  36:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  37:                      tokenizer.ggml.scores arr[f32,151936]  = [0.000000, 1.000000, 2.000000, 3.0000...
+llama_model_loader: - kv  38:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  39:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  40:            qwen3vl.rope.dimension_sections arr[i32,4]       = [24, 20, 20, 0]
+llama_model_loader: - kv  41:                 qwen3vl.n_deepstack_layers u32              = 3
+llama_model_loader: - type  f32:  145 tensors
+llama_model_loader: - type q4_K:  218 tensors
+llama_model_loader: - type q6_K:   35 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 2.32 GiB (4.95 BPW) 
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 3060 Ti) (0000:01:00.0) - 7140 MiB free
+load: control-looking token: 151664 '<|file_sep|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151662 '<|fim_pad|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151659 '<|fim_prefix|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151661 '<|fim_suffix|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151660 '<|fim_middle|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151663 '<|repo_name|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: 0 unused tokens
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 128247 ('</s>')
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 294
+load: token to piece cache size = 0.9330 MB
+print_info: arch                  = qwen3vl
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 262144
+print_info: n_embd_inp            = 10240
+print_info: n_embd                = 2560
+print_info: n_embd_out            = 2560
+print_info: n_layer               = 36
+print_info: n_layer_all           = 36
+print_info: n_head                = 32
+print_info: n_head_kv             = 8
+print_info: n_rot                 = 128
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 128
+print_info: n_embd_head_v         = 128
+print_info: n_gqa                 = 4
+print_info: n_embd_k_gqa          = 1024
+print_info: n_embd_v_gqa          = 1024
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 9728
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 40
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 5000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 262144
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: mrope sections        = [24, 20, 20, 0]
+print_info: model type            = 4B
+print_info: model params          = 4.02 B
+print_info: general.name          = n/a
+print_info: vocab type            = BPE
+print_info: n_vocab               = 151936
+print_info: n_merges              = 151387
+print_info: BOS token             = 11 ','
+print_info: EOS token             = 151645 '<|im_end|>'
+print_info: EOT token             = 151645 '<|im_end|>'
+print_info: PAD token             = 151643 '<|endoftext|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+print_info: FIM MID token         = 151660 '<|fim_middle|>'
+print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+print_info: FIM REP token         = 151663 '<|repo_name|>'
+print_info: FIM SEP token         = 151664 '<|file_sep|>'
+print_info: EOG token             = 128247 '</s>'
+print_info: EOG token             = 151643 '<|endoftext|>'
+print_info: EOG token             = 151645 '<|im_end|>'
+print_info: EOG token             = 151662 '<|fim_pad|>'
+print_info: EOG token             = 151663 '<|repo_name|>'
+print_info: EOG token             = 151664 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 35 repeating layers to GPU
+load_tensors: offloaded 37/37 layers to GPU
+load_tensors:        CUDA0 model buffer size =  2374.62 MiB
+load_tensors:    CUDA_Host model buffer size =   304.28 MiB
+cmn  common_init_: added </s> logit bias = -inf
+cmn  common_init_: added <|endoftext|> logit bias = -inf
+cmn  common_init_: added <|im_end|> logit bias = -inf
+cmn  common_init_: added <|fim_pad|> logit bias = -inf
+cmn  common_init_: added <|repo_name|> logit bias = -inf
+cmn  common_init_: added <|file_sep|> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 12288
+llama_context: n_ctx_seq             = 12288
+llama_context: n_batch               = 1024
+llama_context: n_ubatch              = 1024
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 5000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 1
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (12288) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+llama_kv_cache:      CUDA0 KV buffer size =  1728.00 MiB
+llama_kv_cache: size = 1728.00 MiB ( 12288 cells,  36 layers,  1/1 seqs), K (f16):  864.00 MiB, V (f16):  864.00 MiB
+llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:      CUDA0 compute buffer size =   280.04 MiB
+sched_reserve:  CUDA_Host compute buffer size =   124.05 MiB
+sched_reserve: graph: nodes = 1278, splits = 2, input objects = 4, input tensors = 9
+sched_reserve: reserve took 19.77 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 12
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+handle_qwen3vl_clip: detected Ollama-format qwen3vl GGUF used as mmproj; translating
+clip_model_loader: model name:   
+clip_model_loader: description:  
+clip_model_loader: GGUF version: 3
+clip_model_loader: alignment:    32
+clip_model_loader: n_tensors:    809
+clip_model_loader: n_kv:         60
+
+clip_model_loader: has vision encoder
+clip_ctx: CLIP using CUDA0 backend
+load_hparams: projector:          qwen3vl_merger
+load_hparams: n_embd:             1024
+load_hparams: n_head:             16
+load_hparams: n_ff:               4096
+load_hparams: n_layer:            24
+load_hparams: ffn_op:             gelu
+load_hparams: projection_dim:     2560
+
+--- vision hparams ---
+load_hparams: image_size:         768
+load_hparams: patch_size:         16
+load_hparams: has_llava_proj:     0
+load_hparams: minicpmv_version:   0
+load_hparams: n_merge:            2
+load_hparams: n_wa_pattern: 0
+load_hparams: image_min_pixels:   1048576 (custom value)
+load_hparams: image_max_pixels:   16777216
+
+load_hparams: model size:         3382.35 MiB
+load_hparams: metadata size:      0.28 MiB
+compat tensor transform: op=qwen3vl patch_embed slice 0 (permute+F16->F32) tensor=v.patch_embd.weight bytes=3145728 duration_ms=3.009 total_ops=1 total_bytes=3145728 total_ms=3.009
+compat tensor transform: op=qwen3vl patch_embed slice 1 (permute+F16->F32) tensor=v.patch_embd.weight.1 bytes=3145728 duration_ms=3.075 total_ops=2 total_bytes=6291456 total_ms=6.084
+compat tensor transform: op=F16->F32 promote tensor=v.position_embd.weight bytes=9437184 duration_ms=6.792 total_ops=3 total_bytes=15728640 total_ms=12.875
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.0.attn_qkv.weight bytes=12582912 duration_ms=7.701 total_ops=4 total_bytes=28311552 total_ms=20.577
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.0.attn_qkv.bias bytes=12288 duration_ms=0.241 total_ops=5 total_bytes=28323840 total_ms=20.817
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.1.attn_qkv.weight bytes=12582912 duration_ms=7.491 total_ops=6 total_bytes=40906752 total_ms=28.308
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.1.attn_qkv.bias bytes=12288 duration_ms=0.204 total_ops=7 total_bytes=40919040 total_ms=28.512
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.2.attn_qkv.weight bytes=12582912 duration_ms=7.451 total_ops=8 total_bytes=53501952 total_ms=35.963
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.2.attn_qkv.bias bytes=12288 duration_ms=0.310 total_ops=9 total_bytes=53514240 total_ms=36.273
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.3.attn_qkv.weight bytes=12582912 duration_ms=7.292 total_ops=10 total_bytes=66097152 total_ms=43.565
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.3.attn_qkv.bias bytes=12288 duration_ms=0.223 total_ops=11 total_bytes=66109440 total_ms=43.788
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.4.attn_qkv.weight bytes=12582912 duration_ms=7.506 total_ops=12 total_bytes=78692352 total_ms=51.294
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.4.attn_qkv.bias bytes=12288 duration_ms=0.464 total_ops=13 total_bytes=78704640 total_ms=51.758
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.5.attn_qkv.weight bytes=12582912 duration_ms=7.288 total_ops=14 total_bytes=91287552 total_ms=59.046
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.5.attn_qkv.bias bytes=12288 duration_ms=0.209 total_ops=15 total_bytes=91299840 total_ms=59.255
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.6.attn_qkv.weight bytes=12582912 duration_ms=7.374 total_ops=16 total_bytes=103882752 total_ms=66.629
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.6.attn_qkv.bias bytes=12288 duration_ms=0.191 total_ops=17 total_bytes=103895040 total_ms=66.820
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.7.attn_qkv.weight bytes=12582912 duration_ms=7.419 total_ops=18 total_bytes=116477952 total_ms=74.239
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.7.attn_qkv.bias bytes=12288 duration_ms=0.206 total_ops=19 total_bytes=116490240 total_ms=74.445
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.8.attn_qkv.weight bytes=12582912 duration_ms=7.396 total_ops=20 total_bytes=129073152 total_ms=81.841
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.8.attn_qkv.bias bytes=12288 duration_ms=0.201 total_ops=21 total_bytes=129085440 total_ms=82.042
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.9.attn_qkv.weight bytes=12582912 duration_ms=7.456 total_ops=22 total_bytes=141668352 total_ms=89.498
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.9.attn_qkv.bias bytes=12288 duration_ms=0.218 total_ops=23 total_bytes=141680640 total_ms=89.716
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.10.attn_qkv.weight bytes=12582912 duration_ms=7.620 total_ops=24 total_bytes=154263552 total_ms=97.335
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.10.attn_qkv.bias bytes=12288 duration_ms=0.195 total_ops=25 total_bytes=154275840 total_ms=97.530
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.11.attn_qkv.weight bytes=12582912 duration_ms=7.776 total_ops=26 total_bytes=166858752 total_ms=105.307
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.11.attn_qkv.bias bytes=12288 duration_ms=0.200 total_ops=27 total_bytes=166871040 total_ms=105.507
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.12.attn_qkv.weight bytes=12582912 duration_ms=7.244 total_ops=28 total_bytes=179453952 total_ms=112.751
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.12.attn_qkv.bias bytes=12288 duration_ms=0.200 total_ops=29 total_bytes=179466240 total_ms=112.950
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.13.attn_qkv.weight bytes=12582912 duration_ms=7.204 total_ops=30 total_bytes=192049152 total_ms=120.154
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.13.attn_qkv.bias bytes=12288 duration_ms=0.206 total_ops=31 total_bytes=192061440 total_ms=120.361
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.14.attn_qkv.weight bytes=12582912 duration_ms=7.913 total_ops=32 total_bytes=204644352 total_ms=128.273
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.14.attn_qkv.bias bytes=12288 duration_ms=0.207 total_ops=33 total_bytes=204656640 total_ms=128.481
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.15.attn_qkv.weight bytes=12582912 duration_ms=7.796 total_ops=34 total_bytes=217239552 total_ms=136.276
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.15.attn_qkv.bias bytes=12288 duration_ms=0.214 total_ops=35 total_bytes=217251840 total_ms=136.491
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.16.attn_qkv.weight bytes=12582912 duration_ms=7.472 total_ops=36 total_bytes=229834752 total_ms=143.963
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.16.attn_qkv.bias bytes=12288 duration_ms=0.207 total_ops=37 total_bytes=229847040 total_ms=144.170
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.17.attn_qkv.weight bytes=12582912 duration_ms=7.779 total_ops=38 total_bytes=242429952 total_ms=151.949
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.17.attn_qkv.bias bytes=12288 duration_ms=0.240 total_ops=39 total_bytes=242442240 total_ms=152.189
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.18.attn_qkv.weight bytes=12582912 duration_ms=7.426 total_ops=40 total_bytes=255025152 total_ms=159.615
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.18.attn_qkv.bias bytes=12288 duration_ms=0.579 total_ops=41 total_bytes=255037440 total_ms=160.195
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.19.attn_qkv.weight bytes=12582912 duration_ms=7.433 total_ops=42 total_bytes=267620352 total_ms=167.628
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.19.attn_qkv.bias bytes=12288 duration_ms=0.194 total_ops=43 total_bytes=267632640 total_ms=167.821
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.20.attn_qkv.weight bytes=12582912 duration_ms=7.407 total_ops=44 total_bytes=280215552 total_ms=175.229
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.20.attn_qkv.bias bytes=12288 duration_ms=0.502 total_ops=45 total_bytes=280227840 total_ms=175.731
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.21.attn_qkv.weight bytes=12582912 duration_ms=7.394 total_ops=46 total_bytes=292810752 total_ms=183.125
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.21.attn_qkv.bias bytes=12288 duration_ms=0.189 total_ops=47 total_bytes=292823040 total_ms=183.314
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.22.attn_qkv.weight bytes=12582912 duration_ms=7.527 total_ops=48 total_bytes=305405952 total_ms=190.841
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.22.attn_qkv.bias bytes=12288 duration_ms=0.240 total_ops=49 total_bytes=305418240 total_ms=191.082
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.23.attn_qkv.weight bytes=12582912 duration_ms=7.572 total_ops=50 total_bytes=318001152 total_ms=198.654
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.23.attn_qkv.bias bytes=12288 duration_ms=0.199 total_ops=51 total_bytes=318013440 total_ms=198.853
+get_dummy_batch: warmup with image size = 1472 x 1472
+get_dummy_batch: warmup with image size = 1472 x 1472
+reserve_compute_meta:      CUDA0 compute buffer size =   322.49 MiB
+reserve_compute_meta:        CPU compute buffer size =    24.93 MiB
+reserve_compute_meta: graph splits = 1, nodes = 766
+warmup: flash attention is enabled
+srv    load_model: loaded multimodal model, 'C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5'
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 12288, kv_unified = 'false'
+spec common_specu: no implementations specified for speculative decoding
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 12288
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  llama_server: model loaded
+srv  llama_server: listening on http://127.0.0.1:52423
+srv  update_slots: all slots are idle
+time=2026-11-14T11:15:39.938+09:00 level=INFO source=llama_server.go:1397 msg="llama-server started in 2.26 seconds"
+time=2026-11-14T11:15:39.938+09:00 level=INFO source=images.go:422 msg="template selection" model=registry.ollama.ai/library/qwen3-vl:4b-instruct selected=renderer_parser renderer=qwen3-vl-instruct parser=qwen3-vl-instruct go_template=null chat_template="[tools completion vision]" harmony=null renderer_parser="[completion vision tools]"
+time=2026-11-14T11:15:39.938+09:00 level=INFO source=sched.go:788 msg="loaded runners" count=1
+time=2026-11-14T11:15:39.938+09:00 level=INFO source=llama_server.go:1330 msg="waiting for llama-server to start responding"
+time=2026-11-14T11:15:39.939+09:00 level=INFO source=llama_server.go:1397 msg="llama-server started in 2.26 seconds"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+srv  get_availabl: updating prompt cache
+srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 12288 tokens, 8589934592 est)
+srv  get_availabl: prompt cache update took 0.01 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.150
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 12288, n_keep = 4, task.n_tokens = 614
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot init_sampler: id  0 | task 0 | init sampler, took 0.05 ms, tokens: text = 614, total = 614
+slot print_timing: id  0 | task 0 | n_gen =    240, tg =  79.35 t/s, tg_3s =  79.68 t/s
+slot print_timing: id  0 | task 0 | n_gen =    457, tg =  75.84 t/s, tg_3s =  72.31 t/s
+slot print_timing: id  0 | task 0 | n_gen =    696, tg =  77.03 t/s, tg_3s =  79.40 t/s
+slot print_timing: id  0 | task 0 | n_gen =    935, tg =  77.64 t/s, tg_3s =  79.49 t/s
+slot print_timing: id  0 | task 0 | prompt eval time =     234.39 ms /   614 tokens (    0.38 ms per token,  2619.54 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =   12993.36 ms /  1015 tokens (   12.81 ms per token,    78.04 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =   13227.75 ms /  1629 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =       1010
+slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 1628, truncated = 0
+srv  update_slots: all slots are idle
+time=2026-11-14T11:27:09.768+09:00 level=INFO source=sched.go:1189 msg="disabling mmap for llama-server load by default" model=C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 reason=windows_cuda
+time=2026-11-14T11:27:09.770+09:00 level=INFO source=server.go:107 msg="using llama-server for model" model=C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5
+time=2026-11-14T11:27:09.788+09:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="C:\\Users\\hjc\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\hjc\\.ollama\\models\\blobs\\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 --port 50948 --host 127.0.0.1 --no-webui --offline -c 12288 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj C:\\Users\\hjc\\.ollama\\models\\blobs\\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 --image-min-tokens 1024 --load-mode none --flash-attn auto -b 1024 -ub 1024 --context-shift --keep 4"
+time=2026-11-14T11:27:09.792+09:00 level=INFO source=sched.go:664 msg="system memory" total="63.8 GiB" free="49.6 GiB" free_swap="51.1 GiB"
+time=2026-11-14T11:27:09.798+09:00 level=INFO source=sched.go:671 msg="gpu memory" id=0 library=CUDA available="6.5 GiB" free="7.0 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-11-14T11:27:09.798+09:00 level=INFO source=llama_server.go:1077 msg="loading model via llama-server" model=C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5
+time=2026-11-14T11:27:09.798+09:00 level=INFO source=llama_server.go:1330 msg="waiting for llama-server to start responding"
+time=2026-11-14T11:27:09.799+09:00 level=INFO source=llama_server.go:1385 msg="waiting for llama-server to become available" status="llm server error"
+srv  llama_server: initializing ...
+load_backend: loaded CPU backend from C:\Users\hjc\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-alderlake.dll
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8191 MiB):
+  Device 0: NVIDIA GeForce RTX 3060 Ti, compute capability 8.6, VMM: yes, VRAM: 8191 MiB
+load_backend: loaded CUDA backend from C:\Users\hjc\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+cmn  common_param: common_params_print_info: build 1 (620d2225c) with Clang 18.1.8 for Windows AMD64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - CPU     : 13th Gen Intel(R) Core(TM) i7-13700K (65289 MiB, 50629 MiB free)
+cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 3060 Ti (8191 MiB, 7140 MiB free)
+cmn  common_param: system_info: n_threads = 12 (n_threads_batch = 12) / 24 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,890,1000,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | 
+srv  init_listene: The UI is disabled
+srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv          init: using 23 threads for HTTP server
+srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+srv    load_model: loading model 'C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5'
+srv    load_model: local path 'C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5'
+handle_qwen3vl_clip: detected Ollama-format qwen3vl GGUF used as mmproj; translating
+srv    load_model: [mtmd] estimated worst-case memory usage of mmproj is 1355.14 MiB (took 73.71 ms)
+cmn  common_init_: fitting params to device memory ...
+cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-11-14T11:27:10.050+09:00 level=INFO source=llama_server.go:1385 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB]  | total   free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 3060 Ti) |  8191 = 7140 + (4382 =  2374 +    1728 +     280) +       -3331 |
+common_memory_breakdown_print: |   - Host                |                  428 =   304 +       0 +     124                |
+common_params_fit_impl: projected to use 4382 MiB of device memory vs. 7140 MiB of free device memory
+common_params_fit_impl: will leave 2757 >= 1811 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.19 seconds
+handle_qwen3vl: detected Ollama-format qwen3vl GGUF; applying compatibility fixes
+llama_model_loader: loaded meta data with 42 key-value pairs and 398 tensors from C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen3vl
+llama_model_loader: - kv   1:                          general.file_type u32              = 15
+llama_model_loader: - kv   2:                    general.parameter_count u64              = 4437815808
+llama_model_loader: - kv   3:               general.quantization_version u32              = 2
+llama_model_loader: - kv   4:               qwen3vl.attention.head_count u32              = 32
+llama_model_loader: - kv   5:            qwen3vl.attention.head_count_kv u32              = 8
+llama_model_loader: - kv   6:               qwen3vl.attention.key_length u32              = 128
+llama_model_loader: - kv   7:   qwen3vl.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv   8:             qwen3vl.attention.value_length u32              = 128
+llama_model_loader: - kv   9:                        qwen3vl.block_count u32              = 36
+llama_model_loader: - kv  10:                     qwen3vl.context_length u32              = 262144
+llama_model_loader: - kv  11:                   qwen3vl.embedding_length u32              = 2560
+llama_model_loader: - kv  12:                qwen3vl.feed_forward_length u32              = 9728
+llama_model_loader: - kv  13:                     qwen3vl.rope.freq_base f32              = 5000000.000000
+llama_model_loader: - kv  14:        qwen3vl.vision.attention.head_count u32              = 16
+llama_model_loader: - kv  15: qwen3vl.vision.attention.layer_norm_epsilon f32              = 0.000001
+llama_model_loader: - kv  16:                 qwen3vl.vision.block_count u32              = 24
+llama_model_loader: - kv  17:    qwen3vl.vision.deepstack_visual_indexes arr[i32,3]       = [5, 11, 17]
+llama_model_loader: - kv  18:            qwen3vl.vision.embedding_length u32              = 1024
+llama_model_loader: - kv  19:                  qwen3vl.vision.image_mean arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+llama_model_loader: - kv  20:                   qwen3vl.vision.image_std arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+llama_model_loader: - kv  21:                qwen3vl.vision.longest_edge u32              = 16777216
+llama_model_loader: - kv  22:                qwen3vl.vision.num_channels u32              = 3
+llama_model_loader: - kv  23:                  qwen3vl.vision.patch_size u32              = 16
+llama_model_loader: - kv  24:              qwen3vl.vision.rope.freq_base f32              = 10000.000000
+llama_model_loader: - kv  25:               qwen3vl.vision.shortest_edge u32              = 65536
+llama_model_loader: - kv  26:          qwen3vl.vision.spatial_merge_size u32              = 2
+llama_model_loader: - kv  27:         qwen3vl.vision.temporal_patch_size u32              = 2
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  29:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  30:           tokenizer.ggml.add_padding_token bool             = false
+llama_model_loader: - kv  31:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  32:               tokenizer.ggml.eos_token_ids arr[i32,2]       = [151645, 151643]
+llama_model_loader: - kv  33:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  34:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  35:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  36:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  37:                      tokenizer.ggml.scores arr[f32,151936]  = [0.000000, 1.000000, 2.000000, 3.0000...
+llama_model_loader: - kv  38:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  39:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  40:            qwen3vl.rope.dimension_sections arr[i32,4]       = [24, 20, 20, 0]
+llama_model_loader: - kv  41:                 qwen3vl.n_deepstack_layers u32              = 3
+llama_model_loader: - type  f32:  145 tensors
+llama_model_loader: - type q4_K:  218 tensors
+llama_model_loader: - type q6_K:   35 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 2.32 GiB (4.95 BPW) 
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 3060 Ti) (0000:01:00.0) - 7140 MiB free
+load: control-looking token: 151664 '<|file_sep|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151662 '<|fim_pad|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151659 '<|fim_prefix|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151661 '<|fim_suffix|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151660 '<|fim_middle|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 151663 '<|repo_name|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: 0 unused tokens
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 128247 ('</s>')
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 294
+load: token to piece cache size = 0.9330 MB
+print_info: arch                  = qwen3vl
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 262144
+print_info: n_embd_inp            = 10240
+print_info: n_embd                = 2560
+print_info: n_embd_out            = 2560
+print_info: n_layer               = 36
+print_info: n_layer_all           = 36
+print_info: n_head                = 32
+print_info: n_head_kv             = 8
+print_info: n_rot                 = 128
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 128
+print_info: n_embd_head_v         = 128
+print_info: n_gqa                 = 4
+print_info: n_embd_k_gqa          = 1024
+print_info: n_embd_v_gqa          = 1024
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 9728
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 40
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 5000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 262144
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: mrope sections        = [24, 20, 20, 0]
+print_info: model type            = 4B
+print_info: model params          = 4.02 B
+print_info: general.name          = n/a
+print_info: vocab type            = BPE
+print_info: n_vocab               = 151936
+print_info: n_merges              = 151387
+print_info: BOS token             = 11 ','
+print_info: EOS token             = 151645 '<|im_end|>'
+print_info: EOT token             = 151645 '<|im_end|>'
+print_info: PAD token             = 151643 '<|endoftext|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+print_info: FIM MID token         = 151660 '<|fim_middle|>'
+print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+print_info: FIM REP token         = 151663 '<|repo_name|>'
+print_info: FIM SEP token         = 151664 '<|file_sep|>'
+print_info: EOG token             = 128247 '</s>'
+print_info: EOG token             = 151643 '<|endoftext|>'
+print_info: EOG token             = 151645 '<|im_end|>'
+print_info: EOG token             = 151662 '<|fim_pad|>'
+print_info: EOG token             = 151663 '<|repo_name|>'
+print_info: EOG token             = 151664 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 35 repeating layers to GPU
+load_tensors: offloaded 37/37 layers to GPU
+load_tensors:        CUDA0 model buffer size =  2374.62 MiB
+load_tensors:    CUDA_Host model buffer size =   304.28 MiB
+cmn  common_init_: added </s> logit bias = -inf
+cmn  common_init_: added <|endoftext|> logit bias = -inf
+cmn  common_init_: added <|im_end|> logit bias = -inf
+cmn  common_init_: added <|fim_pad|> logit bias = -inf
+cmn  common_init_: added <|repo_name|> logit bias = -inf
+cmn  common_init_: added <|file_sep|> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 12288
+llama_context: n_ctx_seq             = 12288
+llama_context: n_batch               = 1024
+llama_context: n_ubatch              = 1024
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 5000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 1
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (12288) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+llama_kv_cache:      CUDA0 KV buffer size =  1728.00 MiB
+llama_kv_cache: size = 1728.00 MiB ( 12288 cells,  36 layers,  1/1 seqs), K (f16):  864.00 MiB, V (f16):  864.00 MiB
+llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:      CUDA0 compute buffer size =   280.04 MiB
+sched_reserve:  CUDA_Host compute buffer size =   124.05 MiB
+sched_reserve: graph: nodes = 1278, splits = 2, input objects = 4, input tensors = 9
+sched_reserve: reserve took 16.90 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 12
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+handle_qwen3vl_clip: detected Ollama-format qwen3vl GGUF used as mmproj; translating
+clip_model_loader: model name:   
+clip_model_loader: description:  
+clip_model_loader: GGUF version: 3
+clip_model_loader: alignment:    32
+clip_model_loader: n_tensors:    809
+clip_model_loader: n_kv:         60
+
+clip_model_loader: has vision encoder
+clip_ctx: CLIP using CUDA0 backend
+load_hparams: projector:          qwen3vl_merger
+load_hparams: n_embd:             1024
+load_hparams: n_head:             16
+load_hparams: n_ff:               4096
+load_hparams: n_layer:            24
+load_hparams: ffn_op:             gelu
+load_hparams: projection_dim:     2560
+
+--- vision hparams ---
+load_hparams: image_size:         768
+load_hparams: patch_size:         16
+load_hparams: has_llava_proj:     0
+load_hparams: minicpmv_version:   0
+load_hparams: n_merge:            2
+load_hparams: n_wa_pattern: 0
+load_hparams: image_min_pixels:   1048576 (custom value)
+load_hparams: image_max_pixels:   16777216
+
+load_hparams: model size:         3382.35 MiB
+load_hparams: metadata size:      0.28 MiB
+compat tensor transform: op=qwen3vl patch_embed slice 0 (permute+F16->F32) tensor=v.patch_embd.weight bytes=3145728 duration_ms=2.959 total_ops=1 total_bytes=3145728 total_ms=2.959
+compat tensor transform: op=qwen3vl patch_embed slice 1 (permute+F16->F32) tensor=v.patch_embd.weight.1 bytes=3145728 duration_ms=2.901 total_ops=2 total_bytes=6291456 total_ms=5.860
+compat tensor transform: op=F16->F32 promote tensor=v.position_embd.weight bytes=9437184 duration_ms=6.765 total_ops=3 total_bytes=15728640 total_ms=12.625
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.0.attn_qkv.weight bytes=12582912 duration_ms=7.385 total_ops=4 total_bytes=28311552 total_ms=20.011
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.0.attn_qkv.bias bytes=12288 duration_ms=0.199 total_ops=5 total_bytes=28323840 total_ms=20.210
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.1.attn_qkv.weight bytes=12582912 duration_ms=7.236 total_ops=6 total_bytes=40906752 total_ms=27.446
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.1.attn_qkv.bias bytes=12288 duration_ms=0.215 total_ops=7 total_bytes=40919040 total_ms=27.662
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.2.attn_qkv.weight bytes=12582912 duration_ms=7.024 total_ops=8 total_bytes=53501952 total_ms=34.686
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.2.attn_qkv.bias bytes=12288 duration_ms=0.195 total_ops=9 total_bytes=53514240 total_ms=34.881
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.3.attn_qkv.weight bytes=12582912 duration_ms=8.182 total_ops=10 total_bytes=66097152 total_ms=43.063
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.3.attn_qkv.bias bytes=12288 duration_ms=1.254 total_ops=11 total_bytes=66109440 total_ms=44.317
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.4.attn_qkv.weight bytes=12582912 duration_ms=8.290 total_ops=12 total_bytes=78692352 total_ms=52.607
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.4.attn_qkv.bias bytes=12288 duration_ms=1.148 total_ops=13 total_bytes=78704640 total_ms=53.755
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.5.attn_qkv.weight bytes=12582912 duration_ms=8.148 total_ops=14 total_bytes=91287552 total_ms=61.903
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.5.attn_qkv.bias bytes=12288 duration_ms=1.123 total_ops=15 total_bytes=91299840 total_ms=63.026
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.6.attn_qkv.weight bytes=12582912 duration_ms=7.297 total_ops=16 total_bytes=103882752 total_ms=70.323
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.6.attn_qkv.bias bytes=12288 duration_ms=0.211 total_ops=17 total_bytes=103895040 total_ms=70.534
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.7.attn_qkv.weight bytes=12582912 duration_ms=7.133 total_ops=18 total_bytes=116477952 total_ms=77.667
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.7.attn_qkv.bias bytes=12288 duration_ms=0.244 total_ops=19 total_bytes=116490240 total_ms=77.910
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.8.attn_qkv.weight bytes=12582912 duration_ms=7.338 total_ops=20 total_bytes=129073152 total_ms=85.249
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.8.attn_qkv.bias bytes=12288 duration_ms=0.212 total_ops=21 total_bytes=129085440 total_ms=85.461
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.9.attn_qkv.weight bytes=12582912 duration_ms=7.869 total_ops=22 total_bytes=141668352 total_ms=93.330
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.9.attn_qkv.bias bytes=12288 duration_ms=0.204 total_ops=23 total_bytes=141680640 total_ms=93.535
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.10.attn_qkv.weight bytes=12582912 duration_ms=7.152 total_ops=24 total_bytes=154263552 total_ms=100.687
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.10.attn_qkv.bias bytes=12288 duration_ms=0.212 total_ops=25 total_bytes=154275840 total_ms=100.899
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.11.attn_qkv.weight bytes=12582912 duration_ms=7.481 total_ops=26 total_bytes=166858752 total_ms=108.380
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.11.attn_qkv.bias bytes=12288 duration_ms=0.221 total_ops=27 total_bytes=166871040 total_ms=108.601
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.12.attn_qkv.weight bytes=12582912 duration_ms=7.625 total_ops=28 total_bytes=179453952 total_ms=116.226
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.12.attn_qkv.bias bytes=12288 duration_ms=0.237 total_ops=29 total_bytes=179466240 total_ms=116.463
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.13.attn_qkv.weight bytes=12582912 duration_ms=7.525 total_ops=30 total_bytes=192049152 total_ms=123.989
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.13.attn_qkv.bias bytes=12288 duration_ms=0.252 total_ops=31 total_bytes=192061440 total_ms=124.240
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.14.attn_qkv.weight bytes=12582912 duration_ms=7.246 total_ops=32 total_bytes=204644352 total_ms=131.486
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.14.attn_qkv.bias bytes=12288 duration_ms=0.208 total_ops=33 total_bytes=204656640 total_ms=131.694
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.15.attn_qkv.weight bytes=12582912 duration_ms=7.090 total_ops=34 total_bytes=217239552 total_ms=138.785
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.15.attn_qkv.bias bytes=12288 duration_ms=0.196 total_ops=35 total_bytes=217251840 total_ms=138.981
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.16.attn_qkv.weight bytes=12582912 duration_ms=7.242 total_ops=36 total_bytes=229834752 total_ms=146.222
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.16.attn_qkv.bias bytes=12288 duration_ms=0.203 total_ops=37 total_bytes=229847040 total_ms=146.426
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.17.attn_qkv.weight bytes=12582912 duration_ms=7.172 total_ops=38 total_bytes=242429952 total_ms=153.598
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.17.attn_qkv.bias bytes=12288 duration_ms=0.221 total_ops=39 total_bytes=242442240 total_ms=153.818
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.18.attn_qkv.weight bytes=12582912 duration_ms=7.047 total_ops=40 total_bytes=255025152 total_ms=160.865
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.18.attn_qkv.bias bytes=12288 duration_ms=0.225 total_ops=41 total_bytes=255037440 total_ms=161.090
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.19.attn_qkv.weight bytes=12582912 duration_ms=7.247 total_ops=42 total_bytes=267620352 total_ms=168.337
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.19.attn_qkv.bias bytes=12288 duration_ms=0.213 total_ops=43 total_bytes=267632640 total_ms=168.551
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.20.attn_qkv.weight bytes=12582912 duration_ms=7.073 total_ops=44 total_bytes=280215552 total_ms=175.624
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.20.attn_qkv.bias bytes=12288 duration_ms=0.216 total_ops=45 total_bytes=280227840 total_ms=175.840
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.21.attn_qkv.weight bytes=12582912 duration_ms=7.051 total_ops=46 total_bytes=292810752 total_ms=182.891
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.21.attn_qkv.bias bytes=12288 duration_ms=0.205 total_ops=47 total_bytes=292823040 total_ms=183.095
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.22.attn_qkv.weight bytes=12582912 duration_ms=7.202 total_ops=48 total_bytes=305405952 total_ms=190.298
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.22.attn_qkv.bias bytes=12288 duration_ms=0.231 total_ops=49 total_bytes=305418240 total_ms=190.528
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.23.attn_qkv.weight bytes=12582912 duration_ms=7.172 total_ops=50 total_bytes=318001152 total_ms=197.700
+compat tensor transform: op=concat sources (mixed types -> F32) tensor=v.blk.23.attn_qkv.bias bytes=12288 duration_ms=0.212 total_ops=51 total_bytes=318013440 total_ms=197.912
+get_dummy_batch: warmup with image size = 1472 x 1472
+get_dummy_batch: warmup with image size = 1472 x 1472
+reserve_compute_meta:      CUDA0 compute buffer size =   322.49 MiB
+reserve_compute_meta:        CPU compute buffer size =    24.93 MiB
+reserve_compute_meta: graph splits = 1, nodes = 766
+warmup: flash attention is enabled
+srv    load_model: loaded multimodal model, 'C:\Users\hjc\.ollama\models\blobs\sha256-16b83be682148a4d8201dbf720ea7eace5de98b69f63f05e0c908b4d7977ecb5'
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 12288, kv_unified = 'false'
+spec common_specu: no implementations specified for speculative decoding
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 12288
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  llama_server: model loaded
+srv  llama_server: listening on http://127.0.0.1:50948
+srv  update_slots: all slots are idle
+time=2026-11-14T11:27:12.068+09:00 level=INFO source=llama_server.go:1397 msg="llama-server started in 2.28 seconds"
+time=2026-11-14T11:27:12.069+09:00 level=INFO source=images.go:422 msg="template selection" model=registry.ollama.ai/library/qwen3-vl:4b-instruct selected=renderer_parser renderer=qwen3-vl-instruct parser=qwen3-vl-instruct go_template=null chat_template="[tools completion vision]" harmony=null renderer_parser="[completion vision tools]"
+time=2026-11-14T11:27:12.069+09:00 level=INFO source=sched.go:788 msg="loaded runners" count=1
+time=2026-11-14T11:27:12.069+09:00 level=INFO source=llama_server.go:1330 msg="waiting for llama-server to start responding"
+time=2026-11-14T11:27:12.069+09:00 level=INFO source=llama_server.go:1397 msg="llama-server started in 2.28 seconds"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+srv  get_availabl: updating prompt cache
+srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 12288 tokens, 8589934592 est)
+srv  get_availabl: prompt cache update took 0.01 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.150
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 12288, n_keep = 4, task.n_tokens = 2024
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 93, memory_seq_rm [93, end)
+slot encode_mtmd_: id  0 | task 0 | encoding mtmd batch from idx = 93, n_chunks = 1
+decoding image batch 1/2, n_tokens_batch = 1024
+image decoded (batch 1/2) in 105 ms
+decoding image batch 2/2, n_tokens_batch = 876
+sched_graph_realloc: graph reallocation: nodes = 1304 (changed = 0), splits = 2, n_same = 1, n_diff = 0
+image decoded (batch 2/2) in 259 ms
+slot init_sampler: id  0 | task 0 | init sampler, took 0.02 ms, tokens: text = 124, total = 2024
+slot print_timing: id  0 | task 0 | n_gen =    300, tg =  99.47 t/s, tg_3s =  99.80 t/s
+slot print_timing: id  0 | task 0 | n_gen =    594, tg =  98.66 t/s, tg_3s =  97.85 t/s
+slot print_timing: id  0 | task 0 | n_gen =    887, tg =  98.23 t/s, tg_3s =  97.38 t/s
+slot print_timing: id  0 | task 0 | n_gen =   1167, tg =  96.93 t/s, tg_3s =  93.02 t/s
+slot print_timing: id  0 | task 0 | n_gen =   1453, tg =  96.61 t/s, tg_3s =  95.31 t/s
+slot print_timing: id  0 | task 0 | n_gen =   1729, tg =  95.79 t/s, tg_3s =  91.74 t/s
+slot print_timing: id  0 | task 0 | n_gen =   2002, tg =  95.08 t/s, tg_3s =  90.80 t/s
+slot print_timing: id  0 | task 0 | n_gen =   2280, tg =  94.74 t/s, tg_3s =  92.38 t/s
+slot print_timing: id  0 | task 0 | n_gen =   2554, tg =  94.34 t/s, tg_3s =  91.12 t/s
+slot print_timing: id  0 | task 0 | n_gen =   2823, tg =  93.85 t/s, tg_3s =  89.45 t/s
+slot print_timing: id  0 | task 0 | n_gen =   3092, tg =  93.44 t/s, tg_3s =  89.37 t/s
+slot print_timing: id  0 | task 0 | n_gen =   3363, tg =  93.18 t/s, tg_3s =  90.32 t/s
+slot print_timing: id  0 | task 0 | n_gen =   3629, tg =  92.83 t/s, tg_3s =  88.63 t/s
+slot print_timing: id  0 | task 0 | n_gen =   3894, tg =  92.49 t/s, tg_3s =  88.09 t/s
+slot print_timing: id  0 | task 0 | n_gen =   4156, tg =  92.13 t/s, tg_3s =  87.01 t/s
+slot print_timing: id  0 | task 0 | n_gen =   4393, tg =  91.31 t/s, tg_3s =  78.94 t/s
+slot print_timing: id  0 | task 0 | prompt eval time =    1444.82 ms /  2024 tokens (    0.71 ms per token,  1400.87 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =   49357.28 ms /  4500 tokens (   10.97 ms per token,    91.15 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =   50802.10 ms /  6524 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =       4481
+slot print_timing: id  0 | task 0 |   graph reallocs =          1    /     0        (same size) / (changed size)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 6523, truncated = 0
+srv  update_slots: all slots are idle

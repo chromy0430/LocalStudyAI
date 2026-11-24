@@ -1,0 +1,48 @@
+{
+  "source_id": "af9a8499c32e4b7984ef72b496b4c352",
+  "seconds": 64.73400000000038,
+  "segments_before": 2,
+  "segments_after": 16,
+  "known_phrase_checks": [
+    {
+      "phrase": "저는 서울의 지하철을 좋아합니다",
+      "before": false,
+      "after": true
+    },
+    {
+      "phrase": "제 고향은 페낭이에요",
+      "before": false,
+      "after": true
+    },
+    {
+      "phrase": "그 다리는 한국 회사가 만들었어요",
+      "before": false,
+      "after": true
+    },
+    {
+      "phrase": "페낭까지 4시간 걸려요",
+      "before": false,
+      "after": true
+    },
+    {
+      "phrase": "캐나다의 대학교에서 같이 영어를 공부했습니다",
+      "before": false,
+      "after": true
+    },
+    {
+      "phrase": "다음 주에 저는 남자 친구 부모님을 만날 겁니다",
+      "before": false,
+      "after": true
+    },
+    {
+      "phrase": "매운 음식을 못 먹어요",
+      "before": false,
+      "after": true
+    },
+    {
+      "phrase": "부산에 가려고 해요",
+      "before": false,
+      "after": true
+    }
+  ]
+}

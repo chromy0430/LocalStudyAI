@@ -1,17 +1,23 @@
 @echo off
-chcp 65001 >nul
 setlocal
+chcp 65001 >nul
+title LocalStudyAI Studio
+echo [LocalStudyAI Studio] Starting Studio...
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
-cd /d "%~dp0\.."
-set "HF_HOME=%CD%\models\huggingface"
-set "HF_HUB_CACHE=%HF_HOME%\hub"
-set "TORCH_HOME=%CD%\models\torch"
-if not exist ".venv\Scripts\python.exe" (
-  echo [ERROR] .venv\Scripts\python.exe not found.
-  echo Run from an existing E:\LocalStudyAI project.
-  pause
-  exit /b 1
-)
-".venv\Scripts\python.exe" -m streamlit run "LocalStudyAI_Studio\studio_app.py" --server.address 127.0.0.1 --server.port 8501
+cd /d "%~dp0.." || goto :location_error
+if not exist ".venv\Scripts\python.exe" goto :location_error
+if not exist "LocalStudyAI_Studio\studio_web.py" goto :location_error
+".venv\Scripts\python.exe" -u "LocalStudyAI_Studio\studio_web.py" --open-browser
+set "studio_exit=%errorlevel%"
+if "%studio_exit%"=="0" exit /b 0
+echo.
+echo [ERROR] Studio stopped with exit code %studio_exit%. See the message above.
 pause
+exit /b %studio_exit%
+
+:location_error
+echo [ERROR] Cannot find the project Python or Studio launcher.
+echo Expected folder: %~dp0..\LocalStudyAI_Studio
+pause
+exit /b 1

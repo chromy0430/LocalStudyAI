@@ -1,0 +1,16 @@
+E:\Documents\Codex\2026-11-13\localstudyai-ui-integration\test_web_api.py:19: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+test_bootstrap_does_not_load_index (__main__.AdapterTests.test_bootstrap_does_not_load_index) ... ok
+test_frontend_served (__main__.AdapterTests.test_frontend_served) ... ok
+test_invalid_requests_do_not_search (__main__.AdapterTests.test_invalid_requests_do_not_search) ... ok
+test_keyword_search_respects_file_and_type (__main__.AdapterTests.test_keyword_search_respects_file_and_type) ... ok
+test_library_failure_does_not_leak_exception (__main__.AdapterTests.test_library_failure_does_not_leak_exception) ... ok
+test_preview_does_not_accept_arbitrary_path (__main__.AdapterTests.test_preview_does_not_accept_arbitrary_path) ... ok
+test_provider_failure_retains_sources_and_reports_error (__main__.AdapterTests.test_provider_failure_retains_sources_and_reports_error) ... ok
+test_real_hits_are_streamed_without_provider_when_disabled (__main__.AdapterTests.test_real_hits_are_streamed_without_provider_when_disabled) ... ok
+test_reject_foreign_origin_and_host (__main__.AdapterTests.test_reject_foreign_origin_and_host) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.111s
+
+OK

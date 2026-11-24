@@ -1,0 +1,20 @@
+model_capabilities PASS
+1개 학습 문단을 임베딩하는 중입니다.
+note_embedding PASS
+사진의 글자·표·그림을 읽는 중입니다.
+1개 학습 문단을 임베딩하는 중입니다.
+image_vision_embedding PASS
+PDF 1/1쪽을 읽는 중입니다.
+1개 학습 문단을 임베딩하는 중입니다.
+scanned_pdf_vision_embedding PASS
+PDF 1/1쪽을 읽는 중입니다.
+1개 학습 문단을 임베딩하는 중입니다.
+text_pdf_embedding PASS
+영상 화면 1/1개를 분석하는 중입니다. (1초)
+1개 학습 문단을 임베딩하는 중입니다.
+video_visual_embedding_no_audio PASS
+선택한 자료에서 출제 근거를 찾는 중입니다.
+문항 1~2/2개를 작성하고 근거를 확인하는 중입니다.
+grounded_generation_and_pdf FAIL 문항 형식·근거 검사를 통과하지 못했습니다. 문항 수를 줄이거나 다른 모델로 다시 시도하세요.
+유튜브 자막을 가져오는 중입니다. 영상 화면은 분석하지 않습니다.
+youtube_public_captions PASS

@@ -1,0 +1,20 @@
+[
+  {
+    "script": "build.py",
+    "returncode": 0,
+    "stdout": "WARN G16-SYNC: engine=typst — theme.typ 색은 .darken()/.transparentize() 계산식이라 팔레트↔테마 대조는 스캔 범위 밖(수동 감사 항목)\nWARN G16-CONTRAST: styles/practical/tokens.json에 contrast_contract 미선언 — 축 N/A\nOK draft: E:\\LocalStudyAI\\planning\\ebooks\\8a79cb6e4231424ea56671ea9ba7cd49\\draft\\book.pdf\n",
+    "stderr": ""
+  },
+  {
+    "script": "qc_gate.py",
+    "returncode": 0,
+    "stdout": "WARN G16-LINT: skip — typeset/book-final.html 부재 — 이 린터는 HTML DOM에서 실 페어를 도출하므로 typst 엔진 스타일(practical)에는 원리적으로 적용 불가\nWARN G1: page count 23 outside [24,60] (WARN — 쪽수는 조판을 압박하지 않는다, INV-1)\nWARN G3-FIT: styles/practical/tokens.json에 front_frame_mm 미선언 — 앞부속 프레임 축 생략(표지·목차의 자체 padding 계약이 확보되지 않은 스타일). 양성 조건만 검사함\nPASS -> E:\\LocalStudyAI\\planning\\ebooks\\8a79cb6e4231424ea56671ea9ba7cd49\\final\\8a79cb6e4231424ea56671ea9ba7cd49.pdf\n",
+    "stderr": ""
+  },
+  {
+    "script": "contact_sheet.py",
+    "returncode": 0,
+    "stdout": "OK 23 pages -> E:\\LocalStudyAI\\planning\\ebooks\\8a79cb6e4231424ea56671ea9ba7cd49\\qc\n",
+    "stderr": ""
+  }
+]

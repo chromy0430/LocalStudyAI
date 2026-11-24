@@ -1,0 +1,1153 @@
+{
+  "policy": "existing_embedded_sources_only",
+  "page_numbering": "physical PDF page, 1-based",
+  "sources": [
+    {
+      "source_id": "S1",
+      "file": "code/Planet Crafter/Assembly-CSharp/SpaceCraft/ExplodedForceToCharacterController.cs",
+      "sha256": "f8f13b8ab62b14d52931dc43556b559cd2ac18f34d3c75ae2d355b29726a1ed7",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 55,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: SpaceCraft.ExplodedForceToCharacterController\n// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: 520DCD8F-2C13-4A99-B871-44C7AD40BCC1\n// Assembly location: E:\\Steam\\steamapps\\common\\The Planet Crafter\\Planet Crafter_Data\\Managed\\Assembly-CSharp.dll\n\nusing Unity.Mathematics;\nusing UnityEngine;\nusing UnityEngine.Events;\n\n#nullable disable\nnamespace SpaceCraft;\n\n[RequireComponent(typeof (ExplodedEvent))]\npublic class ExplodedForceToCharacterController : MonoBehaviour\n{\n  [SerializeField]\n  private float _mass = 2f;\n  [SerializeField]\n  private float forceMultiplier = 200f;\n  private Vector3 impact = Vector3.zero;\n  private CharacterController _cc;\n\n  private void Start()\n  {\n    this._cc = this.GetComponentInParent<CharacterController>();\n    this.GetComponent<ExplodedEvent>().OnExploded.AddListener((UnityAction<GameObject, DataConfig.ExplosiveTypes, float, float>) ((source, explosiveType, intensity, radius) =>\n    {\n      if ((DataConfig.ExplosiveTypes.Default & explosiveType) != DataConfig.ExplosiveTypes.Default)\n        return;\n      this.AddImpact(this.transform.position - source.transform.position, intensity * this.forceMultiplier);\n    }));\n    this.enabled = false;\n  }\n\n  private void AddImpact(Vector3 dir, float force)\n  {\n    dir = (Vector3) math.normalize((float3) dir);\n    if ((double) dir.y < 0.0)\n      dir.y = -dir.y;\n    this.impact += dir * force / this._mass;\n    this.enabled = true;\n  }\n\n  private void Update()"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 55,
+          "start": null,
+          "end": null,
+          "text": "dir.y = -dir.y;\n    this.impact += dir * force / this._mass;\n    this.enabled = true;\n  }\n\n  private void Update()\n  {\n    if ((double) math.length((float3) this.impact) > 0.20000000298023224)\n    {\n      int num = (int) this._cc.Move(this.impact * Time.deltaTime);\n      this.impact = (Vector3) math.lerp((float3) this.impact, (float3) Vector3.zero, 5f * Time.deltaTime);\n    }\n    else\n      this.enabled = false;\n  }\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    },
+    {
+      "source_id": "S2",
+      "file": "code/Going Medieval/Assembly-CSharp/NSMedieval/Manager/CombatTargetIndicatorManager.cs",
+      "sha256": "081314f5a56ae0eb4f4ec1b499868b7441be3a0427bd1ff88ee6c3e87edd7456",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 2,
+          "line_start": 79,
+          "line_end": 122,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: NSMedieval.Manager.CombatTargetIndicatorManager\n// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: 55499890-9EF9-41E5-A09D-C58C660D264D\n// Assembly location: E:\\Steam\\steamapps\\common\\Going Medieval\\Going Medieval_Data\\Managed\\Assembly-CSharp.dll\n\nusing NSEipix.Base;\nusing NSEipix.Repository;\nusing NSMedieval.Controllers;\nusing NSMedieval.Goap;\nusing NSMedieval.Model;\nusing NSMedieval.Repository;\nusing UnityEngine;\n\n#nullable disable\nnamespace NSMedieval.Manager;\n\npublic class CombatTargetIndicatorManager : MonoSingleton<CombatTargetIndicatorManager>\n{\n  private GameObject targetIndicatorGameObject;\n  private IDamageDealAgent selected;\n\n  private GameObject TargetIndicatorGameObject\n  {\n    get\n    {\n      if ((Object) this.targetIndicatorGameObject == (Object) null)\n      {\n        this.targetIndicatorGameObject = Object.Instantiate<GameObject>(MonoRepository<PrefabRepository, KeyGameObjectPair>.Instance.GetByAddress(\"target_indicator\"));\n        this.targetIndicatorGameObject.SetActive(false);\n      }\n      return this.targetIndicatorGameObject;\n    }\n    set => this.targetIndicatorGameObject = value;\n  }\n\n  public void ShowIndicator(IDamageTakingAgent agent)\n  {\n    if (!CombatUtils.IsAlive((IDamageCommonAgent) agent))\n      return;\n    if (!this.TargetIndicatorGameObject.activeSelf)\n      this.TargetIndicatorGameObject.SetActive(true);\n    this.TargetIndicatorGameObject.transform.SetParent(agent.GetTransform());\n    this.TargetIndicatorGameObject.transform.localPosition = Vector3.zero;\n  }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null,
+          "text": "return;\n    if (!this.TargetIndicatorGameObject.activeSelf)\n      this.TargetIndicatorGameObject.SetActive(true);\n    this.TargetIndicatorGameObject.transform.SetParent(agent.GetTransform());\n    this.TargetIndicatorGameObject.transform.localPosition = Vector3.zero;\n  }\n\n  public void HideIndicator()\n  {\n    if (LoadingController.IsSceneTransition || (Object) this.targetIndicatorGameObject == (Object) null || !this.targetIndicatorGameObject.activeSelf)\n      return;\n    this.targetIndicatorGameObject.SetActive(false);\n    this.targetIndicatorGameObject.transform.SetParent((Transform) null);\n  }\n\n  private void AgentSelected(Agent agent)\n  {\n    if (agent == null)\n      return;\n    if (!(agent.AgentOwner is IDamageDealAgent agentOwner))\n    {\n      this.HideIndicator();\n    }\n    else\n    {\n      if (this.selected == agent.AgentOwner)\n        return;\n      this.selected = agentOwner;\n      IDamageTakingAgent preferredTarget = MonoSingleton<CombatTargetManager>.Instance.GetPreferredTarget(this.selected);\n      if (preferredTarget == null)\n        this.HideIndicator();\n      else\n        this.ShowIndicator(preferredTarget);\n    }\n  }\n\n  private void AgentDeselected(Agent agent)\n  {\n    if (this.selected == null || agent == null || !(agent.AgentOwner is IDamageDealAgent))\n      return;\n    this.HideIndicator();\n    this.selected = (IDamageDealAgent) null;\n  }\n\n  private void PreferedTargetUpdated("
+        },
+        {
+          "kind": "source_code",
+          "line_start": 79,
+          "line_end": 122,
+          "start": null,
+          "end": null,
+          "text": "return;\n    this.HideIndicator();\n    this.selected = (IDamageDealAgent) null;\n  }\n\n  private void PreferedTargetUpdated(\n    IDamageDealAgent deal,\n    IDamageTakingAgent newTarget,\n    IDamageTakingAgent oldTarget)\n  {\n    if (deal != this.selected)\n      return;\n    if (newTarget == null)\n      this.HideIndicator();\n    else\n      this.ShowIndicator(newTarget);\n  }\n\n  private void Start()\n  {\n    MonoSingleton<GoapController>.Instance.AgentDeselectedEvent += new GoapController.AgentHandler(this.AgentDeselected);\n    MonoSingleton<GoapController>.Instance.AgentSelectedEvent += new GoapController.AgentHandler(this.AgentSelected);\n    MonoSingleton<CombatController>.Instance.PreferedTargetUpdateEvent += new CombatController.DealTakeTakeDmgAgentHandler(this.PreferedTargetUpdated);\n  }\n\n  protected override void OnDestroy()\n  {\n    if (MonoSingleton<GoapController>.IsInstantiated())\n    {\n      MonoSingleton<GoapController>.Instance.AgentDeselectedEvent -= new GoapController.AgentHandler(this.AgentDeselected);\n      MonoSingleton<GoapController>.Instance.AgentSelectedEvent -= new GoapController.AgentHandler(this.AgentSelected);\n    }\n    if (MonoSingleton<CombatController>.IsInstantiated())\n      MonoSingleton<CombatController>.Instance.PreferedTargetUpdateEvent -= new CombatController.DealTakeTakeDmgAgentHandler(this.PreferedTargetUpdated);\n    base.OnDestroy();\n  }\n\n  private void LateUpdate()\n  {\n    if ((Object) this.targetIndicatorGameObject == (Object) null || !this.targetIndicatorGameObject.activeInHierarchy)\n      return;\n    this.targetIndicatorGameObject.transform.rotation = Quaternion.identity;\n  }\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    },
+    {
+      "source_id": "S3",
+      "file": "code/Farthest Frontier/Assembly-CSharp/UICropInfoScheduleBar.cs",
+      "sha256": "78d853e41735d034432f7a50e7881fe0e7ac6c33916057f502eb09fc6e1b5002",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 2,
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 3,
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 4,
+          "line_start": 157,
+          "line_end": 171,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: UICropInfoScheduleBar\n// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: 00EB19BE-6739-4165-A543-01A178D13402\n// Assembly location: E:\\Steam\\steamapps\\common\\Farthest Frontier\\Farthest Frontier (Mono)\\Farthest Frontier_Data\\Managed\\Assembly-CSharp.dll\n\nusing UnityEngine;\nusing UnityEngine.Events;\nusing UnityEngine.UI;\n\n#nullable disable\n[RequireComponent(typeof (UIHorizontalDraggableArea))]\npublic class UICropInfoScheduleBar : MonoBehaviour, IComponentPreAllocatedPooledObject\n{\n  public GameObject selectionPopup;\n  [SerializeField]\n  private RectTransform timeTintObj;\n  [SerializeField]\n  private RectTransform draggableArea;\n  [SerializeField]\n  private UICropInfoWindow cropInfoWindow;\n  [SerializeField]\n  private UICropSummarySection cropSummary;\n  [SerializeField]\n  private Button clearButton;\n  private static UICropInfoScheduleBar selected;\n\n  public UIHorizontalDraggableArea draggableAreaComp { get; private set; }\n\n  public bool isSelected => (Object) UICropInfoScheduleBar.selected == (Object) this;\n\n  public bool isShowingCropSelection\n  {\n    get => (Object) this.selectionPopup != (Object) null && this.selectionPopup.IsActiveAll();\n  }\n\n  public RectTransform GetSelectionRectTransform()\n  {\n    return this.selectionPopup.transform as RectTransform;\n  }\n\n  public void SetToDefault()\n  {\n    this.CancelInvoke();\n    if (!((Object) this.timeTintObj != (Object) null))"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null,
+          "text": "}\n\n  public void SetToDefault()\n  {\n    this.CancelInvoke();\n    if (!((Object) this.timeTintObj != (Object) null))\n      return;\n    UnitySingletonPersistent<EventManager>.Instance.RemoveListener<DayPassedEvent>(new EventManager.EventDelegate<DayPassedEvent>(this.OnDayPassed));\n  }\n\n  public void SetupInstance()\n  {\n    if ((Object) this.selectionPopup != (Object) null)\n      this.selectionPopup.SetActive(false);\n    GameManager instance = UnitySingleton<GameManager>.Instance;\n    Rect rect;\n    if ((Object) instance == (Object) null)\n    {\n      rect = this.draggableArea.rect;\n      float width = rect.width;\n      if ((double) width > 0.0)\n        this.timeTintObj.localPosition = (Vector3) new Vector2((float) ((double) ((float) TimeManager.DaysUntil(78, instance.timeManager.currentDate.dayOfYear) / 360f) * (double) width - (double) width * 0.5), this.timeTintObj.localPosition.y);\n    }\n    if (!((Object) this.timeTintObj != (Object) null))\n      return;\n    rect = this.draggableArea.rect;\n    float width1 = rect.width;\n    if ((double) width1 > 0.0)\n      this.timeTintObj.localPosition = (Vector3) new Vector2((float) ((double) ((float) TimeManager.DaysUntil(78, instance.timeManager.currentDate.dayOfYear) / 360f) * (double) width1 - (double) width1 * 0.5), this.timeTintObj.localPosition.y);\n    this.InvokeRepeating(\"UpdateTimeTint\", 0.0f, 0.08f);\n    this.UpdateTimeTint();\n  }\n\n  private void Awake()\n  {\n    this.draggableAreaComp = this.GetComponent<UIHorizontalDraggableArea>();\n    if (!((Object) this.cropSummary != (Object) null))\n      return;\n    this.clearButton.onClick.AddListener(new UnityAction(this.OnLMBClick));\n  }\n\n  private void Start()\n  {\n    this.draggableAreaComp.BindOnSelect(new UIHorizontalDraggableArea.OnSelectDraggable(this.OnSelect));\n  }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null,
+          "text": "}\n\n  private void Start()\n  {\n    this.draggableAreaComp.BindOnSelect(new UIHorizontalDraggableArea.OnSelectDraggable(this.OnSelect));\n  }\n\n  private void ClearDragItem()\n  {\n    if (!((Object) UIHorizontalDragItem.selected != (Object) null) || !this.draggableAreaComp.dragItemsRO.Contains(UIHorizontalDragItem.selected))\n      return;\n    if ((Object) this.cropInfoWindow != (Object) null)\n    {\n      this.cropInfoWindow.ClearDragItem(UIHorizontalDragItem.selected);\n    }\n    else\n    {\n      if (!((Object) this.cropSummary != (Object) null))\n        return;\n      this.cropSummary.ClearDragItem(UIHorizontalDragItem.selected);\n    }\n  }\n\n  private void OnDestroy()\n  {\n    if ((Object) UnitySingleton<GameManager>.Instance == (Object) null || UnitySingleton<GameManager>.Instance.isShuttingDownOrUnloading)\n      return;\n    this.SetToDefault();\n  }\n\n  private void OnDayPassed(DayPassedEvent receivedEvent) => this.UpdateTimeTint();\n\n  private void UpdateTimeTint()\n  {\n    GameManager instance = UnitySingleton<GameManager>.Instance;\n    if ((Object) instance == (Object) null)\n    {\n      float width = this.draggableArea.rect.width;\n      if ((double) width <= 0.0)\n        return;\n      float num = Time.time * 20f / (float) UnitySingleton<GameManager>.Instance.timeManager.SECONDS_PER_DAY;\n      int dayB = (int) num;\n      this.timeTintObj.localPosition = (Vector3) new Vector2((float) (((double) TimeManager.DaysUntil(78, dayB) + ((double) num - (double) dayB)) / 360.0 * (double) width - (double) width * 0.5), this.timeTintObj.localPosition.y);\n    }\n    else"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null,
+          "text": "return;\n      float num = Time.time * 20f / (float) UnitySingleton<GameManager>.Instance.timeManager.SECONDS_PER_DAY;\n      int dayB = (int) num;\n      this.timeTintObj.localPosition = (Vector3) new Vector2((float) (((double) TimeManager.DaysUntil(78, dayB) + ((double) num - (double) dayB)) / 360.0 * (double) width - (double) width * 0.5), this.timeTintObj.localPosition.y);\n    }\n    else\n    {\n      float width = this.draggableArea.rect.width;\n      if ((double) width <= 0.0)\n        return;\n      this.timeTintObj.localPosition = (Vector3) Vector2.Lerp((Vector2) this.timeTintObj.localPosition, new Vector2((float) ((double) ((float) TimeManager.DaysUntil(78, instance.timeManager.currentDate.dayOfYear) / 360f) * (double) width - (double) width * 0.5), this.timeTintObj.localPosition.y), 0.1f);\n    }\n  }\n\n  public void OnSelect(UIHorizontalDraggableAreaData draggableAreaData)\n  {\n    if ((Object) UICropInfoScheduleBar.selected != (Object) this)\n    {\n      if ((Object) UICropInfoScheduleBar.selected != (Object) null)\n        UICropInfoScheduleBar.selected.TurnOffSelectionPopup();\n      UICropInfoScheduleBar.selected = this;\n    }\n    if (this.selectionPopup.activeInHierarchy)\n      return;\n    this.TurnOnSelectionPopup();\n  }\n\n  public void TurnOnSelectionPopup()\n  {\n    this.selectionPopup.SetActive(true);\n    if (!((Object) this.cropSummary != (Object) null))\n      return;\n    this.cropSummary.OpenChoicePanel(this);\n  }\n\n  public void TurnOffSelectionPopup()\n  {\n    this.selectionPopup.SetActive(false);\n    if (!((Object) this.cropSummary != (Object) null))\n      return;\n    this.cropSummary.CloseChoicePanel();\n  }\n\n  public void OnLMBClick()\n  {"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 157,
+          "line_end": 171,
+          "start": null,
+          "end": null,
+          "text": "return;\n    this.cropSummary.CloseChoicePanel();\n  }\n\n  public void OnLMBClick()\n  {\n    RectTransform transform = this.clearButton.transform as RectTransform;\n    if (transform.rect.Contains((Vector2) transform.InverseTransformPoint(Input.mousePosition)))\n      this.ClearDragItem();\n    if ((Object) this.draggableAreaComp == (Object) null)\n      this.draggableAreaComp = this.GetComponent<UIHorizontalDraggableArea>();\n    foreach (UIHorizontalDragItem horizontalDragItem in this.draggableAreaComp.dragItemsRO)\n      horizontalDragItem.OnLMBClick();\n  }\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    },
+    {
+      "source_id": "S4",
+      "file": "code/Going Medieval/Assembly-CSharp/NSMedieval/UI/JobSkillLayoutItemView.cs",
+      "sha256": "cdf2f81bd93dc4434d16d062a6ffbac21701de48bbd797fde7ee40f332a409b6",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 2,
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 3,
+          "line_start": 118,
+          "line_end": 146,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: NSMedieval.UI.JobSkillLayoutItemView\n// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: 55499890-9EF9-41E5-A09D-C58C660D264D\n// Assembly location: E:\\Steam\\steamapps\\common\\Going Medieval\\Going Medieval_Data\\Managed\\Assembly-CSharp.dll\n\nusing NSEipix.Base;\nusing NSEipix.Model;\nusing NSEipix.View.UI;\nusing NSMedieval.Enums;\nusing NSMedieval.Model;\nusing NSMedieval.Repository;\nusing NSMedieval.State;\nusing NSMedieval.State.WorkerJobs;\nusing NSMedieval.UI.Utils;\nusing System;\nusing System.Collections.Generic;\nusing UnityEngine;\nusing UnityEngine.EventSystems;\nusing UnityEngine.UI;\n\n#nullable disable\nnamespace NSMedieval.UI;\n\npublic class JobSkillLayoutItemView : \n  LayoutGroupItemView,\n  IPointerEnterHandler,\n  IEventSystemHandler,\n  IPointerExitHandler\n{\n  private readonly int background;\n  private readonly int goalPrefsGroup = 1;\n  [SerializeField]\n  private GameObject[] priorityImages;\n  private JobPriorities currentPriority;\n  private Job job;\n  private WorkerSkill jobSkill;\n  private SoundButton priorityButton;\n  private GoalPreferenceLevel goalPreferenceLevel;\n  [NonSerialized]\n  private HumanoidInstance humanoid;\n\n  protected GoalPreferenceLayoutItemView GoalPrefsGroup\n  {\n    get => this.GroupItems[this.goalPrefsGroup].GetComponent<GoalPreferenceLayoutItemView>();"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null,
+          "text": "[NonSerialized]\n  private HumanoidInstance humanoid;\n\n  protected GoalPreferenceLayoutItemView GoalPrefsGroup\n  {\n    get => this.GroupItems[this.goalPrefsGroup].GetComponent<GoalPreferenceLayoutItemView>();\n  }\n\n  public SoundButton PriorityButton\n  {\n    get\n    {\n      if ((UnityEngine.Object) this.priorityButton == (UnityEngine.Object) null)\n        this.priorityButton = this.GetComponent<SoundButton>();\n      return this.priorityButton;\n    }\n  }\n\n  public bool HasJob(JobType jobType)\n  {\n    return (NSEipix.Base.Model) this.job != (NSEipix.Base.Model) null && this.job.JobType == jobType;\n  }\n\n  public void OnPointerEnter(PointerEventData eventData)\n  {\n    if (!MonoSingleton<UIController>.IsInstantiated())\n      return;\n    MonoSingleton<UIController>.Instance.HoverJobToggle(this.transform.position, true);\n  }\n\n  public void OnPointerExit(PointerEventData eventData)\n  {\n    if (!MonoSingleton<UIController>.IsInstantiated())\n      return;\n    MonoSingleton<UIController>.Instance.HoverJobToggle(this.transform.position, false);\n  }\n\n  public void SetPriority(int priority)\n  {\n    this.currentPriority = (JobPriorities) priority;\n    for (int index = 0; index < this.priorityImages.Length; ++index)\n      this.priorityImages[index].SetActive(index == priority);\n    this.UpdateTooltipData();\n  }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null,
+          "text": "this.currentPriority = (JobPriorities) priority;\n    for (int index = 0; index < this.priorityImages.Length; ++index)\n      this.priorityImages[index].SetActive(index == priority);\n    this.UpdateTooltipData();\n  }\n\n  public void SetJobSkillData(Job job, HumanoidInstance humanoid)\n  {\n    this.job = job;\n    this.humanoid = humanoid;\n    this.goalPreferenceLevel = GoalPreferenceLevel.Indifferent;\n    foreach (KeyValuePair<GoalPreference, GoalPreferenceLevelData> goalPref in humanoid.GoalPreferences.GetGoalPrefDictionary())\n    {\n      if (goalPref.Key.IsRelatedToJob(job.JobType))\n      {\n        this.goalPreferenceLevel = goalPref.Value.PreferenceLevel;\n        break;\n      }\n    }\n    this.GoalPrefsGroup.SetData((int) this.goalPreferenceLevel);\n    this.GroupItems[this.background].GetComponent<Image>().sprite = AssetUtils.GetSprite(\"toggle_box_unskilled\");\n    this.UpdateTooltipData();\n  }\n\n  public void SetJobSkillData(WorkerSkill skill, HumanoidInstance humanoid, Job job)\n  {\n    this.humanoid = humanoid;\n    this.jobSkill = skill;\n    this.job = job;\n    this.goalPreferenceLevel = (GoalPreferenceLevel) skill.GetGoalPreferenceLevel();\n    this.GoalPrefsGroup.SetData(skill.GetGoalPreferenceLevel());\n    this.GroupItems[this.background].GetComponent<Image>().sprite = AssetUtils.GetSprite(this.BackgroundFrame(skill.Level));\n    this.UpdateTooltipData();\n  }\n\n  public void UpdateTooltipData()\n  {\n    if (!(this.TooltipNew is JobSkillTooltipView tooltipNew))\n      return;\n    string skillID = \"None\";\n    int skillLevel = -1;\n    FloatRange experienceValues = (FloatRange) null;\n    if (this.jobSkill != null)\n    {\n      skillID = this.jobSkill.Id.ToString();"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 118,
+          "line_end": 146,
+          "start": null,
+          "end": null,
+          "text": "string skillID = \"None\";\n    int skillLevel = -1;\n    FloatRange experienceValues = (FloatRange) null;\n    if (this.jobSkill != null)\n    {\n      skillID = this.jobSkill.Id.ToString();\n      skillLevel = this.jobSkill.Level;\n      experienceValues = this.GetXPRange(this.jobSkill);\n    }\n    tooltipNew.SetTooltipData(skillID, this.job, this.currentPriority, this.humanoid, skillLevel, experienceValues, this.goalPreferenceLevel);\n    tooltipNew.RefreshTooltip();\n  }\n\n  private FloatRange GetXPRange(WorkerSkill skill)\n  {\n    return skill.Level == skill.GetMaxLevel() ? (FloatRange) null : new FloatRange(Mathf.Round(skill.Experience - NSEipix.Repository.Repository<SkillLevelsRepository, SkillLevels>.Instance.GetXpRequirement(skill.Id, skill.Level)), Mathf.Round(NSEipix.Repository.Repository<SkillLevelsRepository, SkillLevels>.Instance.GetXpRequirement(skill.Id, skill.Level + 1) - NSEipix.Repository.Repository<SkillLevelsRepository, SkillLevels>.Instance.GetXpRequirement(skill.Id, skill.Level)));\n  }\n\n  private string BackgroundFrame(int skillLevel)\n  {\n    string empty = string.Empty;\n    foreach (SkillGrade skillGrade in EnumValues.SkillGrades)\n    {\n      if (skillGrade >= (SkillGrade) skillLevel)\n        return \"toggle_box_\" + skillGrade.ToString().ToLower();\n    }\n    return empty;\n  }\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    },
+    {
+      "source_id": "S5",
+      "file": "code/Graveyard Keeper/Assembly-CSharp/TechTreeGUIItem.cs",
+      "sha256": "b7eb3789cc1a201980fc35d5ec8380973dca13b106c5579e7c79f1f00c1a0383",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 2,
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 3,
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 4,
+          "line_start": 157,
+          "line_end": 177,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: TechTreeGUIItem\n// Assembly: Assembly-CSharp, Version=11.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: 6F50B8E7-156B-49AC-BBE8-7505894B2364\n// Assembly location: E:\\Steam\\steamapps\\common\\Graveyard Keeper\\Graveyard Keeper_Data\\Managed\\Assembly-CSharp.dll\n\nusing LinqTools;\nusing System.Collections.Generic;\nusing UnityEngine;\n\n#nullable disable\npublic class TechTreeGUIItem : MonoBehaviour\n{\n  private TechDefinition _tech;\n  public UI2DSprite[] sprs;\n  public UILabel txt_name;\n  public UILabel txt_name_2;\n  public UILabel txt_name_3;\n  public UILabel txt_cost;\n  private static TechTreeGUIUnlockItem _unlock_prefab;\n  public UIGrid unlocks_table;\n  public GameObject gamepad_frame;\n  private List<TechTreeGUIUnlockItem> _unlocks;\n  public GameObject go_alpha_locked;\n  public GameObject go_purchased;\n  public GameObject go_locked;\n  public GameObject go_not_purchased;\n  public GameObject go_question_mark;\n  public Transform pos1;\n  public Transform pos2;\n  private TechTreeGUI _tech_tree;\n  public Color c_price_normal;\n  public Color c_price_not_enough;\n  public Color c_price_disabled;\n  private int _on_out_call_frame;\n\n  public string tech_id => this._tech.id;\n\n  public TechDefinition tech => this._tech;\n\n  public void InitPrefab()\n  {\n    this.gameObject.SetActive(false);\n    TechTreeGUIItem._unlock_prefab = this.GetComponentInChildren<TechTreeGUIUnlockItem>(true);\n    this._unlocks = new List<TechTreeGUIUnlockItem>()"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null,
+          "text": "public void InitPrefab()\n  {\n    this.gameObject.SetActive(false);\n    TechTreeGUIItem._unlock_prefab = this.GetComponentInChildren<TechTreeGUIUnlockItem>(true);\n    this._unlocks = new List<TechTreeGUIUnlockItem>()\n    {\n      TechTreeGUIItem._unlock_prefab\n    };\n    TechTreeGUIItem._unlock_prefab.gameObject.SetActive(false);\n    for (int index = 0; index < 2; ++index)\n    {\n      TechTreeGUIUnlockItem treeGuiUnlockItem = TechTreeGUIItem._unlock_prefab.Copy<TechTreeGUIUnlockItem>();\n      this._unlocks.Add(treeGuiUnlockItem);\n      treeGuiUnlockItem.gameObject.SetActive(false);\n    }\n    this.unlocks_table.repositionNow = true;\n  }\n\n  public void Draw(TechDefinition tech)\n  {\n    if (this._unlocks == null)\n      this._unlocks = ((IEnumerable<TechTreeGUIUnlockItem>) this.GetComponentsInChildren<TechTreeGUIUnlockItem>(true)).ToList<TechTreeGUIUnlockItem>();\n    this._tech_tree = GUIElements.me.tech_tree;\n    this._tech = tech;\n    this.txt_name.text = GJL.L(tech.id);\n    if ((Object) this.txt_name_2 != (Object) null)\n      this.txt_name_2.text = this.txt_name.text;\n    if ((Object) this.txt_name_3 != (Object) null)\n      this.txt_name_3.text = this.txt_name.text;\n    this.go_question_mark.SetActive(false);\n    List<TechUnlock> visibleUnlocksList = tech.GetVisibleUnlocksList();\n    TechDefinition.TechState techState = this.GetTechState();\n    if (techState == TechDefinition.TechState.Hidden)\n      visibleUnlocksList.Clear();\n    for (int index = 0; index < this._unlocks.Count; ++index)\n      this._unlocks[index].Draw(index < visibleUnlocksList.Count ? visibleUnlocksList[index] : (TechUnlock) null, !BaseGUI.for_gamepad);\n    if (BaseGUI.for_gamepad)\n      this.InitGamepadTooltip(visibleUnlocksList);\n    this.RedrawTechState(techState);\n    Color color;\n    switch (techState)\n    {\n      case TechDefinition.TechState.Purchased:\n        this.txt_cost.text = \"\";"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null,
+          "text": "this.RedrawTechState(techState);\n    Color color;\n    switch (techState)\n    {\n      case TechDefinition.TechState.Purchased:\n        this.txt_cost.text = \"\";\n        goto label_21;\n      case TechDefinition.TechState.Unavailable:\n        color = this.c_price_disabled;\n        break;\n      case TechDefinition.TechState.Hidden:\n        this.txt_name.text = \"\";\n        this.txt_cost.text = \"\";\n        goto label_21;\n      default:\n        color = this.c_price_normal;\n        break;\n    }\n    Color clr_normal = color;\n    if (MainGame.me.player.IsEnough(tech.price))\n    {\n      this.txt_cost.color = clr_normal;\n      this.txt_cost.text = tech.price.ToPrintableString();\n    }\n    else\n    {\n      this.txt_cost.color = Color.white;\n      this.txt_cost.text = tech.price.ToPrintableString(true, clr_normal, this.c_price_not_enough);\n    }\nlabel_21:\n    this.GetComponent<GamepadNavigationItem>().SetCallbacks(new GJCommons.VoidDelegate(this.OnGamepadOver), new GJCommons.VoidDelegate(this.OnGamepadOut), new GJCommons.VoidDelegate(this.OnClickedTech));\n    this.OnGamepadOut();\n  }\n\n  private void InitGamepadTooltip(List<TechUnlock> visible_unlocks)\n  {\n    Tooltip component = this.GetComponent<Tooltip>();\n    if ((Object) component == (Object) null)\n      return;\n    for (int index = 0; index < visible_unlocks.Count; ++index)\n    {\n      visible_unlocks[index].GetTooltip(component);\n      if (index != visible_unlocks.Count - 1)\n        component.AddData((BubbleWidgetData) new BubbleWidgetSeparatorData());\n    }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null,
+          "text": "for (int index = 0; index < visible_unlocks.Count; ++index)\n    {\n      visible_unlocks[index].GetTooltip(component);\n      if (index != visible_unlocks.Count - 1)\n        component.AddData((BubbleWidgetData) new BubbleWidgetSeparatorData());\n    }\n  }\n\n  public TechDefinition.TechState GetTechState() => this._tech.GetState();\n\n  private void OnGamepadOver()\n  {\n    this._tech_tree.gamepad_controller.restore_last_in_group = true;\n    this.gamepad_frame.Activate();\n    if (!Sounds.WasAnySoundPlayedThisFrame())\n      Sounds.OnGUIHover(Sounds.ElementType.ItemCell);\n    if (MainGame.me.save.unlocked_techs.Contains(this.tech_id))\n      this._tech_tree.button_tips.Print(GameKeyTip.Close());\n    else\n      this._tech_tree.button_tips.Print(GameKeyTip.Select(\"buy\", MainGame.me.save.CanBuyTech(this.tech_id)), GameKeyTip.Close());\n    TooltipsManager.Redraw();\n  }\n\n  private void OnGamepadOut() => this.gamepad_frame.Deactivate();\n\n  public void OnMouseOvered()\n  {\n    if (BaseGUI.for_gamepad)\n      return;\n    if (this._on_out_call_frame != Time.frameCount && !Sounds.WasAnySoundPlayedThisFrame())\n      Sounds.OnGUIHover(Sounds.ElementType.ItemCell);\n    this.gamepad_frame.Activate();\n    TooltipsManager.Redraw();\n  }\n\n  public void OnMouseOuted()\n  {\n    if (BaseGUI.for_gamepad)\n      return;\n    this.gamepad_frame.Deactivate();\n    this._on_out_call_frame = Time.frameCount;\n  }\n\n  public void OnClickedTech()\n  {"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 157,
+          "line_end": 177,
+          "start": null,
+          "end": null,
+          "text": "this.gamepad_frame.Deactivate();\n    this._on_out_call_frame = Time.frameCount;\n  }\n\n  public void OnClickedTech()\n  {\n    if (BaseGUI.IsLastClickRightButton())\n      return;\n    this._tech_tree.OnClickTech(this._tech);\n  }\n\n  private void RedrawTechState(TechDefinition.TechState state)\n  {\n    this.go_purchased.SetActive(state == TechDefinition.TechState.Purchased);\n    this.go_locked.SetActive(state == TechDefinition.TechState.Unavailable || state == TechDefinition.TechState.Hidden);\n    this.go_not_purchased.SetActive(state == TechDefinition.TechState.AvailableForPurchase);\n    this.go_question_mark.SetActive(state == TechDefinition.TechState.Hidden);\n    this.unlocks_table.gameObject.SetActive(state != TechDefinition.TechState.Hidden);\n    this.go_alpha_locked.SetActive(false);\n  }\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    },
+    {
+      "source_id": "S6",
+      "file": "code/Farthest Frontier/Assembly-CSharp/CropGroup.cs",
+      "sha256": "67fb50689435c4b05354fd0c1fde3efb14d106fb9aba7776f17eadf699fcf201",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 2,
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 3,
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 4,
+          "line_start": 157,
+          "line_end": 188,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 5,
+          "line_start": 183,
+          "line_end": 227,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 6,
+          "line_start": 222,
+          "line_end": 266,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 7,
+          "line_start": 261,
+          "line_end": 305,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 8,
+          "line_start": 300,
+          "line_end": 344,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 9,
+          "line_start": 339,
+          "line_end": 375,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: CropGroup\n// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: 00EB19BE-6739-4165-A543-01A178D13402\n// Assembly location: E:\\Steam\\steamapps\\common\\Farthest Frontier\\Farthest Frontier (Mono)\\Farthest Frontier_Data\\Managed\\Assembly-CSharp.dll\n\nusing System.Collections.Generic;\nusing System.Collections.ObjectModel;\nusing UnityEngine;\n\n#nullable disable\npublic class CropGroup : CEBaseHelper, ICropHandler\n{\n  private List<Crop> growingCrops = new List<Crop>();\n  public ReadOnlyCollection<Crop> growingCropsRO;\n  private List<Crop> rottingCrops = new List<Crop>();\n  public ReadOnlyCollection<Crop> rottingCropsRO;\n  private List<Crop> maturedCrops = new List<Crop>();\n  public ReadOnlyCollection<Crop> maturedCropsRO;\n  private List<Crop> usedCrops = new List<Crop>();\n  public ReadOnlyCollection<Crop> usedCropsRO;\n  private List<Crop> unusedCrops = new List<Crop>();\n  public ReadOnlyCollection<Crop> unusedCropsRO;\n  private List<Crop> cropsQueuedToMature = new List<Crop>();\n  public ReadOnlyCollection<Crop> cropsQueuedToMatureRO;\n  private List<Crop> cropsQueuedForRemoval = new List<Crop>();\n  public ReadOnlyCollection<Crop> cropsQueuedForRemovalRO;\n  public int usedCropIdx;\n  public int unusedCropIdx;\n  private static List<Crop> cropsToGrow = new List<Crop>();\n  private static List<Crop> cropsToRemove = new List<Crop>();\n\n  public virtual void Save(ES2Writer writer)\n  {\n    if (this.currentState == null)\n      writer.Write<int>(-1);\n    else if (this.currentState == CropGroupState.plantedState)\n      writer.Write<int>(0);\n    else if (this.currentState == CropGroupState.harvestReadyState)\n      writer.Write<int>(1);\n    writer.Write<int>(this.growingCrops.Count);\n    foreach (Plant growingCrop in this.growingCrops)\n      growingCrop.Save(writer);\n    writer.Write<int>(this.rottingCrops.Count);\n    foreach (Plant rottingCrop in this.rottingCrops)"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null,
+          "text": "writer.Write<int>(1);\n    writer.Write<int>(this.growingCrops.Count);\n    foreach (Plant growingCrop in this.growingCrops)\n      growingCrop.Save(writer);\n    writer.Write<int>(this.rottingCrops.Count);\n    foreach (Plant rottingCrop in this.rottingCrops)\n      rottingCrop.Save(writer);\n    writer.Write<int>(this.maturedCrops.Count);\n    foreach (Plant maturedCrop in this.maturedCrops)\n      maturedCrop.Save(writer);\n    writer.Write<int>(this.unusedCrops.Count);\n    foreach (Plant unusedCrop in this.unusedCrops)\n      unusedCrop.Save(writer);\n    writer.Write<int>(this.cropsQueuedToMature.Count);\n    foreach (Crop crop in this.cropsQueuedToMature)\n      writer.Write<int>(this.growingCrops.IndexOf(crop));\n    writer.Write<int>(this.row);\n    writer.Write<int>(this.col);\n    writer.Write<int>(this.validGridCount);\n  }\n\n  public virtual void Load(ES2Reader reader, CropPlanting _planting, FarmingTarget _farmingTarget)\n  {\n    this.planting = _planting;\n    this.farmingTarget = _farmingTarget;\n    switch (reader.Read<int>())\n    {\n      case -1:\n        this.currentState = (CropGroupState) null;\n        break;\n      case 0:\n        this.currentState = (CropGroupState) CropGroupState.plantedState;\n        break;\n      case 1:\n        this.currentState = (CropGroupState) CropGroupState.harvestReadyState;\n        break;\n    }\n    int num1 = reader.Read<int>();\n    for (int index = 0; index < num1; ++index)\n    {\n      Crop crop = new Crop();\n      crop.Load(reader, (ICropHandler) this);\n      this.growingCrops.Add(crop);\n      this.usedCrops.Add(crop);\n    }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null,
+          "text": "{\n      Crop crop = new Crop();\n      crop.Load(reader, (ICropHandler) this);\n      this.growingCrops.Add(crop);\n      this.usedCrops.Add(crop);\n    }\n    int num2 = reader.Read<int>();\n    for (int index = 0; index < num2; ++index)\n    {\n      Crop crop = new Crop();\n      crop.Load(reader, (ICropHandler) this);\n      this.rottingCrops.Add(crop);\n      this.usedCrops.Add(crop);\n    }\n    int num3 = reader.Read<int>();\n    for (int index = 0; index < num3; ++index)\n    {\n      Crop crop = new Crop();\n      crop.Load(reader, (ICropHandler) this);\n      this.maturedCrops.Add(crop);\n      this.usedCrops.Add(crop);\n    }\n    int num4 = reader.Read<int>();\n    for (int index = 0; index < num4; ++index)\n    {\n      Crop crop = new Crop();\n      crop.Load(reader, (ICropHandler) this);\n      this.unusedCrops.Add(crop);\n    }\n    int num5 = reader.Read<int>();\n    for (int index1 = 0; index1 < num5; ++index1)\n    {\n      int index2 = reader.Read<int>();\n      if (index2 >= 0)\n        this.cropsQueuedToMature.Add(this.growingCrops[index2]);\n    }\n    this.row = reader.Read<int>();\n    this.col = reader.Read<int>();\n    this.validGridCount = reader.Read<int>();\n    this.growingCropsRO = this.growingCrops.AsReadOnly();\n    this.rottingCropsRO = this.rottingCrops.AsReadOnly();\n    this.maturedCropsRO = this.maturedCrops.AsReadOnly();\n    this.usedCropsRO = this.usedCrops.AsReadOnly();\n    this.unusedCropsRO = this.unusedCrops.AsReadOnly();\n    this.cropsQueuedToMatureRO = this.cropsQueuedToMature.AsReadOnly();"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null,
+          "text": "this.growingCropsRO = this.growingCrops.AsReadOnly();\n    this.rottingCropsRO = this.rottingCrops.AsReadOnly();\n    this.maturedCropsRO = this.maturedCrops.AsReadOnly();\n    this.usedCropsRO = this.usedCrops.AsReadOnly();\n    this.unusedCropsRO = this.unusedCrops.AsReadOnly();\n    this.cropsQueuedToMatureRO = this.cropsQueuedToMature.AsReadOnly();\n    this.cropsQueuedForRemovalRO = this.cropsQueuedForRemoval.AsReadOnly();\n  }\n\n  public int row { get; private set; }\n\n  public int col { get; private set; }\n\n  public FarmingTarget farmingTarget { get; private set; }\n\n  public CropGroupState currentState { get; private set; }\n\n  public CropPlanting planting { get; private set; }\n\n  public string recordName => this.planting.recordName;\n\n  public bool willRenderThisFrame => this.planting.cropField.willRenderThisFrame;\n\n  public CropMeshAndMaterialSet meshAndMaterialSet => this.planting.meshAndMaterialSet;\n\n  public int validGridCount { get; private set; }\n\n  public CropGroup()\n  {\n  }\n\n  public CropGroup(CropPlanting _planting, CropGroupGridConfig config)\n  {\n    this.planting = _planting;\n    this.farmingTarget = new FarmingTarget(this, config);\n    this.planting.farmingTargets.Add(this.farmingTarget);\n    this.growingCropsRO = this.growingCrops.AsReadOnly();\n    this.rottingCropsRO = this.rottingCrops.AsReadOnly();\n    this.maturedCropsRO = this.maturedCrops.AsReadOnly();\n    this.usedCropsRO = this.usedCrops.AsReadOnly();\n    this.unusedCropsRO = this.unusedCrops.AsReadOnly();\n    this.cropsQueuedToMatureRO = this.cropsQueuedToMature.AsReadOnly();\n    this.cropsQueuedForRemovalRO = this.cropsQueuedForRemoval.AsReadOnly();\n    this.validGridCount = config.gridPositionsRO.Count;\n    CropRenderingSettings renderingSettings = (CropRenderingSettings) null;"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 157,
+          "line_end": 188,
+          "start": null,
+          "end": null,
+          "text": "this.usedCropsRO = this.usedCrops.AsReadOnly();\n    this.unusedCropsRO = this.unusedCrops.AsReadOnly();\n    this.cropsQueuedToMatureRO = this.cropsQueuedToMature.AsReadOnly();\n    this.cropsQueuedForRemovalRO = this.cropsQueuedForRemoval.AsReadOnly();\n    this.validGridCount = config.gridPositionsRO.Count;\n    CropRenderingSettings renderingSettings = (CropRenderingSettings) null;\n    this.row = config.gridRowCol.x;\n    this.col = config.gridRowCol.y;\n    foreach (CropRenderingSettings renderingSetting in this.agricultureManager.cropRenderingSettings)\n    {\n      if (renderingSetting.recordName == this.planting.recordName)\n        renderingSettings = renderingSetting;\n    }\n    float num1 = this.buildManager.cellSize / (float) renderingSettings.numRows;\n    float num2 = this.buildManager.cellSize / (float) renderingSettings.numColumns;\n    float num3 = this.buildManager.cellSize * 0.5f;\n    foreach (Vector2 vector2 in config.gridPositionsRO)\n    {\n      for (int index1 = 0; index1 < renderingSettings.numRows; ++index1)\n      {\n        for (int index2 = 0; index2 < renderingSettings.numColumns; ++index2)\n        {\n          float num4 = CERandom.Range(CERandom.Type.GAMEPLAY, -renderingSettings.offsetX, renderingSettings.offsetX);\n          float num5 = CERandom.Range(CERandom.Type.GAMEPLAY, -renderingSettings.offsetZ, renderingSettings.offsetZ);\n          Quaternion q = Quaternion.Euler(CERandom.Range(CERandom.Type.GAMEPLAY, renderingSettings.rotationMin.x, renderingSettings.rotationMax.x), CERandom.Range(CERandom.Type.GAMEPLAY, renderingSettings.rotationMin.y, renderingSettings.rotationMax.y), CERandom.Range(CERandom.Type.GAMEPLAY, renderingSettings.rotationMin.z, renderingSettings.rotationMax.z));\n          float num6 = CERandom.Range(CERandom.Type.GAMEPLAY, renderingSettings.scaleOffsetMin, renderingSettings.scaleOffsetMax);\n          float x = (float) ((double) vector2.x - (double) num3 + (double) num1 * ((double) index1 + 0.5)) + num4;\n          float z = (float) ((double) vector2.y - (double) num3 + (double) num2 * ((double) index2 + 0.5)) + num5;\n          float heightInWorldSpace = this.terrainManager.GetHeightInWorldSpace(x, z);\n          Vector3 pos = new Vector3(x, heightInWorldSpace, z);\n          Vector3 s = new Vector3(1f + num6, 1f + num6, 1f + num6);\n          Crop crop = new Crop();"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 183,
+          "line_end": 227,
+          "start": null,
+          "end": null,
+          "text": "float x = (float) ((double) vector2.x - (double) num3 + (double) num1 * ((double) index1 + 0.5)) + num4;\n          float z = (float) ((double) vector2.y - (double) num3 + (double) num2 * ((double) index2 + 0.5)) + num5;\n          float heightInWorldSpace = this.terrainManager.GetHeightInWorldSpace(x, z);\n          Vector3 pos = new Vector3(x, heightInWorldSpace, z);\n          Vector3 s = new Vector3(1f + num6, 1f + num6, 1f + num6);\n          Crop crop = new Crop();\n          crop.Init(Matrix4x4.TRS(pos, q, s), (ICropHandler) this);\n          this.unusedCrops.Add(crop);\n        }\n      }\n    }\n  }\n\n  public void QueueCropMaturation(Crop crop) => this.cropsQueuedToMature.Add(crop);\n\n  public void QueueCropRemoval(Crop crop) => this.cropsQueuedForRemoval.Add(crop);\n\n  public void ClearCrops()\n  {\n    foreach (Crop usedCrop in this.usedCrops)\n      this.unusedCrops.Add(usedCrop);\n    this.usedCrops.Clear();\n    this.growingCrops.Clear();\n    this.rottingCrops.Clear();\n    this.maturedCrops.Clear();\n  }\n\n  public void AddCrop(Crop crop)\n  {\n    if (crop.currentState == CropState.cropGrowingState)\n      this.AddGrowingCrop(crop);\n    else if (crop.currentState == CropState.cropRottingState)\n    {\n      this.AddRottingCrop(crop);\n    }\n    else\n    {\n      if (crop.currentState != CropState.cropMaturedState)\n        return;\n      this.AddMaturedCrop(crop);\n    }\n  }\n\n  public void RemoveCrop(Crop crop)\n  {"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 222,
+          "line_end": 266,
+          "start": null,
+          "end": null,
+          "text": "this.AddMaturedCrop(crop);\n    }\n  }\n\n  public void RemoveCrop(Crop crop)\n  {\n    if (crop.IsRenderInstanceActive)\n      crop.instanceData.RemoveRenderInstance();\n    if (this.cropsQueuedToMature.Contains(crop))\n      this.cropsQueuedToMature.Remove(crop);\n    if (this.cropsQueuedForRemoval.Contains(crop))\n      this.cropsQueuedForRemoval.Remove(crop);\n    if (crop.currentState == CropState.cropGrowingState)\n      this.RemoveGrowingCrop(crop);\n    else if (crop.currentState == CropState.cropRottingState)\n    {\n      this.RemoveRottingCrop(crop);\n    }\n    else\n    {\n      if (crop.currentState != CropState.cropMaturedState)\n        return;\n      this.RemoveMaturedCrop(crop);\n    }\n  }\n\n  private void AddGrowingCrop(Crop crop)\n  {\n    if (this.growingCrops.Contains(crop))\n      return;\n    this.growingCrops.Add(crop);\n    this.unusedCrops.Remove(crop);\n    this.usedCrops.Add(crop);\n  }\n\n  private void RemoveGrowingCrop(Crop crop)\n  {\n    this.growingCrops.Remove(crop);\n    this.usedCrops.Remove(crop);\n    this.unusedCrops.Add(crop);\n  }\n\n  private void AddRottingCrop(Crop crop)\n  {\n    if (this.rottingCrops.Contains(crop))"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 261,
+          "line_end": 305,
+          "start": null,
+          "end": null,
+          "text": "this.unusedCrops.Add(crop);\n  }\n\n  private void AddRottingCrop(Crop crop)\n  {\n    if (this.rottingCrops.Contains(crop))\n      return;\n    this.rottingCrops.Add(crop);\n    this.unusedCrops.Remove(crop);\n    this.usedCrops.Add(crop);\n  }\n\n  private void RemoveRottingCrop(Crop crop)\n  {\n    this.rottingCrops.Remove(crop);\n    this.usedCrops.Remove(crop);\n    this.unusedCrops.Add(crop);\n  }\n\n  private void AddMaturedCrop(Crop crop)\n  {\n    if (this.maturedCrops.Contains(crop))\n      return;\n    this.maturedCrops.Add(crop);\n    this.unusedCrops.Remove(crop);\n    this.usedCrops.Add(crop);\n  }\n\n  private void RemoveMaturedCrop(Crop crop)\n  {\n    this.maturedCrops.Remove(crop);\n    this.usedCrops.Remove(crop);\n    this.unusedCrops.Add(crop);\n  }\n\n  public static void ClearStaticDataForGarbageCollection()\n  {\n    CropGroup.cropsToGrow.Clear();\n    CropGroup.cropsToRemove.Clear();\n  }\n\n  public void Grow(float growthPercent)\n  {\n    this.unusedCrops.Randomize<Crop>();\n    int num = Mathf.Clamp(Mathf.CeilToInt(growthPercent * (float) this.unusedCrops.Count), 0, this.unusedCrops.Count - 1);"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 300,
+          "line_end": 344,
+          "start": null,
+          "end": null,
+          "text": "}\n\n  public void Grow(float growthPercent)\n  {\n    this.unusedCrops.Randomize<Crop>();\n    int num = Mathf.Clamp(Mathf.CeilToInt(growthPercent * (float) this.unusedCrops.Count), 0, this.unusedCrops.Count - 1);\n    CropGroup.cropsToGrow.Clear();\n    for (int index = 0; index < num; ++index)\n      CropGroup.cropsToGrow.Add(this.unusedCrops[index]);\n    foreach (Crop crop in CropGroup.cropsToGrow)\n      crop.SetState((CropState) CropState.cropGrowingState);\n  }\n\n  public void SetPercentageActive(float newPercent)\n  {\n    int num1 = this.usedCrops.Count + this.unusedCrops.Count;\n    int num2 = Mathf.Approximately(newPercent, 0.0f) ? 0 : Mathf.CeilToInt(newPercent * (float) num1);\n    if (num2 >= this.usedCrops.Count)\n      return;\n    this.RemoveActiveCrops(this.usedCrops.Count - num2);\n  }\n\n  private void RemoveActiveCrops(int numToRemove)\n  {\n    CropGroup.cropsToRemove.Clear();\n    foreach (Crop maturedCrop in this.maturedCrops)\n    {\n      if (numToRemove != 0)\n      {\n        CropGroup.cropsToRemove.Add(maturedCrop);\n        --numToRemove;\n      }\n      else\n        break;\n    }\n    foreach (Crop rottingCrop in this.rottingCrops)\n    {\n      if (numToRemove != 0)\n      {\n        CropGroup.cropsToRemove.Add(rottingCrop);\n        --numToRemove;\n      }\n      else\n        break;\n    }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 339,
+          "line_end": 375,
+          "start": null,
+          "end": null,
+          "text": "CropGroup.cropsToRemove.Add(rottingCrop);\n        --numToRemove;\n      }\n      else\n        break;\n    }\n    foreach (Crop growingCrop in this.growingCrops)\n    {\n      if (numToRemove != 0)\n      {\n        CropGroup.cropsToRemove.Add(growingCrop);\n        --numToRemove;\n      }\n      else\n        break;\n    }\n    foreach (Crop crop in CropGroup.cropsToRemove)\n      crop.SetState((CropState) null);\n  }\n\n  public void ClearCropsQueuedToMature() => this.cropsQueuedToMature.Clear();\n\n  public void SetState(CropGroupState state)\n  {\n    this.currentState?.Exit(this);\n    this.currentState = state;\n    this.currentState?.Enter(this);\n  }\n\n  public void Cleanup()\n  {\n    foreach (Crop unusedCrop in this.unusedCrops)\n      unusedCrop?.Cleanup();\n    foreach (Crop usedCrop in this.usedCrops)\n      usedCrop?.Cleanup();\n  }\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    },
+    {
+      "source_id": "S7",
+      "file": "code/7DaysToDie/Assembly-CSharp/NetPackagePlayerData.cs",
+      "sha256": "f8e4e3512f090e9ba549adfe287acd802fec1224277ceffa7a2f2f66dabd8b44",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 47,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: NetPackagePlayerData\n// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: 673CEE7F-1B11-4381-8476-BDF642F7434B\n// Assembly location: E:\\Steam\\steamapps\\common\\7 Days To Die\\7DaysToDie_Data\\Managed\\Assembly-CSharp.dll\n\nusing UnityEngine;\nusing UnityEngine.Scripting;\n\n#nullable disable\n[Preserve]\npublic class NetPackagePlayerData : NetPackage\n{\n  [PublicizedFrom(EAccessModifier.Protected)]\n  public PlayerDataFile playerDataFile;\n\n  public override NetPackageDirection PackageDirection => NetPackageDirection.ToServer;\n\n  public NetPackagePlayerData Setup(EntityPlayer _player)\n  {\n    this.playerDataFile = new PlayerDataFile();\n    if ((Object) _player != (Object) null)\n      this.playerDataFile.FromPlayer(_player);\n    return this;\n  }\n\n  public override void read(PooledBinaryReader _reader)\n  {\n    this.playerDataFile = new PlayerDataFile();\n    this.playerDataFile.Read(_reader, uint.MaxValue);\n  }\n\n  public override void write(PooledBinaryWriter _writer)\n  {\n    base.write(_writer);\n    this.playerDataFile.Write(_writer);\n  }\n\n  public override void ProcessPackage(World _world, GameManager _callbacks)\n  {\n    if (!this.ValidEntityIdForSender(this.playerDataFile.id))\n      return;\n    _callbacks.SavePlayerData(this.Sender, this.playerDataFile);\n  }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 47,
+          "start": null,
+          "end": null,
+          "text": "{\n    if (!this.ValidEntityIdForSender(this.playerDataFile.id))\n      return;\n    _callbacks.SavePlayerData(this.Sender, this.playerDataFile);\n  }\n\n  public override int GetLength() => 50;\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    },
+    {
+      "source_id": "S8",
+      "file": "code/Luma Island_2/AzureValley/PlayerFishingSync.cs",
+      "sha256": "804dcf67af9112a92a9ff6b372be9b65f461e133a0a42e1ec8e2228fe11b4b42",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 65,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: PlayerFishingSync\n// Assembly: AzureValley, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: D9C8055C-5EB1-4679-8EAD-6B799CD5CF17\n// Assembly location: E:\\Steam\\steamapps\\common\\Luma Island\\Luma Island_Data\\Managed\\AzureValley.dll\n\nusing UnityEngine;\n\n#nullable disable\npublic class PlayerFishingSync : MonoBehaviour\n{\n  private FishingRod[] m_fishingRods;\n  private PlayerController m_playerController;\n\n  public FishingRod GetLocalRod(InventoryItem item)\n  {\n    foreach (FishingRod fishingRod in this.m_fishingRods)\n    {\n      if (fishingRod.ItemType == item.type)\n        return fishingRod;\n    }\n    return (FishingRod) null;\n  }\n\n  public void DoCastingLogic(WorldPosition position, FishingRod rod)\n  {\n    if (this.m_playerController.HasAuthority)\n    {\n      rod.ActivateLure(position);\n    }\n    else\n    {\n      this.m_playerController.Pawn.Animator.Fishing_Continue();\n      rod.ActiveLureClient(position, this.m_playerController);\n    }\n    this.m_playerController.IsBusyFishing = true;\n    if (!this.m_playerController.HasAuthority)\n      return;\n    Network.Messenger.SendToAllOthers<PlayerCastingFishingRodMessage>(NetworkMessageID.PlayerCastFishingRod, new PlayerCastingFishingRodMessage()\n    {\n      PlayerID = this.m_playerController.PlayerID,\n      TargetLevelPosition = position.ToLocal(),\n      Rod = rod.InventoryItem\n    });\n  }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 65,
+          "start": null,
+          "end": null,
+          "text": "{\n      PlayerID = this.m_playerController.PlayerID,\n      TargetLevelPosition = position.ToLocal(),\n      Rod = rod.InventoryItem\n    });\n  }\n\n  public void DoRetrieveLogic(FishingRod rod, bool shouldCatchFish, out bool wasBaitUsedUp)\n  {\n    rod.Lure.Retrieve(this.m_playerController, shouldCatchFish, out wasBaitUsedUp);\n    this.m_playerController.IsBusyFishing = false;\n    if (!this.m_playerController.HasAuthority)\n      return;\n    Network.Messenger.SendToAllOthers<PlayerRetrieveFishingRodMessage>(NetworkMessageID.PlayerRetrieveFishingRod, new PlayerRetrieveFishingRodMessage()\n    {\n      PlayerID = this.m_playerController.PlayerID,\n      Rod = rod.InventoryItem\n    });\n  }\n\n  private void Awake()\n  {\n    this.m_fishingRods = this.GetComponentsInChildren<FishingRod>(true);\n    this.m_playerController = this.GetComponent<PlayerController>();\n  }\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    },
+    {
+      "source_id": "S9",
+      "file": "code/7DaysToDie/Assembly-CSharp/ItemValue.cs",
+      "sha256": "461f63b344f4cb496f6b31b5254e6185adeceea22a67ed7488f09774bdbd0b15",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 2,
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 3,
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 4,
+          "line_start": 157,
+          "line_end": 201,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 5,
+          "line_start": 196,
+          "line_end": 240,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 6,
+          "line_start": 235,
+          "line_end": 279,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 7,
+          "line_start": 274,
+          "line_end": 318,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 8,
+          "line_start": 313,
+          "line_end": 357,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 9,
+          "line_start": 352,
+          "line_end": 396,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 10,
+          "line_start": 391,
+          "line_end": 435,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 11,
+          "line_start": 430,
+          "line_end": 474,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 12,
+          "line_start": 469,
+          "line_end": 513,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 13,
+          "line_start": 508,
+          "line_end": 552,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 14,
+          "line_start": 547,
+          "line_end": 591,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 15,
+          "line_start": 586,
+          "line_end": 630,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 16,
+          "line_start": 625,
+          "line_end": 669,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 17,
+          "line_start": 664,
+          "line_end": 708,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 18,
+          "line_start": 703,
+          "line_end": 747,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 19,
+          "line_start": 742,
+          "line_end": 786,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 20,
+          "line_start": 781,
+          "line_end": 825,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 21,
+          "line_start": 820,
+          "line_end": 864,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 22,
+          "line_start": 859,
+          "line_end": 900,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: ItemValue\n// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: 673CEE7F-1B11-4381-8476-BDF642F7434B\n// Assembly location: E:\\Steam\\steamapps\\common\\7 Days To Die\\7DaysToDie_Data\\Managed\\Assembly-CSharp.dll\n\nusing System;\nusing System.Collections.Generic;\nusing System.IO;\nusing UnityEngine;\n\n#nullable disable\npublic class ItemValue : IEquatable<ItemValue>\n{\n  [PublicizedFrom(EAccessModifier.Private)]\n  public const int EmptySaveVersion = 0;\n  [PublicizedFrom(EAccessModifier.Private)]\n  public const int CurrentSaveVersion = 9;\n  [PublicizedFrom(EAccessModifier.Private)]\n  public const byte MaxModifications = 255 /*0xFF*/;\n  [PublicizedFrom(EAccessModifier.Private)]\n  public static readonly ItemValue[] emptyItemValueArray = new ItemValue[0];\n  public static ItemValue None = new ItemValue(0);\n  [PublicizedFrom(EAccessModifier.Private)]\n  public static FastTags<TagGroup.Global> noPreinstallCosmeticItemTags = FastTags<TagGroup.Global>.Parse(\"weapon,tool,armor\");\n  public int type;\n  public byte Activated;\n  public byte SelectedAmmoTypeIndex;\n  public float UseTimes;\n  public int Meta;\n  [PublicizedFrom(EAccessModifier.Private)]\n  public Dictionary<string, TypedMetadataValue> Metadata;\n  public ushort Quality;\n  public ItemValue[] Modifications;\n  public ItemValue[] CosmeticMods;\n  public ushort Seed;\n  public TextureFullArray TextureFullArray;\n  [PublicizedFrom(EAccessModifier.Private)]\n  public static DateTime baseDate = new DateTime(2013, 10, 1);\n  [PublicizedFrom(EAccessModifier.Private)]\n  public const byte cFlagsItem = 1;\n\n  public int MaxUseTimes\n  {\n    get"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null,
+          "text": "[PublicizedFrom(EAccessModifier.Private)]\n  public const byte cFlagsItem = 1;\n\n  public int MaxUseTimes\n  {\n    get\n    {\n      return (int) EffectManager.GetValue(PassiveEffects.DegradationMax, this, tags: this.ItemClass != null ? this.ItemClass.ItemTags : FastTags<TagGroup.Global>.none);\n    }\n  }\n\n  public float PercentUsesLeft\n  {\n    get\n    {\n      int maxUseTimes = this.MaxUseTimes;\n      return maxUseTimes > 0 ? 1f - Mathf.Clamp01(this.UseTimes / (float) maxUseTimes) : 1f;\n    }\n  }\n\n  public bool TryGetMetadata(string key, out int value)\n  {\n    object obj;\n    if (!this.TryGetMetadata(key, out obj, TypedMetadataValue.TypeTag.Integer))\n    {\n      value = 0;\n      return false;\n    }\n    value = (int) obj;\n    return true;\n  }\n\n  public bool TryGetMetadata(string key, out float value)\n  {\n    object obj;\n    if (!this.TryGetMetadata(key, out obj, TypedMetadataValue.TypeTag.Float))\n    {\n      value = 0.0f;\n      return false;\n    }\n    value = (float) obj;\n    return true;\n  }\n\n  public bool TryGetMetadata(string key, out string value)"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null,
+          "text": "}\n    value = (float) obj;\n    return true;\n  }\n\n  public bool TryGetMetadata(string key, out string value)\n  {\n    object obj;\n    if (!this.TryGetMetadata(key, out obj, TypedMetadataValue.TypeTag.String))\n    {\n      value = (string) null;\n      return false;\n    }\n    value = (string) obj;\n    return true;\n  }\n\n  [PublicizedFrom(EAccessModifier.Private)]\n  public bool TryGetMetadata(string key, out object value, TypedMetadataValue.TypeTag typeTag = TypedMetadataValue.TypeTag.None)\n  {\n    if (this.Metadata == null)\n    {\n      value = (object) null;\n      return false;\n    }\n    TypedMetadataValue typedMetadataValue;\n    if (!this.Metadata.TryGetValue(key, out typedMetadataValue))\n    {\n      value = (object) null;\n      return false;\n    }\n    if (typeTag != TypedMetadataValue.TypeTag.None && typedMetadataValue.GetTypeTag() != typeTag)\n    {\n      value = (object) null;\n      return false;\n    }\n    value = typedMetadataValue.GetValue();\n    return true;\n  }\n\n  public bool HasMetadata(string key, TypedMetadataValue.TypeTag typeTag = TypedMetadataValue.TypeTag.None)\n  {\n    if (this.Metadata == null)\n      return false;\n    if (typeTag == TypedMetadataValue.TypeTag.None)"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null,
+          "text": "public bool HasMetadata(string key, TypedMetadataValue.TypeTag typeTag = TypedMetadataValue.TypeTag.None)\n  {\n    if (this.Metadata == null)\n      return false;\n    if (typeTag == TypedMetadataValue.TypeTag.None)\n      return this.Metadata.ContainsKey(key);\n    TypedMetadataValue typedMetadataValue;\n    return this.Metadata.TryGetValue(key, out typedMetadataValue) && typedMetadataValue.GetTypeTag() == typeTag;\n  }\n\n  public object GetMetadata(string key)\n  {\n    if (this.Metadata == null)\n      return (object) false;\n    TypedMetadataValue typedMetadataValue;\n    return this.Metadata.TryGetValue(key, out typedMetadataValue) ? typedMetadataValue.GetValue() : (object) null;\n  }\n\n  public void SetMetadata(string key, int value)\n  {\n    this.SetMetadata(key, (object) value, TypedMetadataValue.TypeTag.Integer);\n  }\n\n  public void SetMetadata(string key, float value)\n  {\n    this.SetMetadata(key, (object) value, TypedMetadataValue.TypeTag.Float);\n  }\n\n  public void SetMetadata(string key, string value)\n  {\n    this.SetMetadata(key, (object) value, TypedMetadataValue.TypeTag.String);\n  }\n\n  public void SetMetadata(string key, object value, string typeTag)\n  {\n    this.SetMetadata(key, value, TypedMetadataValue.StringToTag(typeTag));\n  }\n\n  [PublicizedFrom(EAccessModifier.Private)]\n  public void SetMetadata(string key, object value, TypedMetadataValue.TypeTag typeTag)\n  {\n    if (this.Metadata == null)\n      this.Metadata = new Dictionary<string, TypedMetadataValue>();\n    TypedMetadataValue typedMetadataValue;"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 157,
+          "line_end": 201,
+          "start": null,
+          "end": null,
+          "text": "[PublicizedFrom(EAccessModifier.Private)]\n  public void SetMetadata(string key, object value, TypedMetadataValue.TypeTag typeTag)\n  {\n    if (this.Metadata == null)\n      this.Metadata = new Dictionary<string, TypedMetadataValue>();\n    TypedMetadataValue typedMetadataValue;\n    if (this.Metadata.TryGetValue(key, out typedMetadataValue))\n    {\n      if (typedMetadataValue.SetValue(value))\n        return;\n      Log.Warning($\"Can not update Metadata value '{key}' on ItemValue, type of value '{value}' ({value.GetType().Name}) does not match existing TypeTag ({typedMetadataValue.GetTypeTag()}). From: {StackTraceUtility.ExtractStackTrace()}\");\n    }\n    else\n    {\n      TypedMetadataValue result;\n      if (TypedMetadataValue.TryCreate(value, typeTag, out result))\n        this.Metadata.Add(key, result);\n      else\n        Log.Warning($\"Can not set Metadata key '{key}' on ItemValue, type of value '{value}' ({value.GetType().Name}) does not match TypeTag ({typeTag}). From: {StackTraceUtility.ExtractStackTrace()}\");\n    }\n  }\n\n  [PublicizedFrom(EAccessModifier.Private)]\n  public void SetMetadata(string key, TypedMetadataValue tmv)\n  {\n    if (this.Metadata == null)\n      this.Metadata = new Dictionary<string, TypedMetadataValue>();\n    TypedMetadataValue typedMetadataValue;\n    if (this.Metadata.TryGetValue(key, out typedMetadataValue))\n    {\n      object val = tmv.GetValue();\n      if (typedMetadataValue.SetValue(val))\n        return;\n      Log.Warning($\"Can not update Metadata value '{key}' on ItemValue, type of value '{val}' ({val.GetType().Name}) does not match existing TypeTag ({typedMetadataValue.GetTypeTag()}). From: {StackTraceUtility.ExtractStackTrace()}\");\n    }\n    else\n      this.Metadata.Add(key, tmv);\n  }\n\n  public bool RemoveMetaData(string name)\n  {\n    bool flag = false;\n    if (this.Metadata != null)\n      flag = this.Metadata.Remove(name);\n    return flag;"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 196,
+          "line_end": 240,
+          "start": null,
+          "end": null,
+          "text": "public bool RemoveMetaData(string name)\n  {\n    bool flag = false;\n    if (this.Metadata != null)\n      flag = this.Metadata.Remove(name);\n    return flag;\n  }\n\n  public bool HasQuality\n  {\n    get\n    {\n      ItemClass itemClass = this.ItemClass;\n      if (itemClass == null)\n        return false;\n      return itemClass.HasQuality || itemClass is ItemClassModifier;\n    }\n  }\n\n  public bool HasModSlots => this.Modifications.Length != 0;\n\n  public bool IsMod\n  {\n    get\n    {\n      ItemClass itemClass = this.ItemClass;\n      return itemClass != null && itemClass is ItemClassModifier;\n    }\n  }\n\n  public bool IsShapeHelperBlock\n  {\n    get => this.ItemClass is ItemClassBlock itemClass && itemClass.GetBlock().SelectAlternates;\n  }\n\n  public ItemClass ItemClass\n  {\n    get\n    {\n      if (this.type < 0 || ItemClass.list == null || this.type >= ItemClass.list.Length)\n        return (ItemClass) null;\n      ItemClass itemClass = ItemClass.list[this.type];\n      return itemClass is ItemClassQuest ? (ItemClass) ItemClassQuest.GetItemQuestById(this.Seed) : itemClass;\n    }\n  }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 235,
+          "line_end": 279,
+          "start": null,
+          "end": null,
+          "text": "if (this.type < 0 || ItemClass.list == null || this.type >= ItemClass.list.Length)\n        return (ItemClass) null;\n      ItemClass itemClass = ItemClass.list[this.type];\n      return itemClass is ItemClassQuest ? (ItemClass) ItemClassQuest.GetItemQuestById(this.Seed) : itemClass;\n    }\n  }\n\n  public ItemClass ItemClassOrMissing => this.ItemClass ?? ItemClass.MissingItem;\n\n  public ItemValue()\n  {\n    this.Modifications = ItemValue.emptyItemValueArray;\n    this.CosmeticMods = ItemValue.emptyItemValueArray;\n  }\n\n  public ItemValue(int _type, bool _bCreateDefaultParts = false)\n    : this(_type, 1, 6, _bCreateDefaultParts)\n  {\n  }\n\n  public ItemValue(\n    int _type,\n    int minQuality,\n    int maxQuality,\n    bool _bCreateDefaultModItems = false,\n    string[] modsToInstall = null,\n    float modInstallDescendingChance = 1f)\n  {\n    this.type = _type;\n    this.Modifications = ItemValue.emptyItemValueArray;\n    this.CosmeticMods = ItemValue.emptyItemValueArray;\n    if (this.type == 0)\n      return;\n    DateTime utcNow = DateTime.UtcNow;\n    this.Seed = (ushort) ((utcNow - ItemValue.baseDate).Seconds + utcNow.Millisecond + this.type);\n    if (!ThreadManager.IsMainThread())\n      return;\n    ItemClass itemClass = this.ItemClass;\n    if (itemClass == null)\n      return;\n    GameRandom gameRandom = (GameRandom) null;\n    if (itemClass.HasQuality)\n    {\n      gameRandom = GameRandomManager.Instance.CreateGameRandom((int) this.Seed);\n      this.Quality = (ushort) Math.Min((int) ushort.MaxValue, gameRandom.RandomRange(minQuality, maxQuality + 1));"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 274,
+          "line_end": 318,
+          "start": null,
+          "end": null,
+          "text": "return;\n    GameRandom gameRandom = (GameRandom) null;\n    if (itemClass.HasQuality)\n    {\n      gameRandom = GameRandomManager.Instance.CreateGameRandom((int) this.Seed);\n      this.Quality = (ushort) Math.Min((int) ushort.MaxValue, gameRandom.RandomRange(minQuality, maxQuality + 1));\n    }\n    if (itemClass is ItemClassModifier)\n      GameRandomManager.Instance.FreeGameRandom(gameRandom);\n    else if (itemClass.Stacknumber.Value > 1)\n    {\n      GameRandomManager.Instance.FreeGameRandom(gameRandom);\n    }\n    else\n    {\n      this.Modifications = new ItemValue[Math.Min((int) byte.MaxValue, (int) EffectManager.GetValue(PassiveEffects.ModSlots, this, (float) Utils.FastMax(0, (int) this.Quality - 1)))];\n      this.CosmeticMods = new ItemValue[itemClass.HasAnyTags(ItemClassModifier.CosmeticItemTags) ? 1 : 0];\n      if (_bCreateDefaultModItems)\n      {\n        if (gameRandom == null)\n          gameRandom = GameRandomManager.Instance.CreateGameRandom((int) this.Seed);\n        this.createDefaultModItems(itemClass, gameRandom, modsToInstall, modInstallDescendingChance);\n      }\n      GameRandomManager.Instance.FreeGameRandom(gameRandom);\n    }\n  }\n\n  public void Clear()\n  {\n    this.type = 0;\n    this.UseTimes = 0.0f;\n    this.Quality = (ushort) 0;\n    this.Meta = 0;\n    this.Seed = (ushort) 0;\n    this.Modifications = new ItemValue[0];\n    this.CosmeticMods = new ItemValue[0];\n    this.Metadata = (Dictionary<string, TypedMetadataValue>) null;\n    this.SelectedAmmoTypeIndex = (byte) 0;\n  }\n\n  [PublicizedFrom(EAccessModifier.Private)]\n  public void createDefaultModItems(\n    ItemClass ic,\n    GameRandom random,\n    string[] modsToInstall,"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 313,
+          "line_end": 357,
+          "start": null,
+          "end": null,
+          "text": "[PublicizedFrom(EAccessModifier.Private)]\n  public void createDefaultModItems(\n    ItemClass ic,\n    GameRandom random,\n    string[] modsToInstall,\n    float modInstallDescendingChance)\n  {\n    FastTags<TagGroup.Global> none = FastTags<TagGroup.Global>.none;\n    bool flag1 = false;\n    bool flag2 = false;\n    if (modsToInstall != null && modsToInstall.Length != 0)\n    {\n      float num = modInstallDescendingChance;\n      if (!ic.ItemTags.IsEmpty)\n      {\n        int index1 = 0;\n        for (int index2 = 0; index2 < modsToInstall.Length; ++index2)\n        {\n          if (!(ItemClass.GetItemClass(modsToInstall[index2], true) is ItemClassModifier itemClassModifier))\n            itemClassModifier = ItemClassModifier.GetDesiredItemModWithAnyTags(ic.ItemTags, none, FastTags<TagGroup.Global>.Parse(modsToInstall[index2]), random);\n          if (itemClassModifier != null)\n          {\n            if (itemClassModifier.HasAnyTags(ItemClassModifier.CosmeticModTypes))\n            {\n              flag1 = true;\n              if (!flag2 && (double) random.RandomFloat <= (double) modInstallDescendingChance)\n              {\n                this.CosmeticMods[0] = new ItemValue(itemClassModifier.Id);\n                none |= itemClassModifier.ItemTags;\n                flag2 = true;\n                Log.Warning(\"ItemValue createDefaultModItems cosmetic {0}\", (object) this.CosmeticMods[0]);\n              }\n            }\n            else if (index1 < this.Modifications.Length && (double) random.RandomFloat <= (double) num)\n            {\n              this.Modifications[index1] = new ItemValue(itemClassModifier.Id);\n              none |= itemClassModifier.ItemTags;\n              ++index1;\n              num *= 0.5f;\n            }\n          }\n        }\n        for (int index3 = index1; index3 < this.Modifications.Length; ++index3)\n          this.Modifications[index3] = ItemValue.None.Clone();"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 352,
+          "line_end": 396,
+          "start": null,
+          "end": null,
+          "text": "num *= 0.5f;\n            }\n          }\n        }\n        for (int index3 = index1; index3 < this.Modifications.Length; ++index3)\n          this.Modifications[index3] = ItemValue.None.Clone();\n      }\n    }\n    if (flag1 || ic.HasAnyTags(ItemValue.noPreinstallCosmeticItemTags))\n      return;\n    for (int index = 0; index < this.CosmeticMods.Length; ++index)\n    {\n      ItemClassModifier cosmeticItemMod = ItemClassModifier.GetCosmeticItemMod(ic.ItemTags, none, random);\n      if (cosmeticItemMod != null)\n      {\n        this.CosmeticMods[index] = new ItemValue(cosmeticItemMod.Id);\n        none |= cosmeticItemMod.ItemTags;\n      }\n      else\n        this.CosmeticMods[index] = ItemValue.None.Clone();\n    }\n  }\n\n  public float GetValue(\n    EntityAlive _entity,\n    PassiveEffects _passiveEffect,\n    FastTags<TagGroup.Global> _tags)\n  {\n    float num = 0.0f;\n    float _perc_value = 1f;\n    ItemClass itemClass = this.ItemClass;\n    if (itemClass != null)\n    {\n      if ((UnityEngine.Object) _entity != (UnityEngine.Object) null)\n        MinEventParams.CopyTo(_entity.MinEventContext, MinEventParams.CachedEventParam);\n      if (itemClass.Actions != null && itemClass.Actions.Length != 0 && itemClass.Actions[0] is ItemActionRanged)\n      {\n        string[] magazineItemNames = (itemClass.Actions[0] as ItemActionRanged).MagazineItemNames;\n        if (magazineItemNames != null)\n          ItemClass.GetItem(magazineItemNames[(int) this.SelectedAmmoTypeIndex]).ModifyValue(_entity, this, _passiveEffect, ref num, ref _perc_value, _tags);\n      }\n      if (itemClass.Effects != null)\n      {\n        int seed = MinEventParams.CachedEventParam.Seed;\n        if ((UnityEngine.Object) _entity != (UnityEngine.Object) null)"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 391,
+          "line_end": 435,
+          "start": null,
+          "end": null,
+          "text": "ItemClass.GetItem(magazineItemNames[(int) this.SelectedAmmoTypeIndex]).ModifyValue(_entity, this, _passiveEffect, ref num, ref _perc_value, _tags);\n      }\n      if (itemClass.Effects != null)\n      {\n        int seed = MinEventParams.CachedEventParam.Seed;\n        if ((UnityEngine.Object) _entity != (UnityEngine.Object) null)\n          seed = _entity.MinEventContext.Seed;\n        MinEventParams.CachedEventParam.Seed = (int) this.Seed + (this.Seed != (ushort) 0 ? (int) _passiveEffect : 0);\n        if ((UnityEngine.Object) _entity != (UnityEngine.Object) null)\n          _entity.MinEventContext.Seed = MinEventParams.CachedEventParam.Seed;\n        itemClass.Effects.ModifyValue(_entity, _passiveEffect, ref num, ref _perc_value, (float) this.Quality, _tags);\n        MinEventParams.CachedEventParam.Seed = seed;\n        if ((UnityEngine.Object) _entity != (UnityEngine.Object) null)\n          _entity.MinEventContext.Seed = seed;\n      }\n    }\n    return num * _perc_value;\n  }\n\n  public void ModifyValue(\n    EntityAlive _entity,\n    ItemValue _originalItemValue,\n    PassiveEffects _passiveEffect,\n    ref float _originalValue,\n    ref float _perc_value,\n    FastTags<TagGroup.Global> _tags,\n    bool _useMods = true,\n    bool _useDurability = false)\n  {\n    if (_originalItemValue != null && _originalItemValue.Equals(this))\n      return;\n    int seed = MinEventParams.CachedEventParam.Seed;\n    if ((UnityEngine.Object) _entity != (UnityEngine.Object) null)\n      seed = _entity.MinEventContext.Seed;\n    ItemClass itemClass1 = this.ItemClass;\n    if (itemClass1 != null)\n    {\n      if (itemClass1.Actions != null && itemClass1.Actions.Length != 0 && itemClass1.Actions[0] is ItemActionRanged)\n      {\n        string[] magazineItemNames = (itemClass1.Actions[0] as ItemActionRanged).MagazineItemNames;\n        if (magazineItemNames != null)\n        {\n          ItemClass itemClass2 = ItemClass.GetItemClass(magazineItemNames[(int) this.SelectedAmmoTypeIndex]);\n          if (itemClass2 != null && itemClass2.Effects != null)\n            itemClass2.Effects.ModifyValue(_entity, _passiveEffect, ref _originalValue, ref _perc_value, _tags: _tags);"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 430,
+          "line_end": 474,
+          "start": null,
+          "end": null,
+          "text": "string[] magazineItemNames = (itemClass1.Actions[0] as ItemActionRanged).MagazineItemNames;\n        if (magazineItemNames != null)\n        {\n          ItemClass itemClass2 = ItemClass.GetItemClass(magazineItemNames[(int) this.SelectedAmmoTypeIndex]);\n          if (itemClass2 != null && itemClass2.Effects != null)\n            itemClass2.Effects.ModifyValue(_entity, _passiveEffect, ref _originalValue, ref _perc_value, _tags: _tags);\n        }\n      }\n      if (itemClass1.Effects != null)\n      {\n        ItemValue itemValue1 = MinEventParams.CachedEventParam.ItemValue;\n        ItemValue itemValue2 = (UnityEngine.Object) _entity != (UnityEngine.Object) null ? _entity.MinEventContext.ItemValue : (ItemValue) null;\n        MinEventParams.CachedEventParam.Seed = (int) this.Seed + (this.Seed != (ushort) 0 ? (int) _passiveEffect : 0);\n        MinEventParams.CachedEventParam.ItemValue = this;\n        if ((UnityEngine.Object) _entity != (UnityEngine.Object) null)\n        {\n          _entity.MinEventContext.Seed = MinEventParams.CachedEventParam.Seed;\n          _entity.MinEventContext.ItemValue = this;\n        }\n        float num1 = _originalValue;\n        itemClass1.Effects.ModifyValue(_entity, _passiveEffect, ref _originalValue, ref _perc_value, (float) this.Quality, _tags);\n        if (_useDurability)\n        {\n          switch (_passiveEffect)\n          {\n            case PassiveEffects.PhysicalDamageResist:\n              if ((double) this.PercentUsesLeft < 0.5)\n              {\n                float num2 = _originalValue - num1;\n                _originalValue = num1 + (float) ((double) num2 * (double) this.PercentUsesLeft * 2.0);\n                break;\n              }\n              break;\n            case PassiveEffects.ElementalDamageResist:\n              if ((double) this.PercentUsesLeft < 0.5)\n              {\n                float num3 = _originalValue - num1;\n                _originalValue = num1 + (float) ((double) num3 * (double) this.PercentUsesLeft * 2.0);\n                break;\n              }\n              break;\n            case PassiveEffects.BuffResistance:\n              if ((double) this.PercentUsesLeft < 0.5)\n              {\n                float num4 = _originalValue - num1;"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 469,
+          "line_end": 513,
+          "start": null,
+          "end": null,
+          "text": "}\n              break;\n            case PassiveEffects.BuffResistance:\n              if ((double) this.PercentUsesLeft < 0.5)\n              {\n                float num4 = _originalValue - num1;\n                _originalValue = num1 + (float) ((double) num4 * (double) this.PercentUsesLeft * 2.0);\n                break;\n              }\n              break;\n          }\n        }\n        MinEventParams.CachedEventParam.ItemValue = itemValue1;\n        if ((UnityEngine.Object) _entity != (UnityEngine.Object) null)\n          _entity.MinEventContext.ItemValue = itemValue2;\n      }\n    }\n    if (_useMods)\n    {\n      for (int index = 0; index < this.CosmeticMods.Length; ++index)\n      {\n        if (this.CosmeticMods[index] != null && this.CosmeticMods[index].ItemClass is ItemClassModifier)\n          this.CosmeticMods[index].ModifyValue(_entity, _originalItemValue, _passiveEffect, ref _originalValue, ref _perc_value, _tags);\n      }\n      for (int index = 0; index < this.Modifications.Length; ++index)\n      {\n        if (this.Modifications[index] != null && this.Modifications[index].ItemClass is ItemClassModifier)\n          this.Modifications[index].ModifyValue(_entity, _originalItemValue, _passiveEffect, ref _originalValue, ref _perc_value, _tags);\n      }\n    }\n    MinEventParams.CachedEventParam.Seed = seed;\n    if (!((UnityEngine.Object) _entity != (UnityEngine.Object) null))\n      return;\n    _entity.MinEventContext.Seed = seed;\n  }\n\n  public void GetModifiedValueData(\n    List<EffectManager.ModifierValuesAndSources> _modValueSources,\n    EffectManager.ModifierValuesAndSources.ValueSourceType _sourceType,\n    EntityAlive _entity,\n    ItemValue _originalItemValue,\n    PassiveEffects _passiveEffect,\n    ref float _originalValue,\n    ref float _perc_value,\n    FastTags<TagGroup.Global> _tags)"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 508,
+          "line_end": 552,
+          "start": null,
+          "end": null,
+          "text": "EntityAlive _entity,\n    ItemValue _originalItemValue,\n    PassiveEffects _passiveEffect,\n    ref float _originalValue,\n    ref float _perc_value,\n    FastTags<TagGroup.Global> _tags)\n  {\n    if (_originalItemValue != null && _originalItemValue.Equals(this))\n      return;\n    ItemClass itemClass = this.ItemClass;\n    if (itemClass != null)\n    {\n      if (itemClass.Actions != null && itemClass.Actions.Length != 0 && itemClass.Actions[0] is ItemActionRanged)\n      {\n        string[] magazineItemNames = (itemClass.Actions[0] as ItemActionRanged).MagazineItemNames;\n        if (magazineItemNames != null)\n          ItemClass.GetItem(magazineItemNames[(int) this.SelectedAmmoTypeIndex]).GetModifiedValueData(_modValueSources, EffectManager.ModifierValuesAndSources.ValueSourceType.Ammo, _entity, _originalItemValue, _passiveEffect, ref _originalValue, ref _perc_value, _tags);\n      }\n      if (itemClass.Effects != null)\n        itemClass.Effects.GetModifiedValueData(_modValueSources, _sourceType, _entity, _passiveEffect, ref _originalValue, ref _perc_value, (float) this.Quality, _tags);\n    }\n    for (int index = 0; index < this.CosmeticMods.Length; ++index)\n    {\n      if (this.CosmeticMods[index] != null && this.CosmeticMods[index].ItemClass is ItemClassModifier)\n        this.CosmeticMods[index].GetModifiedValueData(_modValueSources, EffectManager.ModifierValuesAndSources.ValueSourceType.CosmeticMod, _entity, _originalItemValue, _passiveEffect, ref _originalValue, ref _perc_value, _tags);\n    }\n    for (int index = 0; index < this.Modifications.Length; ++index)\n    {\n      if (this.Modifications[index] != null && this.Modifications[index].ItemClass is ItemClassModifier)\n        this.Modifications[index].GetModifiedValueData(_modValueSources, EffectManager.ModifierValuesAndSources.ValueSourceType.Mod, _entity, _originalItemValue, _passiveEffect, ref _originalValue, ref _perc_value, _tags);\n    }\n  }\n\n  public void FireEvent(MinEventTypes _eventType, MinEventParams _eventParms)\n  {\n    ItemClass itemClass = this.ItemClass;\n    if (itemClass != null)\n    {\n      if (itemClass is ItemClassModifier && itemClass.Effects != null)\n      {\n        itemClass.Effects.FireEvent(_eventType, _eventParms);\n        return;\n      }\n      if (itemClass.Actions != null && itemClass.Actions.Length != 0 && itemClass.Actions[0] is ItemActionRanged)\n      {"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 547,
+          "line_end": 591,
+          "start": null,
+          "end": null,
+          "text": "{\n        itemClass.Effects.FireEvent(_eventType, _eventParms);\n        return;\n      }\n      if (itemClass.Actions != null && itemClass.Actions.Length != 0 && itemClass.Actions[0] is ItemActionRanged)\n      {\n        string[] magazineItemNames = (itemClass.Actions[0] as ItemActionRanged).MagazineItemNames;\n        if (magazineItemNames != null)\n          ItemClass.GetItem(magazineItemNames[(int) this.SelectedAmmoTypeIndex]).FireEvent(_eventType, _eventParms);\n      }\n      itemClass.FireEvent(_eventType, _eventParms);\n    }\n    if (!this.HasQuality)\n      return;\n    for (int index = 0; index < this.Modifications.Length; ++index)\n    {\n      if (this.Modifications[index] != null)\n        this.Modifications[index].FireEvent(_eventType, _eventParms);\n    }\n    for (int index = 0; index < this.CosmeticMods.Length; ++index)\n    {\n      if (this.CosmeticMods[index] != null)\n        this.CosmeticMods[index].FireEvent(_eventType, _eventParms);\n    }\n  }\n\n  public ItemValue Clone()\n  {\n    ItemValue itemValue = new ItemValue(this.type);\n    itemValue.Meta = this.Meta;\n    itemValue.UseTimes = this.UseTimes;\n    itemValue.Quality = this.Quality;\n    itemValue.SelectedAmmoTypeIndex = this.SelectedAmmoTypeIndex;\n    itemValue.Modifications = new ItemValue[this.Modifications.Length];\n    for (int index = 0; index < this.Modifications.Length; ++index)\n      itemValue.Modifications[index] = this.Modifications[index] != null ? this.Modifications[index].Clone() : (ItemValue) null;\n    if (this.Metadata != null)\n    {\n      itemValue.Metadata = new Dictionary<string, TypedMetadataValue>();\n      foreach (KeyValuePair<string, TypedMetadataValue> keyValuePair in this.Metadata)\n        itemValue.Metadata.Add(keyValuePair.Key, keyValuePair.Value?.Clone());\n    }\n    itemValue.CosmeticMods = new ItemValue[this.CosmeticMods.Length];\n    for (int index = 0; index < this.CosmeticMods.Length; ++index)\n      itemValue.CosmeticMods[index] = this.CosmeticMods[index] != null ? this.CosmeticMods[index].Clone() : (ItemValue) null;"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 586,
+          "line_end": 630,
+          "start": null,
+          "end": null,
+          "text": "foreach (KeyValuePair<string, TypedMetadataValue> keyValuePair in this.Metadata)\n        itemValue.Metadata.Add(keyValuePair.Key, keyValuePair.Value?.Clone());\n    }\n    itemValue.CosmeticMods = new ItemValue[this.CosmeticMods.Length];\n    for (int index = 0; index < this.CosmeticMods.Length; ++index)\n      itemValue.CosmeticMods[index] = this.CosmeticMods[index] != null ? this.CosmeticMods[index].Clone() : (ItemValue) null;\n    itemValue.Activated = this.Activated;\n    if (itemValue.type == 0)\n      this.Seed = (ushort) 0;\n    itemValue.Seed = this.Seed;\n    itemValue.TextureFullArray = this.TextureFullArray;\n    return itemValue;\n  }\n\n  public bool IsEmpty() => this.type == 0;\n\n  public BlockValue ToBlockValue()\n  {\n    if (this.type >= Block.ItemsStartHere)\n      return BlockValue.Air;\n    return new BlockValue() { type = this.type };\n  }\n\n  public void ReadOld(BinaryReader _br)\n  {\n  }\n\n  public static ItemValue ReadOrNull(BinaryReader _br)\n  {\n    byte version = _br.ReadByte();\n    if (version == (byte) 0)\n      return (ItemValue) null;\n    ItemValue itemValue = new ItemValue();\n    itemValue.ReadData(_br, (int) version);\n    return itemValue;\n  }\n\n  public void Read(BinaryReader _br)\n  {\n    byte version = _br.ReadByte();\n    if (version == (byte) 0)\n      this.type = 0;\n    else\n      this.ReadData(_br, (int) version);\n  }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 625,
+          "line_end": 669,
+          "start": null,
+          "end": null,
+          "text": "byte version = _br.ReadByte();\n    if (version == (byte) 0)\n      this.type = 0;\n    else\n      this.ReadData(_br, (int) version);\n  }\n\n  [PublicizedFrom(EAccessModifier.Private)]\n  public void ReadData(BinaryReader _br, int version)\n  {\n    int num1 = 0;\n    if (version >= 8)\n      num1 = (int) _br.ReadByte();\n    this.type = (int) _br.ReadUInt16();\n    if ((num1 & 1) > 0)\n      this.type += Block.ItemsStartHere;\n    if (version < 8 && this.type >= 32768 /*0x8000*/)\n      this.type += 32768 /*0x8000*/;\n    this.UseTimes = version <= 5 ? (float) _br.ReadUInt16() : _br.ReadSingle();\n    this.Quality = _br.ReadUInt16();\n    this.Meta = (int) _br.ReadUInt16();\n    if (this.Meta >= (int) ushort.MaxValue)\n      this.Meta = -1;\n    if (version > 6)\n    {\n      int num2 = (int) _br.ReadByte();\n      for (int index = 0; index < num2; ++index)\n        this.SetMetadata(_br.ReadString(), TypedMetadataValue.Read(_br));\n    }\n    if ((version > 4 || this.HasQuality) && !(this.ItemClass is ItemClassModifier))\n    {\n      byte length1 = _br.ReadByte();\n      this.Modifications = new ItemValue[(int) length1];\n      if (length1 != (byte) 0)\n      {\n        for (int index = 0; index < (int) length1; ++index)\n        {\n          if (_br.ReadBoolean())\n          {\n            this.Modifications[index] = new ItemValue();\n            this.Modifications[index].Read(_br);\n          }\n          else\n            this.Modifications[index] = ItemValue.None.Clone();\n        }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 664,
+          "line_end": 708,
+          "start": null,
+          "end": null,
+          "text": "this.Modifications[index] = new ItemValue();\n            this.Modifications[index].Read(_br);\n          }\n          else\n            this.Modifications[index] = ItemValue.None.Clone();\n        }\n      }\n      byte length2 = _br.ReadByte();\n      this.CosmeticMods = new ItemValue[(int) length2];\n      if (length2 != (byte) 0)\n      {\n        for (int index = 0; index < (int) length2; ++index)\n        {\n          if (_br.ReadBoolean())\n          {\n            this.CosmeticMods[index] = new ItemValue();\n            this.CosmeticMods[index].Read(_br);\n          }\n          else\n            this.CosmeticMods[index] = ItemValue.None.Clone();\n        }\n      }\n    }\n    if (version > 1)\n      this.Activated = _br.ReadByte();\n    if (version > 2)\n      this.SelectedAmmoTypeIndex = _br.ReadByte();\n    if (version > 3)\n    {\n      this.Seed = _br.ReadUInt16();\n      if (this.type == 0)\n        this.Seed = (ushort) 0;\n    }\n    if (version <= 8)\n      return;\n    if (_br.ReadBoolean())\n      this.TextureFullArray.Read(_br);\n    else\n      this.TextureFullArray.Fill(0L);\n  }\n\n  public static void Write(ItemValue _iv, BinaryWriter _bw)\n  {\n    if (_iv == null)\n      _bw.Write((byte) 0);"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 703,
+          "line_end": 747,
+          "start": null,
+          "end": null,
+          "text": "}\n\n  public static void Write(ItemValue _iv, BinaryWriter _bw)\n  {\n    if (_iv == null)\n      _bw.Write((byte) 0);\n    else\n      _iv.Write(_bw);\n  }\n\n  public void Write(BinaryWriter _bw)\n  {\n    if (this.IsEmpty())\n    {\n      _bw.Write((byte) 0);\n    }\n    else\n    {\n      _bw.Write((byte) 9);\n      int type = this.type;\n      byte num = 0;\n      if (this.type >= Block.ItemsStartHere)\n      {\n        num = (byte) 1;\n        type -= Block.ItemsStartHere;\n      }\n      _bw.Write(num);\n      _bw.Write((ushort) type);\n      _bw.Write(this.UseTimes);\n      _bw.Write(this.Quality);\n      _bw.Write((ushort) this.Meta);\n      int count = this.Metadata != null ? this.Metadata.Count : 0;\n      _bw.Write((byte) count);\n      if (this.Metadata != null)\n      {\n        foreach (string key in this.Metadata.Keys)\n        {\n          if (this.Metadata[key]?.GetValue() != null)\n          {\n            _bw.Write(key);\n            TypedMetadataValue.Write(this.Metadata[key], _bw);\n          }\n        }\n      }\n      if (!(this.ItemClass is ItemClassModifier))"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 742,
+          "line_end": 786,
+          "start": null,
+          "end": null,
+          "text": "_bw.Write(key);\n            TypedMetadataValue.Write(this.Metadata[key], _bw);\n          }\n        }\n      }\n      if (!(this.ItemClass is ItemClassModifier))\n      {\n        _bw.Write((byte) this.Modifications.Length);\n        for (int index = 0; index < this.Modifications.Length; ++index)\n        {\n          bool flag = this.Modifications[index] != null && !this.Modifications[index].IsEmpty();\n          _bw.Write(flag);\n          if (flag)\n            this.Modifications[index].Write(_bw);\n        }\n        _bw.Write((byte) this.CosmeticMods.Length);\n        for (int index = 0; index < this.CosmeticMods.Length; ++index)\n        {\n          bool flag = this.CosmeticMods[index] != null && !this.CosmeticMods[index].IsEmpty();\n          _bw.Write(flag);\n          if (flag)\n            this.CosmeticMods[index].Write(_bw);\n        }\n      }\n      _bw.Write(this.Activated);\n      _bw.Write(this.SelectedAmmoTypeIndex);\n      if (this.type == 0)\n        this.Seed = (ushort) 0;\n      _bw.Write(this.Seed);\n      if (this.TextureFullArray.IsDefault)\n      {\n        _bw.Write(false);\n      }\n      else\n      {\n        _bw.Write(true);\n        this.TextureFullArray.Write(_bw);\n      }\n      ItemClass itemClass = ItemClass.list[this.type];\n      if (itemClass == null)\n      {\n        if (this.type == 0)\n          return;\n        Log.Error(\"No ItemClass entry for type \" + this.type.ToString());\n      }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 781,
+          "line_end": 825,
+          "start": null,
+          "end": null,
+          "text": "if (itemClass == null)\n      {\n        if (this.type == 0)\n          return;\n        Log.Error(\"No ItemClass entry for type \" + this.type.ToString());\n      }\n      else\n        (!itemClass.IsBlock() ? ItemClass.nameIdMapping : Block.nameIdMapping)?.AddMapping(this.type, itemClass.Name);\n    }\n  }\n\n  public bool Equals(ItemValue _other)\n  {\n    return _other != null && _other.type == this.type && (double) _other.UseTimes == (double) this.UseTimes && _other.Meta == this.Meta && (int) _other.Seed == (int) this.Seed && (int) _other.Quality == (int) this.Quality && (int) _other.SelectedAmmoTypeIndex == (int) this.SelectedAmmoTypeIndex && (int) _other.Activated == (int) this.Activated && ItemValue.Equals(_other.Metadata, this.Metadata) && ItemValue.Equals(_other.CosmeticMods, this.CosmeticMods) && ItemValue.Equals(_other.Modifications, this.Modifications);\n  }\n\n  public override bool Equals(object _other)\n  {\n    return _other is ItemValue && this.Equals((ItemValue) _other);\n  }\n\n  public bool EqualsExceptUseTimesAndAmmo(ItemValue _other)\n  {\n    if (_other == null)\n      return false;\n    bool flag = this.ItemClass != null && this.ItemClass.Actions != null && this.ItemClass.Actions.Length != 0 && this.ItemClass.Actions[0] is ItemActionRanged;\n    return _other.type == this.type && (flag || _other.Meta == this.Meta) && (int) _other.Seed == (int) this.Seed && (int) _other.Quality == (int) this.Quality && (int) _other.SelectedAmmoTypeIndex == (int) this.SelectedAmmoTypeIndex && (int) _other.Activated == (int) this.Activated && ItemValue.Equals(_other.Metadata, this.Metadata) && ItemValue.Equals(_other.CosmeticMods, this.CosmeticMods) && ItemValue.Equals(_other.Modifications, this.Modifications);\n  }\n\n  public static bool Equals(ItemValue[] _a, ItemValue[] _b)\n  {\n    if (_a == null && _b == null)\n      return true;\n    if (_a == null || _b == null || _a.Length != _b.Length)\n      return false;\n    if (_a.Length == 0)\n      return true;\n    for (int index = 0; index < _a.Length; ++index)\n    {\n      if ((_a[index] != null || _b[index] != null) && (_a[index] == null || _b[index] == null || !_a[index].Equals(_b[index])))\n        return false;\n    }\n    return true;\n  }"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 820,
+          "line_end": 864,
+          "start": null,
+          "end": null,
+          "text": "if ((_a[index] != null || _b[index] != null) && (_a[index] == null || _b[index] == null || !_a[index].Equals(_b[index])))\n        return false;\n    }\n    return true;\n  }\n\n  public static bool Equals(object[] _a, object[] _b)\n  {\n    return _a is ItemValue[] && _b is ItemValue[] && ItemValue.Equals((ItemValue[]) _a, (ItemValue[]) _b);\n  }\n\n  public static bool Equals(\n    Dictionary<string, TypedMetadataValue> _a,\n    Dictionary<string, TypedMetadataValue> _b)\n  {\n    if (_a == null && _b == null)\n      return true;\n    if (_a == null || _b == null || _a.Count != _b.Count)\n      return false;\n    if (_a.Count == 0)\n      return true;\n    foreach (string key in _a.Keys)\n    {\n      if (!_b.ContainsKey(key) || !_a[key].Equals((object) _b[key]))\n        return false;\n    }\n    return true;\n  }\n\n  public override int GetHashCode() => this.type;\n\n  public int GetItemId() => this.type - Block.ItemsStartHere;\n\n  public int GetItemOrBlockId()\n  {\n    return this.type < Block.ItemsStartHere ? this.type : this.type - Block.ItemsStartHere;\n  }\n\n  public override string ToString()\n  {\n    return $\"{(this.type >= Block.ItemsStartHere ? \"item=\" + (this.type - Block.ItemsStartHere).ToString() : \"block=\" + this.type.ToString())} m={this.Meta.ToString()} ut={this.UseTimes.ToString()}\";\n  }\n\n  public string GetPropertyOverride(string _propertyName, string _originalValue)\n  {"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 859,
+          "line_end": 900,
+          "start": null,
+          "end": null,
+          "text": "{\n    return $\"{(this.type >= Block.ItemsStartHere ? \"item=\" + (this.type - Block.ItemsStartHere).ToString() : \"block=\" + this.type.ToString())} m={this.Meta.ToString()} ut={this.UseTimes.ToString()}\";\n  }\n\n  public string GetPropertyOverride(string _propertyName, string _originalValue)\n  {\n    if (this.Modifications.Length == 0 && this.CosmeticMods.Length == 0)\n      return _originalValue;\n    string propertyOverride = \"\";\n    string itemName = this.ItemClass.GetItemName();\n    for (int index = 0; index < this.Modifications.Length; ++index)\n    {\n      ItemValue modification = this.Modifications[index];\n      if (modification != null && modification.ItemClass is ItemClassModifier itemClass && itemClass.GetPropertyOverride(_propertyName, itemName, ref propertyOverride))\n        return propertyOverride;\n    }\n    propertyOverride = \"\";\n    for (int index = 0; index < this.CosmeticMods.Length; ++index)\n    {\n      ItemValue cosmeticMod = this.CosmeticMods[index];\n      if (cosmeticMod != null && cosmeticMod.ItemClass is ItemClassModifier itemClass && itemClass.GetPropertyOverride(_propertyName, itemName, ref propertyOverride))\n        return propertyOverride;\n    }\n    return _originalValue;\n  }\n\n  public bool HasMods()\n  {\n    for (int index = 0; index < this.Modifications.Length; ++index)\n    {\n      ItemValue modification = this.Modifications[index];\n      if (modification != null && !modification.IsEmpty())\n        return true;\n    }\n    return false;\n  }\n\n  [PublicizedFrom(EAccessModifier.Private)]\n  static ItemValue()\n  {\n  }\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    },
+    {
+      "source_id": "S10",
+      "file": "code/Planet Crafter/Assembly-CSharp/SpaceCraft/MultiplayerJoinCodeMenu.cs",
+      "sha256": "7cd4de06c21429dc89ac6818144cedf3397d95ad3f8a09acbe9692c7f9cdee13",
+      "pages": [],
+      "indexed_records": [
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 0,
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 1,
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 2,
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 3,
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null
+        },
+        {
+          "kind": "source_code",
+          "page": null,
+          "chunk_index": 4,
+          "line_start": 157,
+          "line_end": 174,
+          "start": null,
+          "end": null
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "source_code",
+          "line_start": 1,
+          "line_end": 45,
+          "start": null,
+          "end": null,
+          "text": "// Decompiled with JetBrains decompiler\n// Type: SpaceCraft.MultiplayerJoinCodeMenu\n// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null\n// MVID: 520DCD8F-2C13-4A99-B871-44C7AD40BCC1\n// Assembly location: E:\\Steam\\steamapps\\common\\The Planet Crafter\\Planet Crafter_Data\\Managed\\Assembly-CSharp.dll\n\nusing System;\nusing System.Collections;\nusing System.Threading.Tasks;\nusing TMPro;\nusing UnityEngine;\nusing UnityEngine.InputSystem;\n\n#nullable disable\nnamespace SpaceCraft;\n\npublic class MultiplayerJoinCodeMenu : MonoBehaviour\n{\n  public TMP_InputField code;\n  public SaveFilesSelector saveFileSelector;\n  public PopupDisplayer joinErrorPopup;\n  public TMP_Text joinButtonText;\n  public RadialLoadingIconDisplayer loadingIconDisplayer;\n  public InputActionAsset inputMap;\n  private bool isJoining;\n\n  private void Start()\n  {\n    this.code.characterLimit = 15;\n    this.isJoining = false;\n  }\n\n  public void Join() => this.Join(this.code.text.Trim());\n\n  public void Join(string inviteCode)\n  {\n    if (string.IsNullOrEmpty(inviteCode) || this.isJoining)\n      return;\n    this.StartCoroutine(this.JoinRoutine(inviteCode));\n  }\n\n  private IEnumerator JoinRoutine(string codeValue)\n  {\n    MultiplayerJoinCodeMenu multiplayerJoinCodeMenu = this;\n    multiplayerJoinCodeMenu.StartLoadingIcon();"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 40,
+          "line_end": 84,
+          "start": null,
+          "end": null,
+          "text": "}\n\n  private IEnumerator JoinRoutine(string codeValue)\n  {\n    MultiplayerJoinCodeMenu multiplayerJoinCodeMenu = this;\n    multiplayerJoinCodeMenu.StartLoadingIcon();\n    if (GamePlatform.IsGDK && !PlayFabManager.Instance.IsLoggedIn)\n    {\n      bool loggedIn = false;\n      yield return (object) multiplayerJoinCodeMenu.StartCoroutine(PlayFabManager.Instance.EnsureLoggedInCoroutine((Action<bool>) (success => loggedIn = success)));\n      if (!loggedIn)\n      {\n        multiplayerJoinCodeMenu.ShowJoinErrorPopup(Localization.GetLocalizedString(\"MENU_Network_Error\"));\n        yield break;\n      }\n    }\n    if (GamePlatform.IsGDK || GamePlatform.IsPS5)\n    {\n      if (!InternetConnectivity.Instance.IsOnline)\n      {\n        multiplayerJoinCodeMenu.ShowJoinErrorPopup(Localization.GetLocalizedString(\"MULTIPLAYER_Join_Invite_Code_No_Internet_Connection\"));\n        yield break;\n      }\n      INetworkBackend networkBackend = NetworkBackendProvider.GetPlatformBackend();\n      if (networkBackend == null)\n      {\n        multiplayerJoinCodeMenu.ShowJoinErrorPopup(Localization.GetLocalizedString(\"MENU_Network_Error\"));\n        yield break;\n      }\n      codeValue = codeValue.ToUpperInvariant();\n      Task<MultiplayerAccessResult> multiplayerAccessTask = networkBackend.CheckMultiplayerAccess();\n      yield return (object) new WaitUntil((Func<bool>) (() => multiplayerAccessTask.IsCompleted));\n      MultiplayerAccessResult result1 = multiplayerAccessTask.Result;\n      if (result1 == null || result1.BlockReason != MultiplayerBlockReason.None)\n      {\n        MultiplayerBlockReason? blockReason = result1?.BlockReason;\n        string localizedString;\n        if (blockReason.HasValue)\n        {\n          switch (blockReason.GetValueOrDefault())\n          {\n            case MultiplayerBlockReason.NoMultiplayerPrivileges:\n              localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_No_Multiplayer_Privilege\");\n              goto label_15;\n            case MultiplayerBlockReason.NotSignedIntoPlatformAccount:"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 79,
+          "line_end": 123,
+          "start": null,
+          "end": null,
+          "text": "switch (blockReason.GetValueOrDefault())\n          {\n            case MultiplayerBlockReason.NoMultiplayerPrivileges:\n              localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_No_Multiplayer_Privilege\");\n              goto label_15;\n            case MultiplayerBlockReason.NotSignedIntoPlatformAccount:\n              localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_Sign_Into_Platform_Account\");\n              goto label_15;\n          }\n        }\n        localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_No_Multiplayer_Privilege\");\nlabel_15:\n        string message = localizedString;\n        multiplayerJoinCodeMenu.ShowJoinErrorPopup(message);\n        yield break;\n      }\n      Task<SessionJoinabilityResult> sessionJoinableTask = networkBackend.CheckSessionJoinabilityAsync(codeValue);\n      yield return (object) new WaitUntil((Func<bool>) (() => sessionJoinableTask.IsCompleted));\n      SessionJoinabilityResult result2 = sessionJoinableTask.Result;\n      if (result2 == null || result2.Status != SessionJoinabilityStatus.Joinable)\n      {\n        SessionJoinabilityStatus? status = result2?.Status;\n        string localizedString;\n        if (status.HasValue)\n        {\n          switch (status.GetValueOrDefault())\n          {\n            case SessionJoinabilityStatus.NotFound:\n              localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_Not_Existing_Invite_Code\");\n              goto label_25;\n            case SessionJoinabilityStatus.MaxPlayersReached:\n              localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_Game_Session_Full\");\n              goto label_25;\n            case SessionJoinabilityStatus.PlayerBlocked:\n              localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_Player_Blocked\");\n              goto label_25;\n            case SessionJoinabilityStatus.PlanetSwitch:\n              localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_Game_Temporarily_Not_Joinable\");\n              goto label_25;\n            case SessionJoinabilityStatus.NotJoinable:\n              localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_Game_Temporarily_Not_Joinable\");\n              goto label_25;\n          }\n        }\n        localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_Game_Temporarily_Not_Joinable\");"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 118,
+          "line_end": 162,
+          "start": null,
+          "end": null,
+          "text": "case SessionJoinabilityStatus.NotJoinable:\n              localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_Game_Temporarily_Not_Joinable\");\n              goto label_25;\n          }\n        }\n        localizedString = Localization.GetLocalizedString(\"MULTIPLAYER_Game_Temporarily_Not_Joinable\");\nlabel_25:\n        string message = localizedString;\n        multiplayerJoinCodeMenu.ShowJoinErrorPopup(message);\n        yield break;\n      }\n      networkBackend = (INetworkBackend) null;\n    }\n    try\n    {\n      SavedDataHandler manager = Managers.GetManager<SavedDataHandler>();\n      manager.ParseConnectionString(codeValue);\n      manager.onlineGame = true;\n      multiplayerJoinCodeMenu.saveFileSelector.SelectedSaveFile(\"\");\n      multiplayerJoinCodeMenu.StopLoadingIcon();\n    }\n    catch (Exception ex)\n    {\n      Debug.LogException(ex);\n      multiplayerJoinCodeMenu.ShowJoinErrorPopup(Localization.GetLocalizedString(\"MENU_Network_Error\"));\n    }\n  }\n\n  private void ShowJoinErrorPopup(string message, float duration = 5f)\n  {\n    this.joinErrorPopup.Pop(new PopupData((Sprite) null, message, duration));\n    this.StopLoadingIcon();\n    CanvasLoading.Instance.Toggle(false);\n  }\n\n  private void StartLoadingIcon()\n  {\n    this.isJoining = true;\n    this.joinErrorPopup.HideNow();\n    this.joinButtonText.gameObject.SetActive(false);\n    this.loadingIconDisplayer.gameObject.SetActive(true);\n    this.loadingIconDisplayer.StartLoading();\n  }\n\n  private void StopLoadingIcon()"
+        },
+        {
+          "kind": "source_code",
+          "line_start": 157,
+          "line_end": 174,
+          "start": null,
+          "end": null,
+          "text": "this.joinButtonText.gameObject.SetActive(false);\n    this.loadingIconDisplayer.gameObject.SetActive(true);\n    this.loadingIconDisplayer.StartLoading();\n  }\n\n  private void StopLoadingIcon()\n  {\n    if (this.loadingIconDisplayer.gameObject.activeSelf)\n    {\n      this.loadingIconDisplayer.gameObject.SetActive(false);\n      this.joinButtonText.gameObject.SetActive(true);\n      this.loadingIconDisplayer.StopLoading();\n    }\n    this.isJoining = false;\n    UIInputController.EnableInput();\n    this.inputMap.Enable();\n  }\n}"
+        }
+      ],
+      "extraction": "indexed_excerpt"
+    }
+  ]
+}

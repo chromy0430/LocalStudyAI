@@ -1,0 +1,39 @@
+{
+  "name": "localstudyai-studio-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8514 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 8514 --strictPort"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.15",
+    "@astryxdesign/theme-butter": "0.7.15",
+    "@astryxdesign/theme-chocolate": "0.7.15",
+    "@astryxdesign/theme-gothic": "0.7.15",
+    "@astryxdesign/theme-matcha": "0.7.15",
+    "@astryxdesign/theme-neutral": "0.7.15",
+    "@astryxdesign/theme-stone": "0.7.15",
+    "@astryxdesign/theme-y2k": "0.7.15",
+    "@fontsource/albert-sans": "5.3.0",
+    "@fontsource/crimson-text": "5.3.0",
+    "@fontsource/dm-sans": "5.3.0",
+    "@fontsource/figtree": "5.3.0",
+    "@fontsource/fraunces": "5.3.0",
+    "@fontsource/fustat": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/manufacturing-consent": "5.3.0",
+    "@fontsource/montserrat": "5.3.0",
+    "@fontsource/outfit": "5.3.0",
+    "@fontsource/playwrite-us-trad": "5.3.0",
+    "@fontsource/poppins": "5.3.0",
+    "@fontsource/sarina": "5.3.0",
+    "@stylexjs/stylex": "0.19.2",
+    "lucide-react": "1.72.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.3.8"
+  }
+}

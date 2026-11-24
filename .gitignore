@@ -17,3 +17,4 @@ pdfs/*
 
 models/*
 !models/.gitkeep
+*.bin

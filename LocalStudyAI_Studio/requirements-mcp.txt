@@ -1,0 +1,6 @@
+# Optional MCP interface for the existing LocalStudyAI app.
+mcp>=1.20,<2
+
+# Optional BookForge practical PDF export.
+markdown-it-py>=3,<5
+PyMuPDF>=1.24,<2
