@@ -9,7 +9,7 @@ import {
   Check,
   X,
 } from 'lucide-react';
-import {get} from './api.js';
+import {get, post} from './api.js';
 
 export default function Library({onGoIndexing, onQuestion}) {
   const [query, setQuery] = useState('');
@@ -57,12 +57,9 @@ export default function Library({onGoIndexing, onQuestion}) {
     try {
       const form = new FormData();
       items.forEach((f) => form.append('files', f));
-      const res = await fetch('/api/library/upload', {
-        method: 'POST',
-        body: form,
+      const result = await post('/api/library/upload', form, {
+        fallback: '파일 업로드에 실패했습니다.',
       });
-      const result = await res.json();
-      if (!res.ok) throw Error(result.error || '파일 업로드에 실패했습니다.');
       setUploadNote(
         `${result.count}개 파일을 저장했습니다. 임베딩 탭에서 증분 임베딩을 실행하면 검색에 반영됩니다.`,
       );

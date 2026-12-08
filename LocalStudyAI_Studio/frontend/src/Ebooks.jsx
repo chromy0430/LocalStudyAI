@@ -11,7 +11,7 @@ import {
   LayoutTemplate,
   X,
 } from 'lucide-react';
-import {get} from './api.js';
+import {get, post as apiPost} from './api.js';
 import './ebooks.css';
 
 const empty = {title: '', subtitle: '', author: '', editor: '', publisher: ''};
@@ -25,16 +25,8 @@ const fields = [
 const pick = (book) =>
   Object.fromEntries(fields.map(([key]) => [key, book?.[key] || '']));
 
-async function post(path, data = {}) {
-  const response = await fetch(path, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(data),
-  });
-  const result = await response.json();
-  if (!response.ok) throw Error(result.error || '전자책 작업에 실패했습니다.');
-  return result;
-}
+const post = (path, data = {}) =>
+  apiPost(path, data, {fallback: '전자책 작업에 실패했습니다.'});
 
 export function parsePages(text) {
   const result = new Set();

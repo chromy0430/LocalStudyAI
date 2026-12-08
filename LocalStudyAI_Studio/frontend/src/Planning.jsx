@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Plus, Save, Sparkles, Download, Upload, FileText} from 'lucide-react';
-import {get} from './api.js';
+import {get, post} from './api.js';
 
 export default function Planning({
   provider,
@@ -56,13 +56,11 @@ export default function Planning({
     setBusy(importJson ? 'JSON 기획서를 가져오는 중...' : '새 기획서를 만드는 중...');
     setNotice('');
     try {
-      const res = await fetch('/api/planning', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(importJson ? {import_json: importJson} : {}),
-      });
-      const created = await res.json();
-      if (!res.ok) throw Error(created.error || '기획서를 생성하지 못했습니다.');
+      const created = await post(
+        '/api/planning',
+        importJson ? {import_json: importJson} : {},
+        {fallback: '기획서를 생성하지 못했습니다.'},
+      );
       await refreshList();
       setDoc(created);
       setActiveSecId(created.sections?.[0]?.id || '');
@@ -81,13 +79,9 @@ export default function Planning({
     setBusy('리비전을 저장하는 중...');
     setNotice('');
     try {
-      const res = await fetch(`/api/planning/${doc.id}/save`, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(doc),
+      const saved = await post(`/api/planning/${doc.id}/save`, doc, {
+        fallback: '저장에 실패했습니다.',
       });
-      const saved = await res.json();
-      if (!res.ok) throw Error(saved.error || '저장에 실패했습니다.');
       setDoc(saved);
       setDirty(false);
       await refreshList();
@@ -105,13 +99,11 @@ export default function Planning({
     setNotice('');
     try {
       if (dirty) await saveDoc();
-      const res = await fetch(`/api/planning/${doc.id}/outline`, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({outline: outlineText}),
-      });
-      const updated = await res.json();
-      if (!res.ok) throw Error(updated.error || '목차 적용에 실패했습니다.');
+      const updated = await post(
+        `/api/planning/${doc.id}/outline`,
+        {outline: outlineText},
+        {fallback: '목차 적용에 실패했습니다.'},
+      );
       setDoc(updated);
       setActiveSecId(updated.sections?.[0]?.id || '');
       setOutlineOpen(false);
@@ -134,25 +126,15 @@ export default function Planning({
     setNotice('');
     try {
       if (dirty) {
-        const sRes = await fetch(`/api/planning/${doc.id}/save`, {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify(doc),
+        await post(`/api/planning/${doc.id}/save`, doc, {
+          fallback: '저장 중 오류가 발생했습니다.',
         });
-        if (!sRes.ok) throw Error('저장 중 오류가 발생했습니다.');
       }
-      const res = await fetch(`/api/planning/${doc.id}/generate`, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-          mode,
-          section_id: activeSecId,
-          provider,
-          model,
-        }),
-      });
-      const updated = await res.json();
-      if (!res.ok) throw Error(updated.error || 'AI 생성에 실패했습니다.');
+      const updated = await post(
+        `/api/planning/${doc.id}/generate`,
+        {mode, section_id: activeSecId, provider, model},
+        {fallback: 'AI 생성에 실패했습니다.'},
+      );
       setDoc(updated);
       setDirty(false);
       setNotice(

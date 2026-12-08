@@ -5,7 +5,7 @@ import subprocess
 import sys
 import uuid
 from datetime import datetime
-from .common import ROOT, JOBS_DIR, atomic_json, read_json
+from .common import ROOT, JOBS_DIR, atomic_json, read_json, terminate_process_tree
 
 JOB_FILE=JOBS_DIR/'active_job.json'
 
@@ -78,21 +78,7 @@ def cancel_job():
     if not pid:
         return {'cancelled': False, 'message': '작업 프로세스 정보를 찾을 수 없습니다.'}
     try:
-        import psutil
-        proc = psutil.Process(pid)
-        children = proc.children(recursive=True)
-        for child in children:
-            try:
-                child.terminate()
-            except (psutil.NoSuchProcess, psutil.AccessDenied):
-                pass
-        proc.terminate()
-        _, alive = psutil.wait_procs([proc, *children], timeout=5)
-        for left in alive:
-            try:
-                left.kill()
-            except (psutil.NoSuchProcess, psutil.AccessDenied):
-                pass
+        terminate_process_tree(pid, timeout=5.0, force_kill=False)
     except Exception as exc:
         raise RuntimeError(f'임베딩 작업을 중지하지 못했습니다: {exc}') from exc
 

@@ -12,7 +12,8 @@ from starlette.responses import JSONResponse, StreamingResponse, FileResponse, R
 from starlette.routing import Route, Mount
 from starlette.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
-from .experts import EXPERTS
+from .common import VIDEO_EXTS, provider_label
+from .experts import EXPERTS, resolve_expert
 from .providers import installed_models, available_gemini_models, make_prompt, stream_answer
 from .credentials import get_gemini_api_key
 from . import web_search
@@ -79,8 +80,7 @@ def validated(data):
     if data.get('search_mode', 'hybrid') not in ('hybrid', 'semantic', 'keyword'):
         raise ValueError('검색 방식이 올바르지 않습니다.')
     data['search_mode'] = data.get('search_mode', 'hybrid')
-    if data.get('expert', next(iter(EXPERTS))) not in EXPERTS:
-        raise ValueError('작업 모드가 올바르지 않습니다.')
+    data['expert'] = resolve_expert(data.get('expert'))
     if data.get('provider', 'ollama') not in ('ollama', 'gemini'):
         raise ValueError('제공자가 올바르지 않습니다.')
     if not isinstance(data.get('types', []), list) or any(t not in ('pdf', 'video', 'code', 'document') for t in data.get('types', [])):
@@ -184,13 +184,13 @@ def events(payload):
             model = payload.get('model', '')
             if model not in models(provider)['models']:
                 raise ValueError('실제 조회된 답변 모델을 선택해 주세요.')
-            expert = payload.get('expert', next(iter(EXPERTS)))
+            expert = resolve_expert(payload.get('expert'))
             system, user = make_prompt(question, hits, hits, expert, payload.get('attachment', ''))
             key = get_gemini_api_key() if provider == 'gemini' else ''
             from .media import reference_images
             images, labels = reference_images(hits, hits, maximum=2)
             user += '\n' + '\n'.join(labels)
-            for text in stream_answer('Gemini API' if provider == 'gemini' else 'Ollama (로컬)',
+            for text in stream_answer(provider_label(provider),
                                       model, system, user, images, gemini_key=key, history=history):
                 yield event('delta', text=text)
         else:
@@ -214,33 +214,44 @@ async def chat(request):
 
 
 async def source_preview(request):
-    from .common import within_root
     from .media import find_preview
     try:
-        rel=request.query_params.get('file','')
-        rows=web_search.corpus().records
-        row=next(r for r in rows if r.get('file')==rel and str(r.get('page',''))==request.query_params.get('page',''))
-        preview=find_preview(row,rows)
-        if not preview:raise ValueError()
-        path=Path(preview).resolve()
+        rel = request.query_params.get('file', '')
+        page_str = request.query_params.get('page', '')
+        corpus_obj = web_search.corpus()
+        rows = corpus_obj.records
+        preview_lookup = getattr(corpus_obj, 'preview_lookup', None)
+        if preview_lookup is not None:
+            row = preview_lookup.get((rel, page_str))
+            if row is None:
+                raise StopIteration()
+        else:
+            row = next(r for r in rows if r.get('file') == rel and str(r.get('page', '')) == page_str)
+        preview = find_preview(row, rows)
+        if not preview:
+            raise ValueError()
+        path = Path(preview).resolve()
         from .common import ROOT
-        if not path.is_relative_to(ROOT):raise ValueError()
+        if not path.is_relative_to(ROOT):
+            raise ValueError()
         return FileResponse(path)
-    except (ValueError,StopIteration):return JSONResponse({'error':'원본 페이지 미리보기가 없습니다.'},status_code=404)
-
-
-_VIDEO_EXTS = {'.mp4', '.mkv', '.mov', '.m4v', '.webm'}
+    except (ValueError, StopIteration):
+        return JSONResponse({'error': '원본 페이지 미리보기가 없습니다.'}, status_code=404)
 
 
 def _registered_video_path(rel: str) -> Path:
     from .common import within_root
     if not rel:
         raise ValueError('파일 경로가 비어 있습니다.')
-    rows = web_search.corpus().records
-    if not any(r.get('file') == rel and r.get('kind') in ('video', 'audio', 'transcript') for r in rows):
+    corpus_obj = web_search.corpus()
+    video_files = getattr(corpus_obj, 'video_files', None)
+    if video_files is not None:
+        if rel not in video_files:
+            raise ValueError('인덱스에 등록되지 않은 영상입니다.')
+    elif not any(r.get('file') == rel and r.get('kind') in ('video', 'audio', 'transcript') for r in corpus_obj.records):
         raise ValueError('인덱스에 등록되지 않은 영상입니다.')
     path = within_root(rel)
-    if path.suffix.lower() not in _VIDEO_EXTS or not path.is_file():
+    if path.suffix.lower() not in VIDEO_EXTS or not path.is_file():
         raise ValueError('지원하지 않거나 존재하지 않는 영상 파일입니다.')
     return path
 

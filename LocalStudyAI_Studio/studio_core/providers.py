@@ -1,6 +1,6 @@
 from __future__ import annotations
 from collections.abc import Iterator
-from .experts import BASE_SYSTEM, EXPERTS
+from .experts import BASE_SYSTEM, EXPERTS, resolve_expert
 from .search import related_text, source_description
 
 PROVIDERS = ('Ollama (로컬)', 'Gemini API')
@@ -64,7 +64,7 @@ def available_gemini_models(api_key):
 
 
 def make_prompt(question: str, matches: list[dict], all_records: list[dict], expert: str, attachment: str=''):
-    spec = EXPERTS[expert]
+    spec = EXPERTS[resolve_expert(expert)]
     context = []
     for i, item in enumerate(matches, 1):
         text = related_text(item, all_records)

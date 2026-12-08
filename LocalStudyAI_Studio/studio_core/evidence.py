@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from .common import ROOT
+from .common import ROOT, terminate_process_tree
 from .search import related_text
 from .index_lock import index_lock
 
@@ -59,14 +59,7 @@ def review_evidence(question,matches,all_records,timeout=240):
         except subprocess.TimeoutExpired:
             # Windows venv launchers may own another Python process. Stop the
             # complete owned tree so a timeout cannot leak a loaded 4B model.
-            import psutil
-            try:
-                children=psutil.Process(proc.pid).children(recursive=True)
-            except psutil.NoSuchProcess:
-                children=[]
-            for child in reversed(children):
-                try: child.kill()
-                except psutil.NoSuchProcess: pass
-            proc.kill(); proc.communicate()
+            terminate_process_tree(proc.pid, timeout=0, force_kill=True)
+            proc.communicate()
             raise RuntimeError('Xevn 검토 시간이 초과되어 기존 검색 결과를 유지합니다.') from None
 

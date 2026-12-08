@@ -1,22 +1,22 @@
 """Local ebook HTTP routes. All index operations are read-only."""
-import json
 from starlette.routing import Route
-from starlette.responses import JSONResponse,FileResponse,Response
+from starlette.responses import JSONResponse, FileResponse, Response
 from starlette.concurrency import run_in_threadpool
-from . import ebooks,ebook_sources,ebook_metadata,ebook_workspace
+from . import ebooks, ebook_sources, ebook_metadata, ebook_workspace
+from .http_utils import read_json_dict, run_json
 
 
-async def guarded(operation,*args):
-    try:return JSONResponse(await run_in_threadpool(operation,*args))
-    except (ValueError,RuntimeError,TypeError,KeyError) as exc:return JSONResponse({'error':str(exc)},status_code=400)
-    except Exception:return JSONResponse({'error':'전자책 작업을 완료하지 못했습니다. 원본 자료는 변경하지 않았습니다.'},status_code=500)
+async def guarded(operation, *args):
+    return await run_json(
+        operation,
+        *args,
+        error_status=400,
+        fallback_error='전자책 작업을 완료하지 못했습니다. 원본 자료는 변경하지 않았습니다.',
+    )
 
 
 async def payload(request):
-    if int(request.headers.get('content-length','0'))>1500000:raise ValueError('요청이 너무 큽니다.')
-    data=await request.json()
-    if not isinstance(data,dict):raise ValueError('올바른 요청이 아닙니다.')
-    return data
+    return await read_json_dict(request, max_bytes=1500000, error='올바른 요청이 아닙니다.')
 
 
 async def books(request):

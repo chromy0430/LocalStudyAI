@@ -38,18 +38,28 @@ import {
   loadConversations,
   saveConversations,
 } from './preferences.js';
-import {get, chat} from './api.js';
+import {get, post, chat} from './api.js';
 import {SourcePanel, CodeExample, RichText, sourceLabel} from './Content.jsx';
-import Library from './Library.jsx';
-import ContextEditor from './ContextEditor.jsx';
 import example from './example.json';
 import './style.css';
 import './app.css';
 
+const Library = React.lazy(() => import('./Library.jsx'));
+const ContextEditor = React.lazy(() => import('./ContextEditor.jsx'));
 const Ebooks = React.lazy(() => import('./Ebooks.jsx'));
 const Indexing = React.lazy(() => import('./Indexing.jsx'));
 const Planning = React.lazy(() => import('./Planning.jsx'));
 const Settings = React.lazy(() => import('./Settings.jsx'));
+
+function LazyToolView({label, children}) {
+  return (
+    <main id="main-content" className="tool-page">
+      <React.Suspense fallback={<div className="tool-loading">{label}</div>}>
+        {children}
+      </React.Suspense>
+    </main>
+  );
+}
 
 const sample = {
   ...example.sources[0],
@@ -111,21 +121,20 @@ function App() {
   const [sourcesOpen, setSourcesOpen] = useState(() => innerWidth > 980);
   const [settings, setSettings] = useState(false);
 
-  const [conversations, setConversations] = useState(() => {
-    const saved = loadConversations(storage);
-    return [exampleChat, ...saved];
-  });
-  const [active, setActive] = useState(() => {
-    const saved = loadConversations(storage);
-    return saved.length ? saved[saved.length - 1].id : 'example';
-  });
+  const [initialConvs] = useState(() => loadConversations(storage));
+  const [conversations, setConversations] = useState(() => [
+    exampleChat,
+    ...initialConvs,
+  ]);
+  const [active, setActive] = useState(() =>
+    initialConvs.length ? initialConvs[initialConvs.length - 1].id : 'example',
+  );
   const [activeTurnId, setActiveTurnId] = useState(null);
   const [historyFilter, setHistoryFilter] = useState('');
   const [question, setQuestion] = useState('');
   const [selected, setSelected] = useState(() => {
-    const saved = loadConversations(storage);
-    if (saved.length) {
-      const lastTurn = saved[saved.length - 1].turns.at(-1);
+    if (initialConvs.length) {
+      const lastTurn = initialConvs[initialConvs.length - 1].turns.at(-1);
       return lastTurn?.sources?.[0] || null;
     }
     return sample;
@@ -185,7 +194,11 @@ function App() {
     get('/api/bootstrap')
       .then((data) => {
         setConfig(data);
-        setExpert((cur) => cur || data.experts[0]?.value || '');
+        setExpert((cur) =>
+          data.experts.some((x) => x.value === cur)
+            ? cur
+            : data.experts[0]?.value || '',
+        );
       })
       .catch(() =>
         setToast('앱 서버에 연결할 수 없습니다. 실행 상태를 확인해 주세요.'),
@@ -282,13 +295,9 @@ function App() {
     setLoginBusy(true);
     setLoginError('');
     try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({token: loginToken}),
+      await post('/api/auth/login', {token: loginToken}, {
+        fallback: '로그인에 실패했습니다.',
       });
-      const result = await res.json();
-      if (!res.ok) throw Error(result.error || '로그인에 실패했습니다.');
       setLoginToken('');
       setAuthState({checked: true, authEnabled: true, authenticated: true});
     } catch (err) {
@@ -299,7 +308,7 @@ function App() {
   }
 
   async function handleLogout() {
-    await fetch('/api/auth/logout', {method: 'POST'}).catch(() => {});
+    await post('/api/auth/logout').catch(() => {});
     setAuthState({checked: true, authEnabled: true, authenticated: false});
   }
 
@@ -752,84 +761,52 @@ function App() {
         )}
 
         {page === 'ebooks' ? (
-          <main id="main-content" className="tool-page">
-            <React.Suspense
-              fallback={
-                <p className="ebook-empty" style={{padding: '36px 48px'}}>
-                  전자책 작업공간을 준비하는 중...
-                </p>
-              }
-            >
-              <Ebooks
-                state={ebookState}
-                setState={setEbookState}
-                provider={provider}
-                setProvider={setProvider}
-                model={model}
-                setModel={setModel}
-                models={models}
-                modelStatus={modelStatus}
-              />
-            </React.Suspense>
-          </main>
+          <LazyToolView label="전자책 작업공간을 준비하는 중...">
+            <Ebooks
+              state={ebookState}
+              setState={setEbookState}
+              provider={provider}
+              setProvider={setProvider}
+              model={model}
+              setModel={setModel}
+              models={models}
+              modelStatus={modelStatus}
+            />
+          </LazyToolView>
         ) : page === 'embedding' ? (
-          <main id="main-content" className="tool-page">
-            <React.Suspense
-              fallback={
-                <p className="ebook-empty" style={{padding: '36px 48px'}}>
-                  임베딩 관리 화면을 여는 중...
-                </p>
-              }
-            >
-              <Indexing onError={setToast} />
-            </React.Suspense>
-          </main>
+          <LazyToolView label="임베딩 관리 화면을 여는 중...">
+            <Indexing onError={setToast} />
+          </LazyToolView>
         ) : page === 'planning' ? (
-          <main id="main-content" className="tool-page">
-            <React.Suspense
-              fallback={
-                <p className="ebook-empty" style={{padding: '36px 48px'}}>
-                  기획서 편집기를 여는 중...
-                </p>
-              }
-            >
-              <Planning
-                provider={provider}
-                setProvider={setProvider}
-                model={model}
-                setModel={setModel}
-                models={models}
-                modelStatus={modelStatus}
-                onError={setToast}
-              />
-            </React.Suspense>
-          </main>
+          <LazyToolView label="기획서 편집기를 여는 중...">
+            <Planning
+              provider={provider}
+              setProvider={setProvider}
+              model={model}
+              setModel={setModel}
+              models={models}
+              modelStatus={modelStatus}
+              onError={setToast}
+            />
+          </LazyToolView>
         ) : page === 'settings' ? (
-          <main id="main-content" className="tool-page">
-            <React.Suspense
-              fallback={
-                <p className="ebook-empty" style={{padding: '36px 48px'}}>
-                  설정 화면을 여는 중...
-                </p>
-              }
-            >
-              <Settings
-                onModelsInvalidated={() => setModelRefresh((n) => n + 1)}
-                onError={setToast}
-              />
-            </React.Suspense>
-          </main>
+          <LazyToolView label="설정 화면을 여는 중...">
+            <Settings
+              onModelsInvalidated={() => setModelRefresh((n) => n + 1)}
+              onError={setToast}
+            />
+          </LazyToolView>
         ) : page === 'experts' ? (
-          <main id="main-content" className="tool-page">
+          <LazyToolView label="전문가 자료 편집기를 여는 중...">
             <ContextEditor
               value={extraContext}
               onChange={setExtraContext}
               onQuestion={() => navigate('chat')}
               onError={setToast}
             />
-          </main>
+          </LazyToolView>
         ) : page === 'library' ? (
-          <main id="main-content" className="tool-page">
+          <LazyToolView label="자료실 탐색기를 여는 중...">
             <Library
               onGoIndexing={() => navigate('embedding')}
               onQuestion={(file) => {
@@ -841,7 +818,7 @@ function App() {
                 setToast('선택한 파일을 검색 대상으로 지정했습니다.');
               }}
             />
-          </main>
+          </LazyToolView>
         ) : (
           <>
             <main id="main-content" className="reading-sheet" ref={scrollArea}>

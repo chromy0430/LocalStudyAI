@@ -5,13 +5,13 @@ from collections import Counter
 import os
 from pathlib import Path
 import re
-from urllib.parse import quote
 
 from starlette.concurrency import run_in_threadpool
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
 from . import common, credentials, experts, jobs, planning, providers, web_search
+from .http_utils import attachment_headers, read_json_dict, run_json
 from .planning_pdf import export_pdf
 
 
@@ -120,28 +120,25 @@ def _indexing_snapshot():
 
 
 async def indexing_status(request):
-    try:
-        return JSONResponse(await run_in_threadpool(_indexing_snapshot))
-    except Exception:
-        return JSONResponse({'error': '임베딩 상태를 조회하지 못했습니다.'}, status_code=500)
+    return await run_json(_indexing_snapshot, fallback_error='임베딩 상태를 조회하지 못했습니다.')
 
 
 async def indexing_start(request):
     try:
-        data = await request.json()
-        category = data.get('category', 'all') if isinstance(data, dict) else 'all'
-        job = await run_in_threadpool(jobs.start_job, 'studio', category)
-        return JSONResponse(job)
-    except (ValueError, RuntimeError, FileNotFoundError) as exc:
-        return JSONResponse({'error': str(exc)}, status_code=400)
+        data = await read_json_dict(request)
+    except (ValueError, TypeError):
+        data = {}
+    category = data.get('category', 'all')
+    return await run_json(
+        jobs.start_job,
+        'studio',
+        category,
+        caught=(ValueError, RuntimeError, FileNotFoundError),
+    )
 
 
 async def indexing_cancel(request):
-    try:
-        result = await run_in_threadpool(jobs.cancel_job)
-        return JSONResponse(result)
-    except RuntimeError as exc:
-        return JSONResponse({'error': str(exc)}, status_code=400)
+    return await run_json(jobs.cancel_job, caught=(RuntimeError,))
 
 
 def _load_plan(doc_id: str) -> dict:
@@ -172,147 +169,134 @@ def _list_plans() -> dict:
 
 
 async def planning_list(request):
-    return JSONResponse(await run_in_threadpool(_list_plans))
+    return await run_json(_list_plans)
 
 
 async def planning_create(request):
     try:
-        data = await request.json()
-        if not isinstance(data, dict):
-            raise ValueError('올바른 요청 형식이 아닙니다.')
-
-        def _create():
-            if data.get('import_json'):
-                doc = planning.import_document(str(data['import_json']).encode('utf-8'))
-            else:
-                doc = planning.new_document()
-                for field in ('title', 'version', 'author', 'genre', 'platform', 'idea', 'confirmed'):
-                    if isinstance(data.get(field), str) and data[field].strip():
-                        doc[field] = data[field].strip()
-                planning.validate_document(doc)
-            planning.save_document(_projects_dir(), doc)
-            return doc
-
-        return JSONResponse(await run_in_threadpool(_create))
+        data = await read_json_dict(request, error='올바른 요청 형식이 아닙니다.')
     except (ValueError, TypeError) as exc:
         return JSONResponse({'error': str(exc)}, status_code=400)
 
+    def _create():
+        if data.get('import_json'):
+            doc = planning.import_document(str(data['import_json']).encode('utf-8'))
+        else:
+            doc = planning.new_document()
+            for field in ('title', 'version', 'author', 'genre', 'platform', 'idea', 'confirmed'):
+                if isinstance(data.get(field), str) and data[field].strip():
+                    doc[field] = data[field].strip()
+            planning.validate_document(doc)
+        planning.save_document(_projects_dir(), doc)
+        return doc
+
+    return await run_json(_create, caught=(ValueError, TypeError))
+
 
 async def planning_detail(request):
-    try:
-        doc = await run_in_threadpool(_load_plan, request.path_params['doc_id'])
-        return JSONResponse(doc)
-    except ValueError as exc:
-        return JSONResponse({'error': str(exc)}, status_code=404)
+    return await run_json(_load_plan, request.path_params['doc_id'], error_status=404, caught=(ValueError,))
 
 
 async def planning_save(request):
     try:
-        data = await request.json()
+        data = await read_json_dict(request)
         doc_id = request.path_params['doc_id']
-        if not isinstance(data, dict) or data.get('id') != doc_id:
+        if data.get('id') != doc_id:
             raise ValueError('기획서 식별자가 일치하지 않습니다.')
-
-        def _save():
-            _load_plan(doc_id)
-            doc = planning.validate_document({**data, 'updated': planning.now()})
-            planning.save_document(_projects_dir(), doc)
-            return doc
-
-        return JSONResponse(await run_in_threadpool(_save))
     except (ValueError, TypeError) as exc:
         return JSONResponse({'error': str(exc)}, status_code=400)
+
+    def _save():
+        _load_plan(doc_id)
+        doc = planning.validate_document({**data, 'updated': planning.now()})
+        planning.save_document(_projects_dir(), doc)
+        return doc
+
+    return await run_json(_save, caught=(ValueError, TypeError))
 
 
 async def planning_outline(request):
     try:
-        data = await request.json()
-        doc_id = request.path_params['doc_id']
-        outline = data.get('outline', '') if isinstance(data, dict) else ''
+        data = await read_json_dict(request)
+        outline = data.get('outline', '')
         if not isinstance(outline, str):
             raise ValueError('목차 텍스트가 올바르지 않습니다.')
-
-        def _apply():
-            doc = _load_plan(doc_id)
-            planning.apply_outline(doc, outline)
-            planning.save_document(_projects_dir(), doc)
-            return doc
-
-        return JSONResponse(await run_in_threadpool(_apply))
     except (ValueError, TypeError) as exc:
         return JSONResponse({'error': str(exc)}, status_code=400)
+    doc_id = request.path_params['doc_id']
+
+    def _apply():
+        doc = _load_plan(doc_id)
+        planning.apply_outline(doc, outline)
+        planning.save_document(_projects_dir(), doc)
+        return doc
+
+    return await run_json(_apply, caught=(ValueError, TypeError))
 
 
 async def planning_generate(request):
     try:
-        data = await request.json()
+        data = await read_json_dict(request, error='요청 형식이 올바르지 않습니다.')
         doc_id = request.path_params['doc_id']
-        if not isinstance(data, dict):
-            raise ValueError('요청 형식이 올바르지 않습니다.')
         task = data.get('mode', 'section')
         section_id = data.get('section_id', '')
         provider = data.get('provider', 'ollama')
         model = data.get('model', '')
-        if provider not in ('ollama', 'gemini'):
-            raise ValueError('모델 제공자가 올바르지 않습니다.')
+        prov_label = common.provider_label(provider)
         if not isinstance(model, str) or not model.strip():
             raise ValueError('작성에 사용할 답변 모델을 먼저 선택하세요.')
-
-        def _run():
-            from . import web_api
-            if model not in web_api.models(provider)['models']:
-                raise ValueError('실제 조회된 답변 모델을 선택해 주세요.')
-            doc = _load_plan(doc_id)
-            target = None
-            if task == 'section':
-                target = next((s for s in doc['sections'] if s['id'] == section_id), None)
-                if target is None:
-                    raise ValueError('작성할 절을 찾을 수 없습니다.')
-            system, prompt = planning.planning_prompt(doc, task, target)
-            key = credentials.get_gemini_api_key() if provider == 'gemini' else ''
-            prov_label = 'Gemini API' if provider == 'gemini' else 'Ollama (로컬)'
-            text = ''.join(providers.stream_answer(prov_label, model, system, prompt, [], gemini_key=key))
-            if task == 'section':
-                planning.replace_body(doc, target, text, model)
-            elif task == 'outline':
-                planning.apply_outline(doc, text)
-            elif task == 'review':
-                doc['review'] = text.strip()
-                doc['updated'] = planning.now()
-            else:
-                raise ValueError('지원하지 않는 생성 작업입니다.')
-            planning.save_document(_projects_dir(), doc)
-            return doc
-
-        return JSONResponse(await run_in_threadpool(_run))
-    except (ValueError, RuntimeError, TypeError) as exc:
+    except (ValueError, TypeError) as exc:
         return JSONResponse({'error': str(exc)}, status_code=400)
+
+    def _run():
+        from . import web_api
+        if model not in web_api.models(provider)['models']:
+            raise ValueError('실제 조회된 답변 모델을 선택해 주세요.')
+        doc = _load_plan(doc_id)
+        target = None
+        if task == 'section':
+            target = next((s for s in doc['sections'] if s['id'] == section_id), None)
+            if target is None:
+                raise ValueError('작성할 절을 찾을 수 없습니다.')
+        system, prompt = planning.planning_prompt(doc, task, target)
+        key = credentials.get_gemini_api_key() if provider == 'gemini' else ''
+        text = ''.join(providers.stream_answer(prov_label, model, system, prompt, [], gemini_key=key))
+        if task == 'section':
+            planning.replace_body(doc, target, text, model)
+        elif task == 'outline':
+            planning.apply_outline(doc, text)
+        elif task == 'review':
+            doc['review'] = text.strip()
+            doc['updated'] = planning.now()
+        else:
+            raise ValueError('지원하지 않는 생성 작업입니다.')
+        planning.save_document(_projects_dir(), doc)
+        return doc
+
+    return await run_json(_run, caught=(ValueError, RuntimeError, TypeError))
 
 
 async def planning_export(request):
     try:
         doc = await run_in_threadpool(_load_plan, request.path_params['doc_id'])
         fmt = request.query_params.get('format', 'pdf')
-        safe_title = re.sub(r'[^\w\- 가-힣]', '_', doc['title']).strip() or 'gdd'
+        title = doc['title'] or 'gdd'
         if fmt == 'markdown':
-            payload = planning.document_markdown(doc).encode('utf-8')
             return Response(
-                payload,
+                planning.document_markdown(doc).encode('utf-8'),
                 media_type='text/markdown; charset=utf-8',
-                headers={'Content-Disposition': f"attachment; filename*=UTF-8''{quote(safe_title)}.md"},
+                headers=attachment_headers(title, 'md'),
             )
         if fmt == 'json':
-            payload = planning.encode_document(doc)
             return Response(
-                payload,
+                planning.encode_document(doc),
                 media_type='application/json; charset=utf-8',
-                headers={'Content-Disposition': f"attachment; filename*=UTF-8''{quote(safe_title)}.json"},
+                headers=attachment_headers(title, 'json'),
             )
-        payload = await run_in_threadpool(export_pdf, doc)
         return Response(
-            payload,
+            await run_in_threadpool(export_pdf, doc),
             media_type='application/pdf',
-            headers={'Content-Disposition': f"attachment; filename*=UTF-8''{quote(safe_title)}.pdf"},
+            headers=attachment_headers(title, 'pdf'),
         )
     except (ValueError, RuntimeError) as exc:
         return JSONResponse({'error': str(exc)}, status_code=400)

@@ -3,9 +3,9 @@ import gzip
 import json
 import os
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import numpy as np
-from .common import INDEX_DIR, STUDIO_DIR, ROOT, KINDS, read_json, within_root
+from .common import INDEX_DIR, STUDIO_DIR, ROOT, KINDS, kind_group, read_json, within_root
 from .storage import index_folders
 
 @dataclass
@@ -14,6 +14,29 @@ class Index:
     records: list[dict]
     sources: list[str]
     text_lookup: dict | None = None
+    catalog_files: list[str] | None = None
+    catalog_files_folded: list[str] | None = None
+    catalog_summary: dict | None = None
+    video_files: frozenset[str] | None = None
+    preview_lookup: dict | None = None
+    _kw_by_kind: dict | None = None
+
+    def keyword_buckets(self) -> dict[str, list[tuple[int, str, str, str]]]:
+        """Lazily group pre-lowercased haystacks and cached filename stems by record kind."""
+        if self._kw_by_kind is not None:
+            return self._kw_by_kind
+        buckets: dict[str, list[tuple[int, str, str, str]]] = {}
+        stem_cache: dict[str, str] = {}
+        for i, row in enumerate(self.records):
+            file_path = str(row.get('file', ''))
+            stem_folded = stem_cache.get(file_path)
+            if stem_folded is None:
+                stem_folded = PurePosixPath(file_path).stem.casefold()
+                stem_cache[file_path] = stem_folded
+            hay = f"{file_path} {str(row.get('text', ''))}".casefold()
+            buckets.setdefault(row.get('kind', ''), []).append((i, file_path, stem_folded, hay))
+        self._kw_by_kind = buckets
+        return buckets
 
 
 def candidate_id(record: dict):
@@ -54,9 +77,16 @@ class VectorBlocks:
             raise ValueError('기존 인덱스와 Studio 임베딩의 벡터 차원이 다릅니다')
         self.shape = (sum(len(keep) for _, keep in blocks), dimensions.pop())
         self._inv_norms = []
-        for vectors, _ in blocks:
-            inv = np.empty(len(vectors), dtype=np.float32)
-            for start in range(0, len(vectors), 8192):
+        self._is_full = []
+        for vectors, keep in blocks:
+            n = len(vectors)
+            is_full = (
+                len(keep) == n
+                and (n <= 1 or (int(keep[0]) == 0 and int(keep[-1]) == n - 1 and bool(np.all(keep[1:] > keep[:-1]))))
+            )
+            self._is_full.append(is_full)
+            inv = np.empty(n, dtype=np.float32)
+            for start in range(0, n, 8192):
                 block = np.asarray(vectors[start:start+8192], dtype=np.float32)
                 norms = np.sqrt(np.einsum('ij,ij->i', block, block))
                 inv[start:start+len(block)] = 1.0 / np.maximum(norms, 1e-8)
@@ -64,24 +94,54 @@ class VectorBlocks:
 
     def __matmul__(self, query):
         results = []
-        for (vectors, keep), inv in zip(self.blocks, self._inv_norms):
+        for (vectors, keep), inv, is_full in zip(self.blocks, self._inv_norms, self._is_full):
             scores = np.empty(len(vectors), dtype=np.float32)
             for start in range(0, len(vectors), 8192):
                 block = np.asarray(vectors[start:start+8192], dtype=np.float32)
                 scores[start:start+len(block)] = (block @ query) * inv[start:start+len(block)]
-            results.append(scores[keep])
-        return np.concatenate(results)
+            results.append(scores if is_full else scores[keep])
+        return results[0] if len(results) == 1 else np.concatenate(results)
 
 
-def _build_text_lookup(records: list[dict]) -> dict:
+def _build_index_caches(records: list[dict]) -> dict:
+    """Populate lookup tables, catalog lists, and summary counts in a single pass."""
     text_lookup = {}
+    docs, pdf, vid, sources = set(), set(), set(), set()
+    preview_lookup = {}
     for r in records:
-        if r.get('kind') in ('pdf_text', 'transcript') and r.get('text'):
+        kind = r.get('kind', '')
+        rel = r.get('file')
+        if kind in ('pdf_text', 'transcript') and r.get('text'):
             key = candidate_id(r)
             bucket = text_lookup.setdefault(key, [])
             if len(bucket) < 3:
                 bucket.append(str(r['text']))
-    return text_lookup
+        if rel:
+            docs.add(rel)
+            group = kind_group(kind)
+            if group == 'pdf':
+                pdf.add(rel)
+            elif group == 'video':
+                vid.add(rel)
+            else:
+                sources.add(rel)
+            if kind.startswith('pdf_') or r.get('page') is not None:
+                preview_lookup.setdefault((rel, str(r.get('page', ''))), r)
+    catalog_files = sorted(docs, key=str.casefold)
+    return {
+        'text_lookup': text_lookup,
+        'catalog_files': catalog_files,
+        'catalog_files_folded': [name.casefold() for name in catalog_files],
+        'catalog_summary': {
+            'items': len(records),
+            'files': len(docs),
+            'pdf': len(pdf),
+            'video': len(vid),
+            'text_code': len(sources),
+        },
+        'video_files': frozenset(vid),
+        'preview_lookup': preview_lookup,
+    }
 
 
 def load_combined() -> Index:
@@ -96,7 +156,7 @@ def load_combined() -> Index:
             vectors=VectorBlocks([(vectors, keep)]),
             records=rows,
             sources=['portable'] * len(rows),
-            text_lookup=_build_text_lookup(rows),
+            **_build_index_caches(rows),
         )
     layers=[]
     for folder in index_folders(INDEX_DIR, STUDIO_DIR):
@@ -134,7 +194,7 @@ def load_combined() -> Index:
         sources.extend([origin]*len(keep))
     if not blocks:
         raise ValueError('인덱스는 있지만 원본 파일을 찾을 수 없습니다')
-    return Index(vectors=VectorBlocks(blocks), records=records, sources=sources, text_lookup=_build_text_lookup(records))
+    return Index(vectors=VectorBlocks(blocks), records=records, sources=sources, **_build_index_caches(records))
 
 
 def search_index(index:Index,query_vec,allowed_kinds,k=6,source=None):
@@ -198,6 +258,8 @@ def source_description(r):
 
 
 def summarize_index(index):
+    if getattr(index, 'catalog_summary', None) is not None:
+        return dict(index.catalog_summary)
     docs={r['file'] for r in index.records if r.get('file')}
     pdf={r['file'] for r in index.records if r.get('kind','').startswith('pdf_')}
     vid={r['file'] for r in index.records if r.get('kind') in ('video','audio','transcript')}

@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {Play, Square, RefreshCw} from 'lucide-react';
-import {get} from './api.js';
+import {get, post} from './api.js';
 
 const DESCRIPTIONS = {
   pdf: 'PDF 본문 텍스트와 페이지 이미지',
@@ -40,13 +40,9 @@ export default function Indexing({onError}) {
   async function start(category) {
     setBusyAction(true);
     try {
-      const res = await fetch('/api/indexing/start', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({category}),
+      await post('/api/indexing/start', {category}, {
+        fallback: '임베딩 작업을 시작하지 못했습니다.',
       });
-      const result = await res.json();
-      if (!res.ok) throw Error(result.error || '임베딩 작업을 시작하지 못했습니다.');
       await refresh();
     } catch (e) {
       onError?.(e.message);
@@ -58,9 +54,9 @@ export default function Indexing({onError}) {
   async function cancel() {
     setBusyAction(true);
     try {
-      const res = await fetch('/api/indexing/cancel', {method: 'POST'});
-      const result = await res.json();
-      if (!res.ok) throw Error(result.error || '작업 중지에 실패했습니다.');
+      await post('/api/indexing/cancel', undefined, {
+        fallback: '작업 중지에 실패했습니다.',
+      });
       await refresh();
     } catch (e) {
       onError?.(e.message);

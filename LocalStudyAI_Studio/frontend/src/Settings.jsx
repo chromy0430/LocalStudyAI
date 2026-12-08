@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {KeyRound, Trash2, RefreshCw, ShieldCheck} from 'lucide-react';
-import {get} from './api.js';
+import {get, post} from './api.js';
 
 export default function Settings({onModelsInvalidated, onError}) {
   const [info, setInfo] = useState(null);
@@ -26,13 +26,9 @@ export default function Settings({onModelsInvalidated, onError}) {
     setBusy(true);
     setNotice('');
     try {
-      const res = await fetch('/api/settings/gemini-key', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({api_key: apiKey.trim()}),
+      await post('/api/settings/gemini-key', {api_key: apiKey.trim()}, {
+        fallback: 'API 키를 저장하지 못했습니다.',
       });
-      const result = await res.json();
-      if (!res.ok) throw Error(result.error || 'API 키를 저장하지 못했습니다.');
       setApiKey('');
       onModelsInvalidated?.();
       await refresh();
@@ -48,13 +44,9 @@ export default function Settings({onModelsInvalidated, onError}) {
     setBusy(true);
     setNotice('');
     try {
-      const res = await fetch('/api/settings/gemini-key', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({api_key: ''}),
+      await post('/api/settings/gemini-key', {api_key: ''}, {
+        fallback: 'API 키 삭제에 실패했습니다.',
       });
-      const result = await res.json();
-      if (!res.ok) throw Error(result.error || 'API 키 삭제에 실패했습니다.');
       onModelsInvalidated?.();
       await refresh();
       setNotice('Windows 보안 저장소의 Gemini API 키를 삭제했습니다.');
@@ -69,9 +61,9 @@ export default function Settings({onModelsInvalidated, onError}) {
     setBusy(true);
     setNotice('');
     try {
-      const res = await fetch('/api/settings/clear-cache', {method: 'POST'});
-      const result = await res.json();
-      if (!res.ok) throw Error(result.error || '캐시를 비우지 못했습니다.');
+      await post('/api/settings/clear-cache', undefined, {
+        fallback: '캐시를 비우지 못했습니다.',
+      });
       onModelsInvalidated?.();
       setNotice('검색 인덱스 및 모델 목록 메모리 캐시를 비웠습니다.');
     } catch (e) {

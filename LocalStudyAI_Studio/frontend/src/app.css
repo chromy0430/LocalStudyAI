@@ -7,6 +7,12 @@
   background-color: var(--bg-page);
 }
 
+.tool-loading {
+  padding: 36px 48px;
+  color: var(--text-muted);
+  font-size: var(--text-body);
+}
+
 .library-page,
 .context-editor,
 .native-tool-page {
