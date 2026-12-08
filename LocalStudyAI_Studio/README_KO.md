@@ -1,4 +1,4 @@
-# LocalStudyAI Studio 0.4 — 종류별 임베딩 버튼·증분 작업 분리
+# LocalStudyAI Studio 0.5 — 단일 포트 React 통합·하이브리드 RRF 검색·포터블 번들
 
 ## 무엇이 들어 있나요?
 
@@ -47,12 +47,12 @@ cd E:\LocalStudyAI
 ### 2. 답변 모델 목록 (자동 조회)
 
 - **로컬:** Ollama에서 실제로 설치된 Qwen, Gemma 4 모델만 표시합니다. 모델이 없으면 해당 메뉴에 빈 목록과 안내가 표시됩니다. 설치 여부는 `ollama list`로 확인하세요. 모델을 새로 다운받을 필요는 없습니다.
-- **Gemini:** 사이드바에서 API 키를 넣으면 `client.models.list()`를 호출해 **본인 키에서 사용 가능한 3.5 ~ 4의 `generateContent` 모델만 조회**합니다. `gemini-4-argon`, `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` 등이 접근 가능할 경우 표시됩니다. 2.5와 TTS/Live/이미지 생성 전용 모델은 제외합니다.
-- **모델 목록 갱신:** Gemini 드롭다운 위의 `Gemini 모델 목록 새로고침` 버튼을 누르세요. 조회 결과는 10분간 캐시됩니다.
+- **Gemini:** **설정** 탭에서 API 키를 저장하면 `client.models.list()`를 호출해 **본인 키에서 사용 가능한 3.5 ~ 4의 `generateContent` 모델만 조회**합니다. `gemini-4-argon`, `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` 등이 접근 가능할 경우 표시됩니다. 2.5와 TTS/Live/이미지 생성/임베딩/로보틱스 등 비채팅 모델은 자동 제외합니다.
+- **모델 목록 갱신:** 상단 **검색 및 모델 조건** 영역이나 **설정** 탭의 새로고침 버튼을 사용하세요. 조회 결과는 10분간 캐시됩니다.
 - AI 모델을 바꿔도 검색에 사용하는 EmbeddingGemma 2 벡터는 재사용합니다.
-- **Streamlit:** 이전 `use_container_width` 사용을 `width="stretch"`로 업데이트했으며, `streamlit>=1.49`가 필요합니다.
+- **단일 포트 기본 실행:** 기본 `studio_web.py`는 `8501` 단일 포트 React 화면만 실행하며 Streamlit 없이 동작합니다(레거시 보조 도구가 필요할 때만 `--legacy-tools` 옵션과 `streamlit>=1.49`를 사용하세요).
 
-Gemini를 사용하려면 사이드바에서 API 키를 입력한 뒤 **API 키 안전하게 저장** 버튼을 누르세요. 키는 Windows 자격 증명 관리자에 저장하며 일반 설정 JSON에 평문으로 기록하지 않습니다. 앱 재시작 후에도 재사용됩니다. 환경 변수 `GEMINI_API_KEY`가 있는 경우 환경 변수 키가 우선됩니다. Google API 답변을 선택하면 질문·검색 문단·이미지 일부가 Google 서버로 전송됩니다.
+Gemini를 사용하려면 **설정** 탭에서 API 키를 입력한 뒤 **API 키 안전하게 저장** 버튼을 누르세요. 키는 Windows 자격 증명 관리자에 저장하며 일반 설정 JSON에 평문으로 기록하지 않습니다. 앱 재시작 후에도 재사용됩니다. 환경 변수 `GEMINI_API_KEY`가 있는 경우 환경 변수 키가 우선됩니다. Google API 답변을 선택하면 질문·검색 문단·이미지 일부가 Google 서버로 전송됩니다.
 
 ### 3. 실행
 

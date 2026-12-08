@@ -1,19 +1,19 @@
 # LocalStudyAI Studio
 
-로컬 문서·코드·영상·음성 자료(17,500+ 건)를 로컬 임베딩(`EmbeddingGemma 2`)으로 색인하고, **Ollama 로컬 LLM**과 **Gemini API**를 연계하여 근거 기반 질의응답·기획서 PDF 자동 조판·Notion MCP 동기화·시험지 생성(`Exam Studio`)까지 수행하는 **React + Python 통합 업무 자동화 대시보드**입니다.
+로컬 문서·코드·영상·음성 자료(17,500+ 건)를 로컬 임베딩(`EmbeddingGemma 2`)으로 색인하고, **Ollama 로컬 LLM**과 **Gemini API**를 연계하여 근거 기반 하이브리드 검색·멀티턴 질의응답·기획서 PDF 자동 조판·Notion MCP 동기화·시험지 생성(`Exam Studio`)까지 수행하는 **단일 포트(`8501`) React + Python(Starlette/Uvicorn) 통합 워크벤치**입니다.
 
 ---
 
 ## 주요 화면 미리보기
 
-### 1. 메인 대시보드 (React + Astryx 7종 테마)
-왼쪽 작업 메뉴, 중앙 질의응답 및 코드·문서 뷰어, 오른쪽 원문 출처 인스펙터 패널로 구성되어 있으며 상단에서 7종 테마(Y2K, Neutral, Stone, Gothic, Matcha, Chocolate, Butter)와 라이트·다크 모드를 즉시 전환할 수 있습니다.
+### 1. 메인 대시보드 (React 단일 포트 통합 워크벤치)
+**Gallery Stone & Archival Cobalt** 디자인 시스템(`Pretendard` + `JetBrains Mono`) 기반으로 재구성한 단일 포트(`8501`) React 대시보드입니다. 기존 `8502` Streamlit `<iframe>` 보조 도구를 모두 제거하고 **자료 질문 · 자료실(인라인 다중 업로드) · 임베딩(증분 실행 및 안전 중지) · 기획서(GDD 편집·PDF 조판) · 전자책 · 전문가 자료 · 설정** 화면을 한 곳에서 제공하며, 상단에서 라이트·다크 모드를 즉시 전환할 수 있습니다.
 
-![LocalStudyAI Studio Main Dashboard (Y2K)](docs/images/studio-dashboard-y2k.png)
+![LocalStudyAI Studio Main Dashboard (Light)](docs/images/studio-dashboard-light.png)
 
-| 다크 모드 (Gothic 테마) | 라이트 모드 (Matcha 테마) |
+| 라이트 모드 (Gallery Stone) | 다크 모드 (Archival Ink) |
 | :---: | :---: |
-| ![Gothic Theme](docs/images/studio-dashboard-gothic.png) | ![Matcha Theme](docs/images/studio-dashboard-matcha.png) |
+| ![Light Mode](docs/images/studio-dashboard-light.png) | ![Dark Mode](docs/images/studio-dashboard-dark.png) |
 
 ---
 
@@ -42,17 +42,21 @@ PDF·스캔 이미지(한국어/영어 로컬 PP-OCRv5)·영상·유튜브 자�
 
 ## 핵심 아키텍처 및 기술적 특징
 
-1. **로컬 임베딩 전환을 통한 비용 절감 및 대용량 검색 최적화**
-   - 초기 프로토타입(`RAG_Design`)의 클라우드 API 임베딩 방식을 로컬 **`google/embeddinggemma-2`** 모델과 `mmap` 벡터 로더로 전환하여 API 호출 비용을 절감하고 **17,500여 건(20만+ 청크)** 규모의 멀티모달 자료(PDF 본문·이미지, 영상 프레임·음성·Whisper 자막, C#/C++/Python/Shader 코드) 검색 속도를 최적화했습니다.
-2. **SHA-256 변경 감지 및 체크포인트 기반 증분 인덱싱 자동화**
-   - 자료가 추가될 때 전체 인덱스를 재구축하지 않고, 파일의 SHA-256 해시와 수정 시각을 비교해 변경된 파일만 종류별(`pdf`, `video`, `code`, `text`) 백그라운드 프로세스로 증분 처리합니다. 작업 중단 시 페이지·구간 단위 체크포인트(`.npz`)부터 이어서 복구합니다.
-3. **멀티 프로바이더 연계 및 자격 증명 보안 관리**
-   - 동일한 로컬 벡터 DB 위에서 **Ollama 로컬 모델(`Qwen3-VL`, `Gemma 4`)** 과 **Google Gemini API**를 드롭다운으로 즉시 전환할 수 있습니다.
-   - API 키는 설정 파일에 평문으로 저장하지 않고 **Windows 자격 증명 관리자(`keyring`)** 를 통해 안전하게 보관합니다.
-4. **외부 워크플로우 자동화 (MCP 서버 + Notion + PDF 조판)**
-   - 16개의 MCP 도구를 제공하는 `localstudyai_mcp.py` 서버를 구축하여 외부 에이전트(Codex/Claude 등)에서 로컬 지식베이스 검색, 기획서 버전 저장, Notion 페이지 갱신, PDF 리포트 출력을 자동화했습니다.
-5. **단계별 회귀·어댑터 테스트를 통한 안정성 확보**
-   - 인덱스 무결성 보존, 읽기 전용 HTTP 어댑터 보안(루프백 Origin 검증, 경로 탐색 차단), 증분 인덱스 병합, MCP 입출력 등을 검증하는 **44개의 자동화 테스트**(회귀 35개 + HTTP 어댑터 9개)를 통과했습니다.
+1. **로컬 임베딩 · 벡터 노름 캐싱 · 하이브리드 RRF 검색 최적화**
+   - 로컬 **`google/embeddinggemma-2`** 모델과 `mmap` 벡터 로더에 **벡터 역노름(`_inv_norms`) 1회 캐싱** 및 **`O(1)` 본문 조회(`text_lookup`)**를 적용하여 **17,500여 건(20만+ 청크)** 규모의 멀티모달 자료 검색 지연을 최소화했습니다.
+   - 기본 검색 모드로 **의미 + 키워드(파일명 스템 가중치 포함) 하이브리드 RRF 검색**을 사용하며, 영상 자료 출처에서는 **타임스탬프 프레임 미리보기(`/api/video-frame`)** 및 **인라인 영상 재생(`/api/video`)**을 지원합니다.
+2. **단일 포트(`8501`) 통합 및 SHA-256 체크포인트 기반 증분 인덱싱**
+   - `8502` Streamlit `<iframe>` 의존을 제거하고 **자료실 다중 드래그 앤 드롭 업로드**, **임베딩 현황·유형별 실행 및 체크포인트 보존 안전 중지(`cancel_job`)**, **기획서 편집·PDF 조판**, **설정** 기능을 모두 `8501` React + Starlette REST API(`studio_http.py`)로 통합했습니다(`--legacy-tools` 옵션 유지).
+   - 파일의 SHA-256 해시와 수정 시각을 비교해 변경된 파일만 종류별(`pdf`, `video`, `code`, `text`)로 증분 처리하며, 중단 시 체크포인트(`.npz`)부터 복구합니다.
+3. **멀티턴 대화 문맥 유지, 프로바이더 관리 및 원격 접속 보안**
+   - **Ollama 로컬 모델(`Qwen3-VL`, `Gemma 4`)**과 **Google Gemini API**(TTS/Imagen/Veo/Live/Embedding 등 비채팅 모델 자동 필터링)를 즉시 전환하며, **멀티턴 후속 질문 문맥 유지**와 브라우저 `localStorage` 대화·모델 자동 저장을 지원합니다.
+   - Gemini API 키는 **Windows 자격 증명 관리자(`keyring`)**에 안전하게 저장하며, `LOCALSTUDY_AUTH_TOKEN` 설정 시 **HMAC-SHA256 HttpOnly 세션 쿠키 / Bearer 토큰 인증**으로 외부 접속을 보호합니다(`LOCALSTUDY_BIND_HOST` 지정 가능).
+4. **경량 포터블 인덱스 번들(`float16` + `gzip`) 지원**
+   - `export_portable_index.py`를 통해 기존 인덱스를 **`float16` `vectors.npy` + `records.json.gz`** 읽기 전용 포터블 번들로 내보내고 `LOCALSTUDY_PORTABLE_DIR` 환경 변수로 구동할 수 있습니다.
+5. **외부 워크플로우 자동화 (MCP 서버 + Notion + BookForge)**
+   - 16개의 MCP 도구를 제공하는 `localstudyai_mcp.py` 서버를 구축하여 외부 에이전트(Codex/Claude 등)에서 로컬 지식베이스 검색, 기획서 버전 저장, Notion 페이지 갱신, BookForge 전자책 및 PDF 리포트 출력을 자동화했습니다.
+6. **회귀·어댑터·통합 기능 검증 체계**
+   - 인덱스 무결성 보존, HTTP 어댑터 보안(루프백 검증, 경로 탐색 차단), 증분 병합, 업로드/임베딩 중지/기획서 조판/원격 인증/포터블 번들 로드 및 데스크톱·모바일 UI 동작을 자동화 스크립트와 브라우저 점검으로 검증합니다.
 
 ---
 
@@ -60,12 +64,13 @@ PDF·스캔 이미지(한국어/영어 로컬 PP-OCRv5)·영상·유튜브 자�
 
 ```text
 LocalStudyAI/
-├── LocalStudyAI_Studio/        # 메인 통합 웹앱 (React + Starlette/Uvicorn + Streamlit 도구)
-│   ├── frontend/               # React + Astryx 7종 테마 프론트엔드 소스
+├── LocalStudyAI_Studio/        # 메인 단일 포트 통합 웹앱 (React + Starlette/Uvicorn, http://127.0.0.1:8501)
+│   ├── frontend/               # React (Gallery Stone & Archival Cobalt, 라이트·다크 모드)
 │   ├── web/                    # 프론트엔드 프로덕션 빌드 자산
-│   ├── studio_core/            # 검색(mmap), 프로바이더, 기획서 PDF, MCP, 보안(keyring) 코어 모듈
-│   ├── studio_web.py           # 메인 웹 서버 및 내부 도구 런처 (http://127.0.0.1:8501)
+│   ├── studio_core/            # 검색(mmap·Hybrid RRF), 프로바이더, REST API(studio_http), 원격 인증, 기획서 PDF, MCP, keyring
+│   ├── studio_web.py           # 단일 포트 웹 서버 (--legacy-tools 보조 옵션 유지)
 │   ├── studio_indexer.py       # SHA-256 체크포인트 기반 종류별 증분 인덱서
+│   ├── export_portable_index.py # float16 + records.json.gz 포터블 인덱스 번들 생성기
 │   ├── localstudyai_mcp.py     # 공식 Python MCP SDK 기반 stdio 서버 (16개 도구)
 │   └── tests/                  # 회귀 및 HTTP 어댑터 자동화 테스트
 ├── ExamStudio/                 # OCR·영상 기반 시험지 PDF 자동 생성 독립 웹앱 (http://127.0.0.1:8520)
@@ -96,7 +101,19 @@ cd E:\LocalStudyAI
 # 개별 실행: --type pdf | video | code | text
 ```
 
-### 3. Exam Studio 실행
+### 3. 경량 포터블 인덱스 내보내기 및 원격 인증 실행 (선택)
+```powershell
+# float16 + gzip 읽기 전용 포터블 번들 생성
+.\.venv\Scripts\python.exe .\LocalStudyAI_Studio\export_portable_index.py --out .\portable_bundle
+
+# 포터블 번들 + 원격 접속 비밀번호 보호 활성화 실행
+$env:LOCALSTUDY_PORTABLE_DIR = "E:\LocalStudyAI\portable_bundle"
+$env:LOCALSTUDY_AUTH_TOKEN = "your-strong-passphrase"
+$env:LOCALSTUDY_BIND_HOST = "0.0.0.0"
+.\.venv\Scripts\python.exe .\LocalStudyAI_Studio\studio_web.py
+```
+
+### 4. Exam Studio 실행
 ```powershell
 cd E:\LocalStudyAI\ExamStudio
 .\START_EXAM_STUDIO.bat
@@ -107,10 +124,11 @@ cd E:\LocalStudyAI\ExamStudio
 
 ## 상세 문서
 
-- [Astryx React 대시보드 적용 및 검증 보고서](적용_보고서.md)
-- [LocalStudyAI Studio 상세 가이드](LocalStudyAI_Studio/README_KO.md)
+- [LocalStudyAI Studio 상세 가이드 (v0.5)](LocalStudyAI_Studio/README_KO.md)
+- [디자인 시스템 가이드 (DESIGN.md)](LocalStudyAI_Studio/frontend/DESIGN.md)
 - [기획서 자동 작성 및 한글 PDF 조판 가이드](LocalStudyAI_Studio/README_v044_기획서.md)
 - [LocalStudyAI MCP & Notion 자동화 가이드](LocalStudyAI_Studio/README_MCP.md)
 - [BookForge 전자책 자동 조판 모듈 안내](LocalStudyAI_Studio/BOOKFORGE_MCP.md)
 - [10,000+ 소스코드 환경 성능 최적화 노트](LocalStudyAI_Studio/README_v042_성능개선.md)
+- [초기 React 대시보드 적용 및 검증 보고서 (아카이브)](적용_보고서.md)
 - [Exam Studio 사용 및 검증 가이드](ExamStudio/README.md)
