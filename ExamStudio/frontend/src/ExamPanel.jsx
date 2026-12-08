@@ -20,7 +20,7 @@ export function ExamForm({selected,model,onStarted,onError,busy}){
     {!selected.length&&<p className="help">왼쪽 자료실에서 ‘출제 가능’ 자료를 선택하세요.</p>}</form></section>;
 }
 
-export function ExamResult({exam,onSaved,onError}){
+export function ExamResult({exam,sources,onSaved,onError}){
   const [answers,setAnswers]=useState(false),[preview,setPreview]=useState(false),[editing,setEditing]=useState(null);
   const base=`/api/exams/${exam.id}/pdf?rev=${encodeURIComponent(exam.updated||exam.created)}`;
   return <section className="exam-result"><div className="detail-title"><div><span className="meta">{exam.subject} · {exam.questions.length}문항 · {exam.paper}</span><h2>{exam.title}</h2></div></div>
@@ -28,7 +28,7 @@ export function ExamResult({exam,onSaved,onError}){
     <p className="help">{exam.review_status} · 각 문항의 근거를 펼쳐 원본 위치를 확인하세요.</p>
     {preview?<PdfPreview base={base}/>:<><label className="checkbox-label answer-toggle"><input type="checkbox" checked={answers} onChange={e=>setAnswers(e.target.checked)}/>정답과 해설 표시</label><div className="questions">{exam.questions.map((q,i)=><article className="question" key={i}><h3><span>{i+1}.</span>{q.stem}<small>[{q.points}점]</small></h3>{q.passage&&<div className="question-box">{q.passage}</div>}{q.statements.length>0&&<fieldset className="question-box"><legend>〈 보 기 〉</legend>{q.statements.map((x,j)=><p key={j}>{'ㄱㄴㄷㄹㅁ'[j]}. {x}</p>)}</fieldset>}{q.kind==='multiple_choice'?<ol className="choices">{q.choices.map((x,j)=><li key={j}><span>{'①②③④⑤'[j]}</span>{x}</li>)}</ol>:<div className="answer-line">답: __________________________________</div>}
     {answers&&<div className="answer-explanation"><strong>정답 {q.kind==='multiple_choice'?'①②③④⑤'[Number(q.answer)-1]:q.answer}</strong><p>{q.explanation}</p></div>}
-    <details className="evidence"><summary>출제 근거 · {q.evidence.title} · {position(q.evidence.locator)}</summary><blockquote>{q.evidence.quote}</blockquote><a className="text-link" target="_blank" rel="noreferrer" href={q.evidence.url?`${q.evidence.url}&t=${Math.floor(q.evidence.locator.start||0)}`:`/api/sources/${q.evidence.source_id}/original#page=${q.evidence.locator.page||1}`}>원본 확인<ExternalLink size={14}/></a></details>
+    <details className="evidence"><summary>출제 근거 · {q.evidence.title} · {position(q.evidence.locator)}</summary><blockquote>{q.evidence.quote}</blockquote>{(q.evidence.url||sources.some(s=>s.id===q.evidence.source_id))?<a className="text-link" target="_blank" rel="noreferrer" href={q.evidence.url?`${q.evidence.url}&t=${Math.floor(q.evidence.locator.start||0)}`:`/api/sources/${q.evidence.source_id}/original#page=${q.evidence.locator.page||1}`}>원본 확인<ExternalLink size={14}/></a>:<span className="help">원본 자료가 삭제되었습니다.</span>}</details>
     {editing===i?<QuestionEditor question={q} index={i} examId={exam.id} onSaved={onSaved} onClose={()=>setEditing(null)} onError={onError}/>:<button className="text-link edit-question" onClick={()=>setEditing(i)}>문항 · 정답 수정{q.edited?' (수정됨)':''}</button>}</article>)}</div></>}
   </section>;
 }

@@ -28,7 +28,9 @@ def test_two_page_reading_order_and_uncertainty():
                       {'text':f'오른쪽 문장 {i}','box':[1100,30+i*50,1900,60+i*50],'score':.6 if i==3 else .98}])
     groups=ocr.columns(lines,2000,1400)
     assert [g[0] for g in groups]==['왼쪽','오른쪽']
-    rows=ocr.make_segments(lines,2000,1400,{'page':1},'preview.jpg',0)
+    regions=[(name,group,0 if name=='왼쪽' else 960,1040 if name=='왼쪽' else 2000)
+             for name,group in groups]
+    rows=ocr.make_segments(regions,2000,1400,{'page':1},'preview.jpg',0)
     assert '오른쪽' not in rows[0]['text'] and '왼쪽' not in rows[-1]['text']
     assert rows[-1]['locator']['uncertain_lines']==['오른쪽 문장 3']
 

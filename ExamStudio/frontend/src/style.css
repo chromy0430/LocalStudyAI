@@ -27,5 +27,11 @@ label{font-size:13px;font-weight:600}input:not([type=checkbox]),textarea,select{
 [hidden]{display:none!important}.theme-picker{white-space:nowrap}.library-toggle{display:none}
 .edit-question{margin-top:15px}.question-editor{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);display:grid;gap:18px}.choice-editor{display:grid;gap:12px}.question-editor h3{font-weight:600}
 .pdf-preview>img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}.preview-pagination{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px;font-size:12px}.preview-pagination button{padding:7px 12px;border:1px solid var(--line);background:var(--soft);color:inherit;border-radius:var(--radius)}
-.recognition-options{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px}.recognition-options>label{flex:1;min-width:200px}.ocr-warning{font-size:12px;line-height:1.8;padding:12px 15px;background:var(--soft);border:1px solid var(--line);margin-bottom:14px;overflow-wrap:anywhere}
+.recognition-options{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px}.recognition-options>label{flex:1;min-width:220px}.ocr-warning{font-size:13px;line-height:1.75;padding:12px 15px;background:var(--soft);border:1px solid var(--line);margin-bottom:14px;overflow-wrap:anywhere}
+.gemini-key-field{min-width:280px}.gemini-key-row{display:flex;align-items:center;gap:10px;margin-top:7px}.gemini-key-row input{flex:1;min-width:180px;margin-top:0}
 @media(max-width:760px){.library-toggle{display:inline-flex;margin-left:auto}.library-top{gap:10px;margin-bottom:0}.library:not(.expanded)>:not(.library-top){display:none}.library.expanded .library-top{margin-bottom:14px}.library:not(.expanded){padding-top:16px;padding-bottom:16px}}
+
+.source-controls{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.source-controls button{white-space:nowrap}
+.source-row>button.remove-source{flex:0 0 30px;height:32px;display:grid;place-items:center;border-radius:4px;color:var(--muted)}
+.source-row>button.remove-source:hover,.source-row>button.remove-source:focus-visible{background:var(--color-background-surface);color:inherit}

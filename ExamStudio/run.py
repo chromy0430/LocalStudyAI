@@ -18,4 +18,4 @@ def ensure_local_models():
 
 if __name__=='__main__':
     ensure_local_models()
-    uvicorn.run(create_app(),host='127.0.0.1',port=8520,log_level='info')
+    uvicorn.run(create_app(),host='127.0.0.1',port=8520,log_level='info',access_log=False)

@@ -8,7 +8,7 @@ from starlette.routing import Route, Mount
 from starlette.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.base import BaseHTTPMiddleware
-from . import store, models, extract, jobs, exams, pdf
+from . import store, models, extract, jobs, exams, pdf, source_deletion
 
 MAX_UPLOAD = 100 * 1024 * 1024
 
@@ -35,11 +35,27 @@ async def payload(request):
 
 
 async def listing(request):
-    return await guarded(store.list_all)
+    return await guarded(lambda: {**store.list_all(), 'can_delete_sources': True})
 
 
 async def model_list(request):
-    return await guarded(lambda: {'models':models.catalog(),'embedding_model':models.EMBED_MODEL})
+    return await guarded(lambda: {
+        'models': models.catalog(),
+        'embedding_model': models.EMBED_MODEL,
+        'gemini_configured': models.has_gemini_key(),
+    })
+
+
+async def gemini_key(request):
+    try:
+        data = await payload(request)
+        key = data.get('api_key', '')
+        if not isinstance(key, str):
+            raise ValueError('올바른 키 형식이 아닙니다.')
+        saved = await run_in_threadpool(models.save_gemini_key, key)
+        return JSONResponse({'configured': saved})
+    except (ValueError, RuntimeError, TypeError) as exc:
+        return JSONResponse({'error': str(exc)}, status_code=400)
 
 
 def new_source(source_id, title, kind, path='', url=''):
@@ -95,6 +111,20 @@ async def add_text(request):
         return JSONResponse({'error':str(exc)},status_code=400)
 
 
+async def delete_sources(request):
+    source_id = request.path_params.get('source_id')
+    try:
+        ids = [source_id] if source_id else (await payload(request)).get('source_ids')
+        result = await run_in_threadpool(source_deletion.remove, ids, entire_library=source_id is None)
+        return JSONResponse(result)
+    except source_deletion.SourceConflict as exc:
+        return JSONResponse({'error':str(exc)}, status_code=409)
+    except KeyError:
+        return JSONResponse({'error':'이미 삭제된 자료입니다.'}, status_code=404)
+    except (TypeError, ValueError) as exc:
+        return JSONResponse({'error':str(exc)}, status_code=400)
+
+
 async def detail(request):
     source_id=request.path_params['source_id']
     return await guarded(lambda: {'source':store.source(source_id),
@@ -108,7 +138,7 @@ async def process(request):
         store.source(source_id)
         model=data.get('model','')
         method=data.get('method','ocr');rotation=data.get('rotation','auto')
-        if method not in ('ocr','vision') or rotation not in ('auto','0','90','180','270'):
+        if method not in ('ocr','ocr_fast','vision') or rotation not in ('auto','0','90','180','270'):
             raise ValueError('인식 방식과 사진 방향을 확인하세요.')
         if type(data.get('visual',True)) is not bool:
             raise ValueError('시각 자료 인식 설정이 올바르지 않습니다.')
@@ -164,7 +194,7 @@ async def create_exam(request):
         data=await payload(request)
         spec=await run_in_threadpool(exams.settings,data)
         exam_id=store.uid()
-        return JSONResponse(jobs.start('exam',exam_id,lambda report:exams.generate(exam_id,spec,report)))
+        return JSONResponse(jobs.start('exam',exam_id,lambda report:exams.generate(exam_id,spec,report),source_ids=spec['source_ids']))
     except (ValueError,RuntimeError,TypeError) as exc:
         return JSONResponse({'error':str(exc)},status_code=400)
 
@@ -203,9 +233,10 @@ async def lifespan(app):
 
 
 def create_app():
-    routes=[Route('/api/workspace',listing),Route('/api/models',model_list),
+    routes=[Route('/api/workspace',listing),Route('/api/models',model_list),Route('/api/gemini-key',gemini_key,methods=['POST']),
             Route('/api/upload',upload,methods=['POST']),Route('/api/sources',add_text,methods=['POST']),
-            Route('/api/sources/{source_id}',detail),Route('/api/sources/{source_id}/process',process,methods=['POST']),
+            Route('/api/sources',delete_sources,methods=['DELETE']),
+            Route('/api/sources/{source_id}',delete_sources,methods=['DELETE']),Route('/api/sources/{source_id}',detail),Route('/api/sources/{source_id}/process',process,methods=['POST']),
             Route('/api/sources/{source_id}/original',original),Route('/api/segments/{segment_id}',edit_segment,methods=['PATCH']),
             Route('/api/segments/{segment_id}/image',image),Route('/api/exams',create_exam,methods=['POST']),
             Route('/api/exams/{exam_id}',exam_detail,methods=['GET','PATCH']),Route('/api/exams/{exam_id}/pdf',export)]

@@ -183,3 +183,60 @@ def test_audio_decoder_uses_mono_16khz(workspace):
 def test_reversed_choice_pairs_are_duplicates_and_explanation_is_concise():
     assert exams.choice_key('산소와 포도당')==exams.choice_key('포도당과 산소')
     assert exams.concise_explanation('광합성은 에너지를 전환한다. 엽록체에서 일어난다. 이 문제는 생성되었다.')=='광합성은 에너지를 전환한다. 엽록체에서 일어난다.'
+
+
+def test_curved_baseline_joins_upward_slanted_korean_line():
+    from backend import ocr
+    # Simulate curved right-page bottom line where right tail sits higher than left head.
+    lines=[
+        {'text':'19. 남자','score':.99,'box':[120,520,240,552],
+         'poly':[[120,522],[240,510],[240,542],[120,554]]},
+        {'text':'친구가 선물을 사 주었습니다. (O)','score':.95,'box':[255,478,760,536],
+         'poly':[[255,508],[760,468],[760,500],[255,540]]},
+    ]
+    rows=ocr.reading_rows(lines)
+    assert len(rows)==1
+    assert rows[0]['text']=='19. 남자 친구가 선물을 사 주었습니다. (O)'
+
+
+def test_margin_folio_filter_removes_outer_page_numbers():
+    from backend import ocr
+    body=[{'text':f'{i}. 본문 학습 문장입니다.','score':.95,'box':[120,100+i*45,780,132+i*45]} for i in range(1,10)]
+    folios=[{'text':'148','score':.99,'box':[12,380,42,405]},
+            {'text':'복습7','score':.92,'box':[965,420,992,460]}]
+    kept=ocr.filter_margin_folios(body+folios,0,1000)
+    texts=[x['text'] for x in kept]
+    assert '148' not in texts and '복습7' not in texts
+    assert len(kept)==len(body)
+
+
+def test_vlm_refinement_accepts_character_fixes_and_rejects_hallucinations():
+    from backend import ocr_refine
+    assert ocr_refine.accept_refinement(
+        '17.⑦에 들어갈 알맞은 말을 고르세요.',
+        '17. ㉠에 들어갈 알맞은 말을 고르세요.',
+    )=='17. ㉠에 들어갈 알맞은 말을 고르세요.'
+    assert ocr_refine.accept_refinement(
+        '서울에서 대전7가지 2시간 걸려요',
+        '서울에서 대전까지 2시간 걸려요',
+    )=='서울에서 대전까지 2시간 걸려요'
+    # Reject changed question number or hallucinated long essay.
+    assert ocr_refine.accept_refinement('17. 알맞은 말을 고르세요.','18. 알맞은 말을 고르세요.') is None
+    assert ocr_refine.accept_refinement('13. 민수는 사과를 드렸어요.','완전히 다른 긴 설명 문장입니다. '*10) is None
+
+
+def test_spread_gutter_detection_distinguishes_two_pages_from_wide_line():
+    import numpy as np
+    from backend import ocr
+    spread=np.full((700,1200,3),240,dtype=np.uint8)
+    for y in range(120,600,36):
+        spread[y:y+8,100:520]=30
+        spread[y:y+8,680:1100]=30
+    cut=ocr.find_spread_gutter(spread)
+    assert cut is not None and 520<=cut<=680
+
+    continuous=np.full((700,1200,3),240,dtype=np.uint8)
+    for y in range(120,600,36):
+        continuous[y:y+8,100:1100]=30
+    assert ocr.find_spread_gutter(continuous) is None
+

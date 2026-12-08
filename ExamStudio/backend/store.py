@@ -44,6 +44,9 @@ def init():
           id TEXT PRIMARY KEY, source_id TEXT NOT NULL REFERENCES sources(id),
           position INTEGER NOT NULL, text TEXT NOT NULL, locator TEXT NOT NULL,
           image TEXT NOT NULL DEFAULT '', vector TEXT, embedding_model TEXT);
+        CREATE TABLE IF NOT EXISTS source_revisions (id TEXT PRIMARY KEY,source_id TEXT NOT NULL,created TEXT NOT NULL,snapshot TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS pending_source_cleanup (path TEXT PRIMARY KEY);
+        CREATE TABLE IF NOT EXISTS exam_job_sources (job_id TEXT NOT NULL,source_id TEXT NOT NULL,PRIMARY KEY(job_id,source_id));
         CREATE TABLE IF NOT EXISTS exams (
           id TEXT PRIMARY KEY, title TEXT NOT NULL, payload TEXT NOT NULL, created TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS jobs (
@@ -52,6 +55,9 @@ def init():
         ''')
         con.execute("UPDATE jobs SET state='error', message='앱이 종료되어 작업이 중단되었습니다. 다시 실행하세요.' WHERE state IN ('queued','running')")
         con.execute("UPDATE sources SET status='error', message='앱이 종료되어 처리가 중단되었습니다. 다시 처리하세요.' WHERE status='processing'")
+
+    from .source_deletion import clean_pending_files
+    clean_pending_files()
 
 
 def source(source_id):
@@ -86,7 +92,7 @@ def list_all():
                    'THEN 1 ELSE 0 END) AS stale_count FROM sources LEFT JOIN segments ON source_id=sources.id '
                    'GROUP BY sources.id ORDER BY created DESC',('%|'+EMBED_PROFILE,))]
         exams = [dict(r) for r in con.execute('SELECT id,title,created FROM exams ORDER BY created DESC')]
-        jobs = [dict(r) for r in con.execute('SELECT * FROM jobs ORDER BY created DESC LIMIT 20')]
+        jobs = [dict(r) for r in con.execute("SELECT * FROM jobs ORDER BY (state IN ('queued','running')) DESC, created DESC LIMIT 20")]
     for item in sources:
         stale=item.pop('stale_count')
         if item['status']=='ready' and (stale or not item['segment_count']):
@@ -101,7 +107,6 @@ def status(source_id, state, message=''):
 
 def save_segments(source_id, rows):
     with db() as con:
-        con.execute('CREATE TABLE IF NOT EXISTS source_revisions (id TEXT PRIMARY KEY,source_id TEXT NOT NULL,created TEXT NOT NULL,snapshot TEXT NOT NULL)')
         previous=[dict(r) for r in con.execute('SELECT * FROM segments WHERE source_id=?',(source_id,))]
         if previous:
             con.execute('INSERT INTO source_revisions VALUES (?,?,?,?)',

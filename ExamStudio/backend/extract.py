@@ -42,7 +42,7 @@ def pdf(path, source_id, model, visual, progress, method='ocr', rotation='auto')
             progress(f'PDF {i+1}/{len(document)}쪽을 읽는 중입니다.')
             text = page.get_text().strip()
             image = ''
-            if method=='ocr':
+            if method in ('ocr', 'ocr_fast'):
                 broken=text.count('\ufffd')/max(1,len(text))>.01 or bool(re.search(r'[\x00-\x08\x0b\x0e-\x1f]',text))
                 if len(text)>=40 and not broken:
                     formula=bool(re.search(r'[=∑∫√^²³₀₁₂₃]',text))
@@ -55,7 +55,7 @@ def pdf(path, source_id, model, visual, progress, method='ocr', rotation='auto')
                     from .ocr import transcribe
                     scale=min(3,3000/max(page.rect.width,page.rect.height))
                     rows.extend(transcribe(page.get_pixmap(matrix=pymupdf.Matrix(scale,scale)).tobytes('png'),
-                        source_id,{'page':i+1},progress,rotation))
+                        source_id,{'page':i+1},progress,rotation,model=model,refine=(method=='ocr')))
                 continue
             # Scans always require vision; no empty page silently counted as indexed.
             if visual or len(text) < 40:
@@ -135,9 +135,10 @@ def ingest(source_id, model, visual, progress, method='ocr', rotation='auto'):
     elif kind == 'pdf':
         rows = pdf(store.asset(source['path']), source_id, model, visual, progress,method,rotation)
     elif kind == 'image':
-        if method=='ocr':
+        if method in ('ocr', 'ocr_fast'):
             from .ocr import transcribe
-            rows=transcribe(store.asset(source['path']).read_bytes(),source_id,{'page':1},progress,rotation)
+            rows=transcribe(store.asset(source['path']).read_bytes(),source_id,{'page':1},progress,rotation,
+                            model=model,refine=(method=='ocr'))
         else:
             data, relative = picture(store.asset(source['path']).read_bytes(), source_id+'-'+store.uid())
             progress('사진의 시각 정보를 설명하는 중입니다. 생성된 설명은 검토가 필요합니다.')
@@ -152,6 +153,7 @@ def ingest(source_id, model, visual, progress, method='ocr', rotation='auto'):
         rows = chunks(text, {'mode': 'note'})
     if not rows:
         raise ValueError('읽을 수 있는 학습 내용을 찾지 못했습니다. 다른 자료나 직접 작성한 노트를 추가하세요.')
+    progress(f'추출한 문단 {len(rows)}개를 저장하는 중…')
     store.save_segments(source_id, rows)
     if any(r['locator'].get('mode') in ('korean_ocr','vision','sampled_frame','pdf_formula_review') for r in rows):
         store.status(source_id,'review','원문 인식이 끝났습니다. 내용을 확인한 후 임베딩하세요. 사진 속 필기와 선택 표시는 정답으로 확정하지 않습니다.')
