@@ -1,4 +1,5 @@
 from __future__ import annotations
+import gzip
 import json
 import os
 from dataclasses import dataclass
@@ -12,6 +13,7 @@ class Index:
     vectors: np.ndarray
     records: list[dict]
     sources: list[str]
+    text_lookup: dict | None = None
 
 
 def candidate_id(record: dict):
@@ -22,18 +24,25 @@ def candidate_id(record: dict):
     return (record.get('file'),record.get('start'),record.get('end'))
 
 
-def _load_one(folder:Path):
-    present=[(folder/name).is_file() for name in ('vectors.npy','records.json')]
-    if not any(present):
+def _load_one(folder: Path):
+    vec_file = folder / 'vectors.npy'
+    rec_json = folder / 'records.json'
+    rec_gz = folder / 'records.json.gz'
+    rec_file = rec_json if rec_json.is_file() else (rec_gz if rec_gz.is_file() else None)
+    if not vec_file.is_file() and rec_file is None:
         return None
-    if not all(present):
+    if not vec_file.is_file() or rec_file is None:
         raise ValueError(f'{folder}: 벡터와 메타데이터 파일 중 하나가 없습니다. 기존 파일을 보존하고 중단합니다.')
-    records=json.loads((folder/'records.json').read_text(encoding='utf-8'))
-    # mmap allows us to avoid copying a large, already-normalized float32 matrix.
-    vectors=np.load(folder/'vectors.npy',mmap_mode='r',allow_pickle=False)
-    if vectors.ndim!=2 or vectors.shape[0]!=len(records):
+    if rec_file.suffix == '.gz':
+        with gzip.open(rec_file, 'rt', encoding='utf-8') as stream:
+            records = json.load(stream)
+    else:
+        records = json.loads(rec_file.read_text(encoding='utf-8'))
+    # mmap supports float32 and float16 compact vectors without copying the full matrix.
+    vectors = np.load(vec_file, mmap_mode='r', allow_pickle=False)
+    if vectors.ndim != 2 or vectors.shape[0] != len(records):
         raise ValueError(f'{folder}: 임베딩과 메타데이터의 개수가 맞지 않습니다')
-    return (vectors if vectors.dtype==np.float32 else vectors.astype(np.float32)),records
+    return vectors, records
 
 
 class VectorBlocks:
@@ -44,20 +53,51 @@ class VectorBlocks:
         if len(dimensions) != 1:
             raise ValueError('기존 인덱스와 Studio 임베딩의 벡터 차원이 다릅니다')
         self.shape = (sum(len(keep) for _, keep in blocks), dimensions.pop())
+        self._inv_norms = []
+        for vectors, _ in blocks:
+            inv = np.empty(len(vectors), dtype=np.float32)
+            for start in range(0, len(vectors), 8192):
+                block = np.asarray(vectors[start:start+8192], dtype=np.float32)
+                norms = np.sqrt(np.einsum('ij,ij->i', block, block))
+                inv[start:start+len(block)] = 1.0 / np.maximum(norms, 1e-8)
+            self._inv_norms.append(inv)
 
     def __matmul__(self, query):
         results = []
-        for vectors, keep in self.blocks:
+        for (vectors, keep), inv in zip(self.blocks, self._inv_norms):
             scores = np.empty(len(vectors), dtype=np.float32)
             for start in range(0, len(vectors), 8192):
-                block = vectors[start:start+8192]
-                norms = np.sqrt(np.einsum('ij,ij->i', block, block))
-                scores[start:start+len(block)] = (block @ query) / np.maximum(norms, 1e-8)
+                block = np.asarray(vectors[start:start+8192], dtype=np.float32)
+                scores[start:start+len(block)] = (block @ query) * inv[start:start+len(block)]
             results.append(scores[keep])
         return np.concatenate(results)
 
 
+def _build_text_lookup(records: list[dict]) -> dict:
+    text_lookup = {}
+    for r in records:
+        if r.get('kind') in ('pdf_text', 'transcript') and r.get('text'):
+            key = candidate_id(r)
+            bucket = text_lookup.setdefault(key, [])
+            if len(bucket) < 3:
+                bucket.append(str(r['text']))
+    return text_lookup
+
+
 def load_combined() -> Index:
+    portable_env = os.environ.get('LOCALSTUDY_PORTABLE_DIR', '').strip()
+    if portable_env:
+        item = _load_one(Path(portable_env))
+        if item is None:
+            raise FileNotFoundError(f'경량 검색 번들이 없습니다: {portable_env}')
+        vectors, rows = item
+        keep = np.arange(len(rows), dtype=np.int64)
+        return Index(
+            vectors=VectorBlocks([(vectors, keep)]),
+            records=rows,
+            sources=['portable'] * len(rows),
+            text_lookup=_build_text_lookup(rows),
+        )
     layers=[]
     for folder in index_folders(INDEX_DIR, STUDIO_DIR):
         item=_load_one(folder)
@@ -94,7 +134,7 @@ def load_combined() -> Index:
         sources.extend([origin]*len(keep))
     if not blocks:
         raise ValueError('인덱스는 있지만 원본 파일을 찾을 수 없습니다')
-    return Index(vectors=VectorBlocks(blocks),records=records,sources=sources)
+    return Index(vectors=VectorBlocks(blocks), records=records, sources=sources, text_lookup=_build_text_lookup(records))
 
 
 def search_index(index:Index,query_vec,allowed_kinds,k=6,source=None):
@@ -130,14 +170,21 @@ def search_index(index:Index,query_vec,allowed_kinds,k=6,source=None):
         take = min(n,take*2)
 
 
-def related_text(record,all_records):
-    if record.get('text'):return str(record['text'])
-    key=candidate_id(record)
-    blocks=[]
+def related_text(record, all_records):
+    if record.get('text'):
+        return str(record['text'])
+    key = candidate_id(record)
+    lookup = getattr(all_records, 'text_lookup', None)
+    if isinstance(all_records, dict):
+        lookup = all_records
+    if lookup is not None:
+        return '\n\n'.join(lookup.get(key, ()))
+    blocks = []
     for r in all_records:
-        if candidate_id(r)==key and r.get('kind') in ('pdf_text','transcript') and r.get('text'):
+        if candidate_id(r) == key and r.get('kind') in ('pdf_text', 'transcript') and r.get('text'):
             blocks.append(str(r['text']))
-            if len(blocks)>=3:break
+            if len(blocks) >= 3:
+                break
     return '\n\n'.join(blocks)
 
 

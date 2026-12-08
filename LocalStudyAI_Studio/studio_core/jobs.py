@@ -69,6 +69,41 @@ def start_job(mode='studio', category='all'):
     atomic_json(JOB_FILE,job)
     return job
 
+
+def cancel_job():
+    info = status()
+    if info.get('status') != 'running':
+        return {'cancelled': False, 'message': '실행 중인 임베딩 작업이 없습니다.'}
+    pid = info.get('pid')
+    if not pid:
+        return {'cancelled': False, 'message': '작업 프로세스 정보를 찾을 수 없습니다.'}
+    try:
+        import psutil
+        proc = psutil.Process(pid)
+        children = proc.children(recursive=True)
+        for child in children:
+            try:
+                child.terminate()
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                pass
+        proc.terminate()
+        _, alive = psutil.wait_procs([proc, *children], timeout=5)
+        for left in alive:
+            try:
+                left.kill()
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                pass
+    except Exception as exc:
+        raise RuntimeError(f'임베딩 작업을 중지하지 못했습니다: {exc}') from exc
+
+    progress_path = ROOT / 'index' / 'studio' / 'progress.json'
+    progress = read_json(progress_path, {})
+    if isinstance(progress, dict):
+        progress['stage'] = 'cancelled'
+        progress['error'] = '사용자 요청으로 작업을 중지했습니다. 완료된 체크포인트는 유지됩니다.'
+        atomic_json(progress_path, progress)
+    return {'cancelled': True, 'pid': pid, 'message': '임베딩 작업을 안전하게 중지했습니다.'}
+
 def log_tail(info,limit=32768,max_lines=150):
     filename = info.get('log')
     if not filename:

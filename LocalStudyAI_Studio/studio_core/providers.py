@@ -24,13 +24,24 @@ def local_model_options(provider, downloaded):
     return list(downloaded) if provider == PROVIDERS[0] else []
 
 
+_NON_CHAT_GEMINI_TAGS = ('tts', 'imagen', 'veo', 'aqa', 'robotics', 'embedding', 'live', 'native-audio', 'audio')
+
+
 def is_current_gemini_model(name, actions):
-    # A returned generateContent capability is evidence; a version prefix is not.
-    return bool(name) and 'generateContent' in (actions or [])
+    # A returned generateContent capability is evidence; filter out media/TTS/embedding-only tags.
+    if not name or 'generateContent' not in (actions or []):
+        return False
+    lower = name.casefold()
+    return not any(tag in lower for tag in _NON_CHAT_GEMINI_TAGS)
 
 
 def gemini_rank(name):
-    return name.casefold()
+    import re
+    lower = name.casefold()
+    match = re.search(r'gemini-(\d+(?:\.\d+)?)', lower)
+    version = float(match.group(1)) if match else 0.0
+    tier = 0 if 'flash' in lower else 1 if 'pro' in lower else 2
+    return (-version, tier, lower)
 
 
 def available_gemini_models(api_key):
@@ -70,7 +81,9 @@ def make_prompt(question: str, matches: list[dict], all_records: list[dict], exp
     return system, user
 
 
-def stream_answer(provider: str, model: str, system: str, user: str, images: list[bytes], gemini_key: str='') -> Iterator[str]:
+def stream_answer(provider: str, model: str, system: str, user: str, images: list[bytes],
+                  gemini_key: str = '', history: list[dict] | None = None) -> Iterator[str]:
+    turns = [m for m in (history or []) if m.get('role') in ('user', 'assistant') and m.get('content')]
     if provider == 'Gemini API':
         if not gemini_key:
             raise ValueError('Gemini API 키가 필요합니다. 사이드바에서 입력하거나 GEMINI_API_KEY 환경 변수를 설정하세요.')
@@ -81,18 +94,26 @@ def stream_answer(provider: str, model: str, system: str, user: str, images: lis
             raise RuntimeError('Gemini API 사용을 위해 pip install google-genai 를 실행하세요.') from exc
         client = None
         try:
-            client = genai.Client(api_key=gemini_key,http_options={'timeout':60000})
-            parts=[types.Part.from_text(text=user)]
-            parts.extend(types.Part.from_bytes(data=img,mime_type='image/jpeg') for img in images)
+            client = genai.Client(api_key=gemini_key, http_options={'timeout': 60000})
+            contents = [
+                types.Content(
+                    role='model' if m['role'] == 'assistant' else 'user',
+                    parts=[types.Part.from_text(text=m['content'])],
+                )
+                for m in turns
+            ]
+            parts = [types.Part.from_text(text=user)]
+            parts.extend(types.Part.from_bytes(data=img, mime_type='image/jpeg') for img in images)
+            contents.append(types.Content(role='user', parts=parts))
             stream = client.models.generate_content_stream(
-                model=model, contents=[types.Content(role='user',parts=parts)],
+                model=model, contents=contents,
                 config=types.GenerateContentConfig(system_instruction=system, temperature=0.15)
             )
             seen = False
             for part in stream:
-                chunk = getattr(part,'text',None)
+                chunk = getattr(part, 'text', None)
                 if chunk:
-                    seen=True
+                    seen = True
                     yield chunk
             if not seen:
                 raise RuntimeError('Gemini 응답이 비어 있습니다. API 키, 모델 접근 권한 또는 응답 차단 상태를 확인하세요.')
@@ -104,23 +125,27 @@ def stream_answer(provider: str, model: str, system: str, user: str, images: lis
     else:
         import ollama
         # Vision capable local models; use user-provided model tag (no hidden substitution).
-        messages=[{'role':'system','content':system},{'role':'user','content':user}]
-        client=ollama.Client(timeout=360)
-        capabilities=client.show(model).capabilities or []
+        messages = [{'role': 'system', 'content': system}]
+        messages.extend({'role': m['role'], 'content': m['content']} for m in turns)
+        messages.append({'role': 'user', 'content': user})
+        client = ollama.Client(timeout=360)
+        capabilities = client.show(model).capabilities or []
         if images and 'vision' in capabilities:
-            messages[-1]['images']=images
-        options={'think':False} if 'thinking' in capabilities else {}
-        stream=client.chat(model=model,messages=messages,stream=True,**options,options={'temperature':0.15,'num_ctx':8192})
-        seen=False
-        thinking_chars=0
+            messages[-1]['images'] = images
+        options = {'think': False} if 'thinking' in capabilities else {}
+        stream = client.chat(model=model, messages=messages, stream=True, **options,
+                             options={'temperature': 0.15, 'num_ctx': 8192})
+        seen = False
+        thinking_chars = 0
         for part in stream:
-            msg = part.get('message', {}) if isinstance(part,dict) else getattr(part,'message',None)
-            if msg is None: continue
-            content = msg.get('content','') if isinstance(msg,dict) else getattr(msg,'content','')
-            thinking = msg.get('thinking','') if isinstance(msg,dict) else getattr(msg,'thinking','')
-            thinking_chars+=len(thinking or '')
+            msg = part.get('message', {}) if isinstance(part, dict) else getattr(part, 'message', None)
+            if msg is None:
+                continue
+            content = msg.get('content', '') if isinstance(msg, dict) else getattr(msg, 'content', '')
+            thinking = msg.get('thinking', '') if isinstance(msg, dict) else getattr(msg, 'thinking', '')
+            thinking_chars += len(thinking or '')
             if content:
-                seen=True
+                seen = True
                 yield content
         if not seen:
             raise RuntimeError(f'{model}의 최종 답변이 비어 있습니다. Thinking 길이={thinking_chars}. Instruct 태그를 선택하거나 num_ctx/메모리를 점검하세요.')

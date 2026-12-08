@@ -4,7 +4,7 @@ export default function({parentElement,data}) {
   const select=parentElement.querySelector('#lsa-theme');
   const mode=parentElement.querySelector('#lsa-mode');
   const status=parentElement.querySelector('#lsa-status');
-  const valid=value=>({theme:Object.hasOwn(data.themes,value?.theme)?value.theme:'y2k',mode:value?.mode==='dark'?'dark':'light'});
+  const valid=value=>({theme:Object.hasOwn(data.themes,value?.theme)?value.theme:(Object.hasOwn(data.themes,'studio')?'studio':'y2k'),mode:value?.mode==='dark'?'dark':'light'});
   const read=()=>{try{return valid(JSON.parse(win.localStorage.getItem(storageKey)));}catch{return valid(null);}};
   let current=read();
   const query=new URLSearchParams(win.location.search);

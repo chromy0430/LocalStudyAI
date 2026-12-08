@@ -6,9 +6,31 @@ import streamlit as st
 
 ASSETS = Path(__file__).with_name('theme_assets')
 FONTS = {
+    'studio': 'Pretendard',
     'neutral': 'Figtree', 'stone': 'Figtree', 'gothic': 'Fustat',
     'matcha': '"DM Sans"', 'chocolate': '"Albert Sans"',
     'butter': 'Outfit', 'y2k': 'Poppins',
+}
+STUDIO_THEME = {
+    'name': 'Studio Cobalt',
+    'darkOnly': False,
+    'tokens': {
+        '--color-background-body': 'light-dark(#f3f5f9, #090e1a)',
+        '--color-background-surface': 'light-dark(#ffffff, #0f172a)',
+        '--color-background-muted': 'light-dark(#edf1f7, #162136)',
+        '--color-text-primary': 'light-dark(#0f172a, #f1f5f9)',
+        '--color-text-secondary': 'light-dark(#475569, #94a3b8)',
+        '--color-accent': 'light-dark(#1d4ed8, #60a5fa)',
+        '--color-text-accent': 'light-dark(#1d4ed8, #60a5fa)',
+        '--color-on-accent': 'light-dark(#ffffff, #07101f)',
+        '--color-border': 'light-dark(#dce3ec, #23314b)',
+        '--color-syntax-background': 'light-dark(#edf1f7, #162136)',
+        '--color-syntax-keyword': 'light-dark(#1d4ed8, #93c5fd)',
+        '--color-syntax-string': 'light-dark(#0f766e, #5eead4)',
+        '--color-syntax-comment': 'light-dark(#475569, #94a3b8)',
+        '--radius-element': '8px',
+        '--radius-container': '10px',
+    },
 }
 _HTML = '''
 <section class="lsa-appearance" aria-label="화면 모양">
@@ -32,7 +54,8 @@ _SWITCHER = st.components.v2.component(
 @lru_cache(maxsize=1)
 def appearance_data():
     catalog = json.loads((ASSETS / 'tokens.json').read_text(encoding='utf-8'))
-    return {'themes': catalog['themes'], 'fonts': {k: v+',Pretendard' for k,v in FONTS.items()},
+    themes = {'studio': STUDIO_THEME, **catalog['themes']}
+    return {'themes': themes, 'fonts': {k: v+',Pretendard' for k,v in FONTS.items()},
             'css': (ASSETS / 'fonts.css').read_text(encoding='utf-8') + '\n' +
                    (ASSETS / 'app.css').read_text(encoding='utf-8')}
 

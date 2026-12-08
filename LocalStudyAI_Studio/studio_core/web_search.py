@@ -1,10 +1,10 @@
-"""Read-only search resources reused by the Astryx frontend."""
-from functools import lru_cache
+"""Read-only search resources reused by the React frontend."""
+from pathlib import PurePosixPath
 from threading import RLock
 import re
 from .common import INDEX_DIR, STUDIO_DIR, KINDS
 from .storage import index_folders
-from .search import load_combined, search_index, related_text, summarize_index
+from .search import load_combined, search_index, related_text, summarize_index, candidate_id
 
 LOCK = RLock()
 _token = None
@@ -25,65 +25,114 @@ def corpus():
 
 
 def public_source(row, i=0):
-    from pathlib import PurePosixPath
-    row = {k:v for k,v in row.items() if k not in ('vector', 'embedding')}
+    row = {k: v for k, v in row.items() if k not in ('vector', 'embedding')}
     row['text'] = str(row.get('text', ''))[:9000]
-    row.update(source_id=str(i), filename=PurePosixPath(row.get('file','')).name,
-               title=PurePosixPath(row.get('file','')).stem,
-               code=row['text'], function='', project=PurePosixPath(row.get('file','')).parent.name)
-    row['kind_group'] = ('pdf' if row.get('kind','').startswith('pdf_') else
-                         'video' if row.get('kind') in ('video','audio','transcript') else
-                         'code' if row.get('kind')=='source_code' else 'document')
+    kind = row.get('kind', '')
+    kind_group = ('pdf' if kind.startswith('pdf_') else
+                  'video' if kind in ('video', 'audio', 'transcript') else
+                  'code' if kind == 'source_code' else 'document')
+    if kind_group == 'video':
+        row['start'] = float(row.get('start') or 0)
+        row['end'] = float(row.get('end') or row['start'])
+    row.update(source_id=str(i), filename=PurePosixPath(row.get('file', '')).name,
+               title=PurePosixPath(row.get('file', '')).stem,
+               code=row['text'], function='', project=PurePosixPath(row.get('file', '')).parent.name,
+               kind_group=kind_group)
     return row
 
 
-def retrieve(payload):
+def _keyword_hits(index, question, allowed, k, source):
+    terms = [s.casefold() for s in re.findall(r'[\w가-힣]+', question) if len(s) > 1]
+    if not terms:
+        return []
+    ranked = []
+    for i, row in enumerate(index.records):
+        if row.get('kind') not in allowed or (source and row.get('file') != source):
+            continue
+        file_path = str(row.get('file', ''))
+        stem = PurePosixPath(file_path).stem.casefold()
+        text = (file_path + ' ' + str(row.get('text', ''))).casefold()
+        score = sum(text.count(term) for term in terms)
+        if stem and any(term in stem for term in terms):
+            score += 3
+        if score:
+            ranked.append((score, i, row))
+    ranked.sort(key=lambda p: p[0], reverse=True)
+    hits = []
+    seen = set()
+    for score, i, row in ranked:
+        identity = candidate_id(row)
+        if identity in seen:
+            continue
+        seen.add(identity)
+        hits.append({**row, 'keyword_matches': score, 'origin': index.sources[i]})
+        if len(hits) >= k:
+            break
+    return hits
+
+
+def _semantic_hits(index, question, allowed, k, source):
     global _model
     import numpy as np
+    if _model is None:
+        from sentence_transformers import SentenceTransformer
+        _model = SentenceTransformer('google/embeddinggemma-2', device='cpu', local_files_only=True,
+                                     config_kwargs={'vision_config': None, 'audio_config': None})
+    vector = np.asarray(_model.encode(question, prompt_name='SearchQuery', normalize_embeddings=True), dtype=np.float32)
+    return search_index(index, vector, allowed, k=k, source=source)
+
+
+def _hybrid_hits(index, question, allowed, k, source):
+    pool = max(k * 3, 24)
+    sem_hits = _semantic_hits(index, question, allowed, pool, source)
+    kw_hits = _keyword_hits(index, question, allowed, pool, source)
+    combined = {}
+    for rank, hit in enumerate(sem_hits, 1):
+        key = candidate_id(hit)
+        entry = combined.setdefault(key, {'row': dict(hit), 'rrf': 0.0})
+        entry['rrf'] += 1.0 / (60 + rank)
+    for rank, hit in enumerate(kw_hits, 1):
+        key = candidate_id(hit)
+        if key in combined:
+            combined[key]['row']['keyword_matches'] = hit['keyword_matches']
+            combined[key]['rrf'] += 0.9 / (60 + rank)
+        else:
+            combined[key] = {'row': dict(hit), 'rrf': 0.9 / (60 + rank)}
+    ranked = sorted(combined.values(), key=lambda x: x['rrf'], reverse=True)
+    return [{**item['row'], 'rrf_score': round(item['rrf'], 6)} for item in ranked[:k]]
+
+
+def retrieve(payload):
     question = payload['question']
-    groups = payload.get('types', ['pdf','video','code','document'])
+    query_text = payload.get('retrieval_query') or question
+    groups = payload.get('types', ['pdf', 'video', 'code', 'document'])
     allowed = {kind for kind in KINDS if
-               ('pdf' if kind.startswith('pdf_') else 'video' if kind in ('video','audio','transcript')
-                else 'code' if kind=='source_code' else 'document') in groups}
+               ('pdf' if kind.startswith('pdf_') else 'video' if kind in ('video', 'audio', 'transcript')
+                else 'code' if kind == 'source_code' else 'document') in groups}
+    mode = payload.get('search_mode', 'hybrid')
     with LOCK:
         index = corpus()
         source = payload.get('source') or None
-        if payload.get('search_mode') == 'keyword':
-            terms = [s.casefold() for s in re.findall(r'[\w가-힣]+',question) if len(s)>1]
-            ranked = []
-            for row in index.records:
-                if row.get('kind') not in allowed or (source and row.get('file')!=source): continue
-                text = (row.get('file','')+' '+str(row.get('text',''))).casefold()
-                score = sum(text.count(term) for term in terms)
-                if score: ranked.append((score,row))
-            ranked.sort(key=lambda p:p[0],reverse=True)
-            hits = []
-            seen = set()
-            for score,row in ranked:
-                identity = (row.get('file'),row.get('page'),row.get('chunk_index'),row.get('start'))
-                if identity in seen: continue
-                seen.add(identity); hits.append({**row,'keyword_matches':score})
-                if len(hits)>=payload['count']: break
+        if mode == 'keyword':
+            hits = _keyword_hits(index, query_text, allowed, payload['count'], source)
+        elif mode == 'semantic':
+            hits = _semantic_hits(index, query_text, allowed, payload['count'], source)
         else:
-            if _model is None:
-                from sentence_transformers import SentenceTransformer
-                _model = SentenceTransformer('google/embeddinggemma-2',device='cpu',local_files_only=True,
-                         config_kwargs={'vision_config':None,'audio_config':None})
-            vector = np.asarray(_model.encode(question,prompt_name='SearchQuery',normalize_embeddings=True),dtype=np.float32)
-            hits = search_index(index,vector,allowed,k=payload['count'],source=source)
-        for hit in hits: hit['text'] = related_text(hit,index.records)
+            hits = _hybrid_hits(index, query_text, allowed, payload['count'], source)
+        for hit in hits:
+            hit['text'] = related_text(hit, index)
         if payload.get('review') and hits:
             from .evidence import review_evidence
-            hits = review_evidence(question,hits,index.records)
-        return [public_source(hit,i+1) for i,hit in enumerate(hits)]
+            hits = review_evidence(question, hits, index.records)
+        return [public_source(hit, i + 1) for i, hit in enumerate(hits)]
 
 
 def catalog(query='', page=1):
     index = corpus()
     # The catalog shares the cached corpus, without reading source files or vectors again.
-    names = sorted({r['file'] for r in index.records if r.get('file')},key=str.casefold)
+    names = sorted({r['file'] for r in index.records if r.get('file')}, key=str.casefold)
     names = [n for n in names if query.casefold() in n.casefold()]
-    pages = max(1,(len(names)+29)//30)
-    page = min(pages,max(1,page))
-    return {'files':names[(page-1)*30:page*30], 'total':len(names),
-            'page':page,'pages':pages,'stats':summarize_index(index)}
+    pages = max(1, (len(names) + 29) // 30)
+    page = min(pages, max(1, page))
+    return {'files': names[(page - 1) * 30:page * 30], 'total': len(names),
+            'page': page, 'pages': pages, 'stats': summarize_index(index)}

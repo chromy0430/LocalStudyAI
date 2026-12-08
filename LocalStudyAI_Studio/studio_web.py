@@ -85,6 +85,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--open-browser", action="store_true")
     parser.add_argument("--stop", action="store_true")
+    parser.add_argument("--legacy-tools", action="store_true")
     options = parser.parse_args()
     from studio_core.studio_lifecycle import shutdown_signal, stop
     port = int(os.environ.get("LOCALSTUDY_WEB_PORT", "8501"))
@@ -103,12 +104,12 @@ def main():
         raise SystemExit(f"{port} 포트를 다른 프로그램 또는 이전 Studio가 사용 중입니다. 해당 실행 창을 종료한 뒤 다시 실행하세요.")
 
     with shutdown_signal(APP) as stopping:
-        serve(port, url, options.open_browser, stopping)
+        serve(port, url, options.open_browser, stopping, legacy_tools=options.legacy_tools)
 
 
-def serve(port, url, open_browser, stopping):
+def serve(port, url, open_browser, stopping, legacy_tools=False):
     from studio_core.studio_lifecycle import tools_process
-    reuse_tools = listening(TOOLS_PORT)
+    reuse_tools = legacy_tools and listening(TOOLS_PORT)
     if reuse_tools and (tools_process(APP) is None or probe(f"http://{HOST}:{TOOLS_PORT}/_stcore/health").strip() != b"ok"):
         raise SystemExit("8502 포트를 다른 프로그램이 사용 중입니다. 해당 프로그램을 확인한 뒤 다시 실행하세요.")
 
@@ -122,9 +123,12 @@ def serve(port, url, open_browser, stopping):
     logs.mkdir(exist_ok=True)
     tools_log = logs / "studio-tools.log"
     child = None
-    announce(f"[보조 도구] {'기존 서버 연결' if reuse_tools else '시작 중'} · 로그  {tools_log}")
+    if legacy_tools:
+        announce(f"[보조 도구] {'기존 서버 연결' if reuse_tools else '시작 중'} · 로그  {tools_log}")
+    else:
+        announce("[단일 앱 모드] 모든 기능을 8501 포트에서 제공합니다.")
     try:
-        if not reuse_tools:
+        if legacy_tools and not reuse_tools:
             with tools_log.open("a", encoding="utf-8") as log:
                 child = subprocess.Popen(
                     [sys.executable, "-m", "streamlit", "run", str(APP / "studio_app.py"),
@@ -156,7 +160,10 @@ def serve(port, url, open_browser, stopping):
             async def on_tick(self, counter):
                 return stopping() or await super().on_tick(counter)
 
-        config = uvicorn.Config(app, host=HOST, port=port, log_level="info", access_log=False)
+        bind_host = HOST
+        if os.environ.get("LOCALSTUDY_AUTH_TOKEN", "").strip():
+            bind_host = os.environ.get("LOCALSTUDY_BIND_HOST", HOST).strip() or HOST
+        config = uvicorn.Config(app, host=bind_host, port=port, log_level="info", access_log=False)
         if not stopping():
             StudioServer(config).run()
     finally:

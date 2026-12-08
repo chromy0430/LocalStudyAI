@@ -1,188 +1,46 @@
 {
   "sources": [
     {
-      "project": "Planet Crafter",
-      "file": "code/Planet Crafter/Assembly-CSharp/SpaceCraft/ExplodedForceToCharacterController.cs",
-      "function": "AddImpact",
-      "line_start": 36,
-      "line_end": 43,
-      "code": "private void AddImpact(Vector3 dir, float force)\n{\n  dir = (Vector3) math.normalize((float3) dir);\n  if ((double) dir.y < 0.0)\n    dir.y = -dir.y;\n  this.impact += dir * force / this._mass;\n  this.enabled = true;\n}",
-      "sha256": "f8f13b8ab62b14d52931dc43556b559cd2ac18f34d3c75ae2d355b29726a1ed7",
+      "project": "SampleGame",
+      "file": "code/SampleGame/Inventory/ToolSlotResolver.cs",
+      "function": "FindEquippedTool",
+      "line_start": 12,
+      "line_end": 22,
+      "code": "public ToolItem FindEquippedTool(ToolSlotType slotType)\n{\n    foreach (ToolItem entry in _registeredTools)\n    {\n        if (entry != null && entry.SlotType == slotType)\n        {\n            return entry;\n        }\n    }\n    return null;\n}",
+      "sha256": "sample-tool-slot-resolver-001",
       "source_id": "S1",
       "selection_number": 1,
-      "title": "폭발 충격을 이동량에 누적하기",
-      "filename": "ExplodedForceToCharacterController.cs",
+      "title": "등록된 도구 목록에서 슬롯 타입으로 조회하기",
+      "filename": "ToolSlotResolver.cs",
       "kind": "code"
     },
     {
-      "project": "Going Medieval",
-      "file": "code/Going Medieval/Assembly-CSharp/NSMedieval/Manager/CombatTargetIndicatorManager.cs",
-      "function": "PreferedTargetUpdated",
-      "line_start": 84,
-      "line_end": 95,
-      "code": "private void PreferedTargetUpdated(\n  IDamageDealAgent deal,\n  IDamageTakingAgent newTarget,\n  IDamageTakingAgent oldTarget)\n{\n  if (deal != this.selected)\n    return;\n  if (newTarget == null)\n    this.HideIndicator();\n  else\n    this.ShowIndicator(newTarget);\n}",
-      "sha256": "081314f5a56ae0eb4f4ec1b499868b7441be3a0427bd1ff88ee6c3e87edd7456",
+      "project": "SampleGame",
+      "file": "code/SampleGame/Rendering/RenderPassSetup.cs",
+      "function": "RecordRenderPass",
+      "line_start": 28,
+      "line_end": 37,
+      "code": "public void RecordRenderPass(RenderGraph graph, TextureHandle sourceColor)\n{\n    using (var builder = graph.AddRasterRenderPass<PassData>(\"OutlinePass\", out var passData))\n    {\n        passData.Source = sourceColor;\n        builder.UseTexture(sourceColor, AccessFlags.Read);\n        builder.SetRenderFunc((PassData data, RasterGraphContext ctx) => ExecutePass(data, ctx));\n    }\n}",
+      "sha256": "sample-render-pass-setup-002",
       "source_id": "S2",
       "selection_number": 2,
-      "title": "선택한 전투원의 표적만 표시하기",
-      "filename": "CombatTargetIndicatorManager.cs",
+      "title": "RenderGraph 래스터 패스에 읽기 텍스처 등록하기",
+      "filename": "RenderPassSetup.cs",
       "kind": "code"
     },
     {
-      "project": "Farthest Frontier",
-      "file": "code/Farthest Frontier/Assembly-CSharp/UICropInfoScheduleBar.cs",
-      "function": "TurnOffSelectionPopup",
-      "line_start": 153,
-      "line_end": 159,
-      "code": "public void TurnOffSelectionPopup()\n{\n  this.selectionPopup.SetActive(false);\n  if (!((Object) this.cropSummary != (Object) null))\n    return;\n  this.cropSummary.CloseChoicePanel();\n}",
-      "sha256": "78d853e41735d034432f7a50e7881fe0e7ac6c33916057f502eb09fc6e1b5002",
+      "project": "SampleGame",
+      "file": "code/SampleGame/Combat/ParryWindowEvaluator.cs",
+      "function": "IsPerfectParry",
+      "line_start": 9,
+      "line_end": 18,
+      "code": "public bool IsPerfectParry(float elapsedSeconds, float guardStartSeconds)\n{\n    float delta = elapsedSeconds - guardStartSeconds;\n    return delta >= 0f && delta <= _perfectWindowSeconds;\n}",
+      "sha256": "sample-parry-window-003",
       "source_id": "S3",
       "selection_number": 3,
-      "title": "작물 선택 팝업과 연관 패널 닫기",
-      "filename": "UICropInfoScheduleBar.cs",
-      "kind": "code"
-    },
-    {
-      "project": "Going Medieval",
-      "file": "code/Going Medieval/Assembly-CSharp/NSMedieval/UI/JobSkillLayoutItemView.cs",
-      "function": "SetPriority",
-      "line_start": 77,
-      "line_end": 83,
-      "code": "public void SetPriority(int priority)\n{\n  this.currentPriority = (JobPriorities) priority;\n  for (int index = 0; index < this.priorityImages.Length; ++index)\n    this.priorityImages[index].SetActive(index == priority);\n  this.UpdateTooltipData();\n}",
-      "sha256": "cdf2f81bd93dc4434d16d062a6ffbac21701de48bbd797fde7ee40f332a409b6",
-      "source_id": "S4",
-      "selection_number": 4,
-      "title": "작업 우선순위를 선택 이미지에 반영하기",
-      "filename": "JobSkillLayoutItemView.cs",
-      "kind": "code"
-    },
-    {
-      "project": "Graveyard Keeper",
-      "file": "code/Graveyard Keeper/Assembly-CSharp/TechTreeGUIItem.cs",
-      "function": "OnMouseOuted",
-      "line_start": 153,
-      "line_end": 159,
-      "code": "public void OnMouseOuted()\n{\n  if (BaseGUI.for_gamepad)\n    return;\n  this.gamepad_frame.Deactivate();\n  this._on_out_call_frame = Time.frameCount;\n}",
-      "sha256": "b7eb3789cc1a201980fc35d5ec8380973dca13b106c5579e7c79f1f00c1a0383",
-      "source_id": "S5",
-      "selection_number": 5,
-      "title": "마우스 이탈과 게임패드 표시 구분하기",
-      "filename": "TechTreeGUIItem.cs",
-      "kind": "code"
-    },
-    {
-      "project": "Farthest Frontier",
-      "file": "code/Farthest Frontier/Assembly-CSharp/CropGroup.cs",
-      "function": "AddRottingCrop",
-      "line_start": 264,
-      "line_end": 271,
-      "code": "private void AddRottingCrop(Crop crop)\n{\n  if (this.rottingCrops.Contains(crop))\n    return;\n  this.rottingCrops.Add(crop);\n  this.unusedCrops.Remove(crop);\n  this.usedCrops.Add(crop);\n}",
-      "sha256": "67fb50689435c4b05354fd0c1fde3efb14d106fb9aba7776f17eadf699fcf201",
-      "source_id": "S6",
-      "selection_number": 6,
-      "title": "부패 작물을 중복 없이 목록에 넣기",
-      "filename": "CropGroup.cs",
-      "kind": "code"
-    },
-    {
-      "project": "7DaysToDie",
-      "file": "code/7DaysToDie/Assembly-CSharp/NetPackagePlayerData.cs",
-      "function": "Setup",
-      "line_start": 19,
-      "line_end": 25,
-      "code": "public NetPackagePlayerData Setup(EntityPlayer _player)\n{\n  this.playerDataFile = new PlayerDataFile();\n  if ((Object) _player != (Object) null)\n    this.playerDataFile.FromPlayer(_player);\n  return this;\n}",
-      "sha256": "f8e4e3512f090e9ba549adfe287acd802fec1224277ceffa7a2f2f66dabd8b44",
-      "source_id": "S7",
-      "selection_number": 7,
-      "title": "플레이어 데이터 패키지 준비하기",
-      "filename": "NetPackagePlayerData.cs",
-      "kind": "code"
-    },
-    {
-      "project": "Luma Island_2",
-      "file": "code/Luma Island_2/AzureValley/PlayerFishingSync.cs",
-      "function": "GetLocalRod",
-      "line_start": 15,
-      "line_end": 23,
-      "code": "public FishingRod GetLocalRod(InventoryItem item)\n{\n  foreach (FishingRod fishingRod in this.m_fishingRods)\n  {\n    if (fishingRod.ItemType == item.type)\n      return fishingRod;\n  }\n  return (FishingRod) null;\n}",
-      "sha256": "804dcf67af9112a92a9ff6b372be9b65f461e133a0a42e1ec8e2228fe11b4b42",
-      "source_id": "S8",
-      "selection_number": 8,
-      "title": "아이템 종류에 맞는 낚싯대 찾기",
-      "filename": "PlayerFishingSync.cs",
-      "kind": "code"
-    },
-    {
-      "project": "7DaysToDie",
-      "file": "code/7DaysToDie/Assembly-CSharp/ItemValue.cs",
-      "function": "RemoveMetaData",
-      "line_start": 196,
-      "line_end": 202,
-      "code": "public bool RemoveMetaData(string name)\n{\n  bool flag = false;\n  if (this.Metadata != null)\n    flag = this.Metadata.Remove(name);\n  return flag;\n}",
-      "sha256": "461f63b344f4cb496f6b31b5254e6185adeceea22a67ed7488f09774bdbd0b15",
-      "source_id": "S9",
-      "selection_number": 9,
-      "title": "아이템 메타데이터 키 제거하기",
-      "filename": "ItemValue.cs",
-      "kind": "code"
-    },
-    {
-      "project": "Planet Crafter",
-      "file": "code/Planet Crafter/Assembly-CSharp/SpaceCraft/MultiplayerJoinCodeMenu.cs",
-      "function": "StopLoadingIcon",
-      "line_start": 162,
-      "line_end": 173,
-      "code": "private void StopLoadingIcon()\n{\n  if (this.loadingIconDisplayer.gameObject.activeSelf)\n  {\n    this.loadingIconDisplayer.gameObject.SetActive(false);\n    this.joinButtonText.gameObject.SetActive(true);\n    this.loadingIconDisplayer.StopLoading();\n  }\n  this.isJoining = false;\n  UIInputController.EnableInput();\n  this.inputMap.Enable();\n}",
-      "sha256": "7cd4de06c21429dc89ac6818144cedf3397d95ad3f8a09acbe9692c7f9cdee13",
-      "source_id": "S10",
-      "selection_number": 10,
-      "title": "접속 로딩을 끝내고 입력 복구하기",
-      "filename": "MultiplayerJoinCodeMenu.cs",
+      "title": "가드 입력 시점 차이로 패링 판정하기",
+      "filename": "ParryWindowEvaluator.cs",
       "kind": "code"
     }
-  ],
-  "themes": [
-    {
-      "id": "neutral",
-      "name": "Neutral",
-      "swatch": "#f1f1f1"
-    },
-    {
-      "id": "stone",
-      "name": "Stone",
-      "swatch": "#f0f0f7"
-    },
-    {
-      "id": "gothic",
-      "name": "Gothic",
-      "swatch": "#101314"
-    },
-    {
-      "id": "matcha",
-      "name": "Matcha",
-      "swatch": "#f0f0e0"
-    },
-    {
-      "id": "chocolate",
-      "name": "Chocolate",
-      "swatch": "#FFFCF7"
-    },
-    {
-      "id": "butter",
-      "name": "Butter",
-      "swatch": "#fdfbe4"
-    },
-    {
-      "id": "y2k",
-      "name": "Y2K",
-      "swatch": "#cccffa"
-    }
-  ],
-  "models": {
-    "checkedAt": "2026-11-13T05:32:21.9367698Z",
-    "available": false,
-    "models": []
-  },
-  "snapshotDate": "2026-11-13",
-  "sourcePolicy": "read-only snapshot of 10 previously verified indexed source files"
+  ]
 }

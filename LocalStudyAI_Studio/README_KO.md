@@ -147,3 +147,10 @@ cd E:\LocalStudyAI
 ## v0.4 검증 범위
 
 Python 테스트 14개 통과: 기존 v0.3 PDF 종료 오류/체크포인트, 증분 인덱스 병합, 키 관리 테스트 + 신규 타입별 선택, 다른 종류 데이터 유지, 선택한 종류의 삭제 동기화, 작업 실행 명령 테스트. 실제 Windows RTX 3060 Ti GPU에서 전체 임베딩 시간과 모든 설치 모델에 대한 통합 동작은 별도 확인이 필요합니다.
+
+## v0.5 묶음 A/B 통합 개선 내역
+
+- **단일 8501 앱 통합**: 기존 `8502` Streamlit `<iframe>` 없이 자료 업로드, 유형별 증분 임베딩/중지, 게임 기획서(GDD) 작성·PDF 내보내기, Gemini API 키 보안 설정을 `8501` React 화면에서 직접 제공합니다(`--legacy-tools` 옵션으로 예전 보조 도구 실행도 유지).
+- **검색·대화 품질 향상**: 의미+키워드 하이브리드 RRF 검색, 벡터 역노름 캐싱 및 `O(1)` 본문 조회, 멀티턴 후속 질문 문맥 유지, 대화·모델 자동 저장, 영상 타임스탬프 프레임 미리보기 및 인라인 재생을 지원합니다.
+- **경량 번들 & 선택형 원격 접속 보호**: `python LocalStudyAI_Studio/export_portable_index.py --out 경로`로 `float16` + `gzip` 읽기 전용 번들을 내보내 `LOCALSTUDY_PORTABLE_DIR`로 구동할 수 있고, `LOCALSTUDY_AUTH_TOKEN` 설정 시 비밀번호 로그인 및 HMAC 세션 쿠키 보호가 활성화됩니다(`LOCALSTUDY_BIND_HOST`로 바인딩 주소 지정 가능).
+
