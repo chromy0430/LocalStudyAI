@@ -165,6 +165,31 @@ async def library(request):
         return JSONResponse({'error':'자료실을 읽지 못했습니다. 기존 인덱스의 경로와 상태를 확인하세요.'},status_code=500)
 
 
+_FOLLOWUP_CUES = (
+    '방금', '위에서', '앞에서', '이전', '해당', '이 방식', '그 방식',
+    '이 코드', '그 코드', '이어서', '거기서', '여기서', '그거', '이거',
+    'above', 'previous',
+)
+
+
+def _build_retrieval_query(question: str, history: list[dict]) -> str:
+    """Anchor short or cue-referencing follow-up questions to prior user topic(s)."""
+    if not history:
+        return question
+    user_msgs = [m['content'] for m in history if m.get('role') == 'user' and m.get('content')]
+    if not user_msgs:
+        return question
+    folded = question.casefold()
+    if len(question) < 90 or any(cue in folded for cue in _FOLLOWUP_CUES):
+        last_user = user_msgs[-1]
+        if len(user_msgs) > 1 and len(last_user) < 40:
+            anchor = f'{user_msgs[0][:100]} {last_user[:80]}'
+        else:
+            anchor = last_user[:160]
+        return f'{anchor} {question}'
+    return question
+
+
 def events(payload):
     def event(kind, **values):
         return json.dumps({'type': kind, **values}, ensure_ascii=False) + '\n'
@@ -172,11 +197,7 @@ def events(payload):
         yield event('status', message='저장된 자료를 검색하고 있습니다…')
         history = payload.get('history') or []
         question = payload['question']
-        retrieval_query = question
-        if len(question) < 45 and history:
-            last_user = next((m['content'] for m in reversed(history) if m['role'] == 'user'), '')
-            if last_user:
-                retrieval_query = f'{last_user[:160]} {question}'
+        retrieval_query = _build_retrieval_query(question, history)
         hits = web_search.retrieve({**payload, 'retrieval_query': retrieval_query})
         yield event('sources', sources=hits)
         if payload.get('generate'):
