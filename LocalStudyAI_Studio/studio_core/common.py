@@ -53,7 +53,12 @@ def allowed_kinds_for_groups(groups) -> set[str]:
     return {kind for kind in KINDS if kind_group(kind) in wanted}
 
 
-def terminate_process_tree(pid: int, timeout: float = 5.0, force_kill: bool = False) -> None:
+def terminate_process_tree(
+    pid: int,
+    timeout: float = 5.0,
+    force_kill: bool = False,
+    include_self: bool = True,
+) -> None:
     """Terminate or kill a process and all descendants without leaking orphaned workers."""
     import psutil
     try:
@@ -64,7 +69,10 @@ def terminate_process_tree(pid: int, timeout: float = 5.0, force_kill: bool = Fa
         children = proc.children(recursive=True)
     except (psutil.NoSuchProcess, psutil.AccessDenied):
         children = []
-    targets = [*reversed(children), proc] if force_kill else [*children, proc]
+    if force_kill:
+        targets = [*reversed(children), proc] if include_self else list(reversed(children))
+    else:
+        targets = [*children, proc] if include_self else list(children)
     for target in targets:
         try:
             target.kill() if force_kill else target.terminate()

@@ -18,3 +18,20 @@ pdfs/*
 models/*
 !models/.gitkeep
 *.bin
+
+# Python virtual environments & bytecode caches
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime logs & local caches
+studio_logs/
+.cache/
+ExamStudio/.cache/
+
+# Large downloads, datasets, fine-tuning exports & private pilot outputs
+work/
+datasets/
+exports/
+planning/exports/

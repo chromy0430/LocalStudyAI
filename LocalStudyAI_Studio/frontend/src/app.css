@@ -556,6 +556,27 @@
   margin-top: 20px;
 }
 
+/* Office PPT Prototype Form */
+.office-form {
+  display: grid;
+  gap: 18px;
+  max-width: 720px;
+}
+
+.office-textarea {
+  min-height: 168px;
+  padding: 12px 14px;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.office-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 @media (max-width: 900px) {
   .planning-meta-grid,
   .planning-brief-grid,

@@ -284,6 +284,7 @@ async def video_stream_endpoint(request):
 def create_app(dist):
     from .ebook_http import routes as ebook_routes
     from .studio_http import routes as studio_routes
+    from .office_ppt import routes as office_routes
     dist=Path(dist)
     async def health(request):
         from uuid import NAMESPACE_URL, uuid5
@@ -295,7 +296,7 @@ def create_app(dist):
     app=Starlette(routes=[Route('/api/studio/health',health),
         Route('/api/auth/status',auth_status),Route('/api/auth/login',auth_login,methods=['POST']),
         Route('/api/auth/logout',auth_logout,methods=['POST']),
-        *ebook_routes(),*studio_routes(),
+        *ebook_routes(),*studio_routes(),*office_routes(),
         Route('/api/bootstrap',bootstrap),Route('/api/models',model_list),
         Route('/api/library',library),Route('/api/chat',chat,methods=['POST']),Route('/api/preview',source_preview),
         Route('/api/video-frame',video_frame_endpoint),Route('/api/video',video_stream_endpoint),

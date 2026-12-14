@@ -24,3 +24,6 @@ reportlab>=4.0,<6
 # Astryx application HTTP adapter (versions verified locally).
 starlette>=1.8.0
 uvicorn>=0.54.0
+
+# Editable Office PPTX export.
+python-pptx>=1.0,<2

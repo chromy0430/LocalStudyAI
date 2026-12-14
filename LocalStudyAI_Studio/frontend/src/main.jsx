@@ -49,6 +49,7 @@ const ContextEditor = React.lazy(() => import('./ContextEditor.jsx'));
 const Ebooks = React.lazy(() => import('./Ebooks.jsx'));
 const Indexing = React.lazy(() => import('./Indexing.jsx'));
 const Planning = React.lazy(() => import('./Planning.jsx'));
+const OfficePpt = React.lazy(() => import('./OfficePpt.jsx'));
 const Settings = React.lazy(() => import('./Settings.jsx'));
 
 function LazyToolView({label, children}) {
@@ -88,6 +89,7 @@ const nav = [
   ['library', '자료실', LibraryIcon],
   ['embedding', '임베딩', Layers],
   ['planning', '기획서', FileText],
+  ['office', '발표자료', FileText],
   ['ebooks', '전자책', BookOpen],
   ['experts', '전문가 자료', Braces],
   ['settings', '설정', Settings2],
@@ -760,7 +762,11 @@ function App() {
           </aside>
         )}
 
-        {page === 'ebooks' ? (
+        {page === 'office' ? (
+          <LazyToolView label="발표자료 도구를 여는 중...">
+            <OfficePpt />
+          </LazyToolView>
+        ) : page === 'ebooks' ? (
           <LazyToolView label="전자책 작업공간을 준비하는 중...">
             <Ebooks
               state={ebookState}
