@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "unity-codemode": {
+      "command": "E:\\LocalStudyAI\\.venv\\Scripts\\python.exe",
+      "args": [
+        "E:\\LocalStudyAI\\tools\\unity_codemode\\unity_codemode_mcp.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "LOCALSTUDY_ROOT": "E:\\LocalStudyAI",
+        "UNITY_DOCS_DB": "E:\\LocalStudyAI\\index\\unity_docs\\unity_docs_6000.3.db",
+        "UNITY_PROJECTS_DIR": "E:\\Unity Projects"
+      }
+    }
+  }
+}

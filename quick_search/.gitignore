@@ -1,0 +1,9 @@
+/viewer/target/
+/dist/
+/work/
+/books/
+__pycache__/
+.pytest_cache/
+*.lsk
+*.lsk.bak
+*.pdf
